@@ -27,3 +27,15 @@ export function trackLead(id = META_PIXEL_ID) {
   loadMetaPixel(id);
   if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
 }
+
+export function isContactLink(href) {
+  if (typeof href !== 'string' || !href) return false;
+  if (/^tel:/i.test(href)) return true;
+  try { return new URL(href, 'https://www.felexiaconseils.com').hostname === 'wa.me'; } catch { return false; }
+}
+
+export function trackContact(href, id = META_PIXEL_ID) {
+  if (!id || !isContactLink(href)) return;
+  loadMetaPixel(id);
+  if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+}
