@@ -1,5 +1,5 @@
 import {createMeasurement} from './measurement-core.js';
-import {loadMetaPixel, trackLead} from './meta-pixel.js';
+import {loadMetaPixel, trackContact, trackLead} from './meta-pixel.js';
 const root = document.querySelector('[data-analytics-consent]');
 if (root) {
   const key = 'felexia-audience-choice-v1';
@@ -43,7 +43,7 @@ if (root) {
     document.querySelector('[data-audience-settings]')?.focus({preventScroll:true});
   }));
   document.querySelectorAll('[data-audience-settings]').forEach(button=>button.addEventListener('click',()=>{root.hidden=false;root.querySelector('button').focus({preventScroll:true});}));
-  document.addEventListener('click',event=>{const link=event.target.closest?.('a[href]'); if(link)measurement.click(link.href);});
+  document.addEventListener('click',event=>{const link=event.target.closest?.('a[href]'); if(!link)return; measurement.click(link.href); if(choice==='granted')trackContact(link.href);});
   document.addEventListener('felexia:request-received',event=>measurement.received(event.detail));
   // Changes in another tab also revoke collection in this tab.
   window.addEventListener('storage',event=>{if(event.key===key)location.reload();});

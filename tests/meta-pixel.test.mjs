@@ -16,6 +16,7 @@ function installBrowser({path = '/fr/', choice = null} = {}) {
     querySelectorAll(selector) { return selector === '[data-audience-choice]' ? buttons : []; },
     querySelector() { return buttons[0]; }
   };
+  const listeners = [];
   const storage = choice ? {'felexia-audience-choice-v1': JSON.stringify({value: choice, at: Date.now()})} : {};
   globalThis.localStorage = {getItem(key) { return storage[key] ?? null; }, setItem(key, value) { storage[key] = String(value); }};
   globalThis.location = {hostname:'127.0.0.1', href:`http://127.0.0.1${path}`, pathname:path, reload() {}};
@@ -27,9 +28,14 @@ function installBrowser({path = '/fr/', choice = null} = {}) {
     createElement() { return {}; },
     querySelector(selector) { return selector === '[data-analytics-consent]' ? root : null; },
     querySelectorAll() { return []; },
-    addEventListener() {}
+    addEventListener(type, fn) { listeners.push({type, fn}); }
   };
-  return {scripts, buttons};
+  return {scripts, buttons, listeners};
+}
+
+function clickLink(page, href) {
+  const event = {target:{closest(selector) { return selector === 'a[href]' ? {href} : null; }}};
+  for (const listener of page.listeners) if (listener.type === 'click') listener.fn(event);
 }
 
 function tracked(name) {
@@ -51,15 +57,27 @@ test('refusing cookies never requests Facebook, and accepting sends one PageView
   await loadConsent('/fr/');
   assert.equal(home.scripts.length, 0);
   assert.equal(window.fbq, undefined);
+  clickLink(home, 'tel:+212661080862');
+  clickLink(home, 'https://wa.me/212661400352');
+  assert.equal(home.scripts.length, 0);
+  assert.equal(window.fbq, undefined);
   home.buttons[1].click();
   assert.equal(home.scripts.length, 1);
   assert.match(home.scripts[0].src, pixelScript);
+  assert.equal(tracked('PageView').length, 1);
+  assert.equal(tracked('Lead').length, 0);
+  clickLink(home, 'tel:+212661080862');
+  clickLink(home, 'https://wa.me/212661400352');
+  clickLink(home, 'https://www.felexiaconseils.com/fr/contact/');
+  assert.equal(tracked('Contact').length, 2);
   assert.equal(tracked('PageView').length, 1);
   assert.equal(tracked('Lead').length, 0);
 
   const refused = installBrowser({path:'/fr/creation-entreprise/', choice:'denied'});
   await loadConsent('/fr/creation-entreprise/');
   refused.buttons[0].click();
+  clickLink(refused, 'tel:+212520825825');
+  clickLink(refused, 'https://wa.me/212661400352');
   assert.equal(refused.scripts.length, 0);
   assert.equal(window.fbq, undefined);
 });
@@ -84,6 +102,11 @@ test('each thank-you page sends one Lead after consent and none before it', asyn
     assert.equal(accepted.scripts.some(script => /facebook\.com/.test(script.src) && !pixelScript.test(script.src)), false);
     assert.equal(tracked('PageView').length, 1, path);
     assert.equal(tracked('Lead').length, 1, path);
+    clickLink(accepted, 'tel:+212661080862');
+    clickLink(accepted, 'https://wa.me/212661400352?text=bonjour');
+    assert.equal(tracked('Contact').length, 2, path);
+    assert.equal(tracked('Lead').length, 1, path);
+    assert.equal(tracked('PageView').length, 1, path);
   }
 });
 
