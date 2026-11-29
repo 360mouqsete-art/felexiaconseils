@@ -290,6 +290,8 @@ export function renderGuidesSite(pages) {
   const catalogues = Object.fromEntries(['fr','en','ar'].map(lang => [lang,existingGuides(pages,lang,covers)]));
   const template = pages['fr/guides/creation-entreprise-rabat/index.html'];
   const ministryTemplates = Object.fromEntries(['fr','en','ar'].map(lang => [lang,pages[articleFile('creation-entreprise-rabat',lang)]]));
+  const workAccidentSlugs = new Set(['contrat-de-travail-au-maroc','embaucher-premier-salarie-maroc','declaration-cnss-maroc','guide-damancom-cnss-maroc']);
+  const workAccidentNote = `<p data-related-guide="declaration-accident-du-travail-maroc-2026">La déclaration d’un accident du travail suit la loi n° 18-12. Elle n’est pas la formalité décrite dans la page ci-dessus. Le guide <a href="/fr/guides/declaration-accident-du-travail-maroc-2026/">Déclaration d’un accident du travail au Maroc 2026</a> indique qui déclare, à qui, et avec quels documents. Felexia Conseils est un cabinet privé de conseil : il ne déclare pas l’accident et ne délivre pas le certificat de l’employeur.</p>`;
   for (const item of imported) {
     if (isUnpublishedAccountingGuide(item.slug) || withdrawnGuideSlugs.includes(item.slug)) continue;
     const slug = publishedSlugFor(item.slug);
@@ -306,6 +308,10 @@ export function renderGuidesSite(pages) {
       catalogues.fr.push(guide);
       // Reserve all routes before generating hreflang and language controls.
       pages[articleFile(slug)] = template;
+    }
+    if (workAccidentSlugs.has(slug)) {
+      const target = catalogues.fr.find(guide => guide.slug === slug);
+      if (target && !String(target.html || '').includes('declaration-accident-du-travail-maroc-2026')) target.html += workAccidentNote;
     }
   }
   // Ministry editorial is a separate, explicit publication set. Reserve every

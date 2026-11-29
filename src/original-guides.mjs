@@ -10,6 +10,7 @@ import {lot3a} from './guides-lot-3.mjs';
 import {lot3b} from './guides-lot-3b.mjs';
 import {lot4} from './guides-lot-4.mjs';
 import {lot5} from './guides-lot-5.mjs';
+import {lot6} from './guides-lot-6.mjs';
 
 // dateModified stays 19 November 2026. The catalogue date and datePublished
 // are the day the lot goes online.
@@ -19,6 +20,7 @@ const lot2Published = '2026-11-20';
 const lot3Published = '2026-11-21';
 const lot4Published = '2026-11-27';
 const lot5Published = '2026-11-28';
+const lot6Published = '2026-11-29';
 const cover = {
   src:'/assets/corporate/documents.jpg',
   smallSrc:'/assets/corporate/documents-small.jpg',
@@ -49,14 +51,18 @@ const copy = {
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+function sitePath(language, path) {
+  if (path.startsWith('http') || path.startsWith('/')) return path;
+  return `/${language}/${path.replace(/^\/+|\/+$/g, '')}/`;
+}
+
 function inline(language, value) {
   const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
   let html = '';
   let last = 0;
   for (const match of value.matchAll(pattern)) {
     html += esc(value.slice(last, match.index));
-    const href = match[2].startsWith('http') ? match[2] : `/${language}/${match[2].replace(/^\/+|\/+$/g, '')}/`;
-    html += `<a href="${esc(href)}">${esc(match[1])}</a>`;
+    html += `<a href="${esc(sitePath(language, match[2]))}">${esc(match[1])}</a>`;
     last = match.index + match[0].length;
   }
   return html + esc(value.slice(last));
@@ -70,7 +76,7 @@ function article(language, guide) {
     return `<h2 id="etape-${index + 1}">${esc(t(section.heading))}</h2>${paragraphs}${list}`;
   }).join('');
   const faqs = guide.faqs.map(item => `<details class="seo-faq"><summary>${esc(t(item.q))}</summary><p>${inline(language, t(item.a))}</p></details>`).join('');
-  const links = guide.links.map(item => `<li><a href="/${language}/${item.path}/">${esc(t(item.label))}</a></li>`).join('');
+  const links = guide.links.map(item => `<li><a href="${esc(sitePath(language, item.path))}">${esc(t(item.label))}</a></li>`).join('');
   const sources = guide.sources.map(item => `<li><a href="${esc(item.href)}">${esc(t(item.name))}</a></li>`).join('');
   const fiscal = guide.fiscal ? `<p>${esc(copy.fiscal[language])}</p>` : '';
   const updated = guide.updated ? guide.updated[language] : copy.updated[language];
@@ -105,6 +111,7 @@ export function originalGuidesFor(language) {
     ...dated([...lot2a, ...lot2b], lot2Published),
     ...dated([...lot3a, ...lot3b], lot3Published),
     ...dated(lot4, lot4Published),
-    ...dated(lot5, lot5Published)
+    ...dated(lot5, lot5Published),
+    ...dated(lot6, lot6Published)
   ].map(guide => publish(guide, language));
 }
