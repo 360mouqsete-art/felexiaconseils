@@ -17,6 +17,24 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
   assert.ok(files.length > 10);
   const combined = files.map(file => readFileSync(file, 'utf8')).join('\n');
   assert.equal(/05\s*25\s*41\s*05\s*83|0525410583/.test(combined), false);
+  for (const lang of ['fr', 'en', 'ar']) {
+    const $ = load(readFileSync(`dist/${lang}/index.html`));
+    const headerPhone = $('.topbar a[href="tel:+212661080862"], header a[href="tel:+212661080862"]').first();
+    assert.match(headerPhone.text(), /\+212 6 61 08 08 62/, lang);
+    const footerPhone = $(`footer a[href="tel:+212661080862"]`).first();
+    assert.match(footerPhone.text(), /\+212 6 61 08 08 62/, lang);
+    const phones = [];
+    $('script[type="application/ld+json"]').each((_, element) => {
+      const data = JSON.parse($(element).text());
+      const nodes = data['@graph'] || [data];
+      for (const node of nodes) {
+        if (node.telephone) phones.push(node.telephone);
+        for (const point of node.contactPoint || []) if (point.contactType !== 'office' && point.telephone) phones.push(point.telephone);
+      }
+    });
+    assert.ok(phones.includes('+212 6 61 08 08 62'), lang);
+    assert.equal(phones.includes('+212520825825'), false, lang);
+  }
   for (const file of files) {
     const $ = load(readFileSync(file));
     $('a[href*="wa.me"]').each((_, element) => {
