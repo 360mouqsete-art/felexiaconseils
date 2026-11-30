@@ -5,6 +5,7 @@ import {company} from './content.mjs';
 import {addAnalytics} from './analytics.mjs';
 import {editorial,editorialDate,creationSections,guideBody,contentHelpers,pick} from './seo-content.mjs';
 import {applyHomepage} from './homepage-direction.mjs';
+import {googleAggregateRating} from './google-reviews.mjs';
 import {applyDirection} from './direction-pages.mjs';
 import {darijaNoticeMore, darijaNoticeShort, landingDisclaimer, landingDisclaimerSlugs, officialPortals, privateNotice, privateNoticeMore, privateNoticeShort, privateNoticeSlugs} from './private-status.mjs';
 
@@ -155,6 +156,7 @@ export function optimizeSeo(pages){
     if(slug){graph.push({'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))});graph[2].breadcrumb={'@id':canonical+'#breadcrumb'};}
     if(guide){const article={'@type':'Article','@id':canonical+'#article',headline:$('main h1').first().text(),description,inLanguage:l,image:absoluteImage,mainEntityOfPage:{'@id':canonical+'#webpage'},publisher:{'@id':org}};if($('main').text().includes('Felexia Conseils'))article.author={'@id':org};if(key)article.dateModified=editorialDate;graph.push(article);}
     if(slug==='faq'){const faqPairs=[];$('main details').each((_,element)=>{const question=$(element).find('summary').first().text().replace(/\s+/g,' ').trim();const clone=$(element).clone();clone.find('summary').remove();const answer=clone.text().replace(/\s+/g,' ').trim();if(question&&answer)faqPairs.push([question,answer]);});if(faqPairs.length)graph.push({'@type':'FAQPage','@id':canonical+'#faq',mainEntity:faqPairs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});}
+    if(slug===''&&[].concat(graph[0]['@type']).includes('LegalService')&&[].concat(graph[0]['@type']).includes('LocalBusiness'))graph[0].aggregateRating=googleAggregateRating;
     $('script[type="application/ld+json"]').remove();$('head').append(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/seo.css?v=${version}">`);
     // De-prioritise images lower on the page; never eagerly fetch every photo.
     $('main img').slice(1).removeAttr('fetchpriority').attr({loading:'lazy',decoding:'async'});
