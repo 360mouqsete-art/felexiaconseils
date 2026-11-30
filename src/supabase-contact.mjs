@@ -80,7 +80,11 @@ export async function persistContactToSupabase(payload, {env=process.env, fetche
     if (!inserted.ok) return providerFailure(inserted.status);
     const rows = await inserted.json();
     if (!Array.isArray(rows)) return failure(502, 'delivery_failed');
-    if (rows.length) return confirmed(rows, record);
+    if (rows.length) {
+      const result = confirmed(rows, record);
+      if (result.status === 200) result.created = true;
+      return result;
+    }
 
     // ON CONFLICT DO NOTHING preserves the original submission even after a
     // serverless cold start, a concurrent request, or a lost POST response.
@@ -90,7 +94,9 @@ export async function persistContactToSupabase(payload, {env=process.env, fetche
     existing.searchParams.set('limit', '1');
     const response = await fetcher(existing, {method:'GET', headers:config.headers, redirect:'error', signal:AbortSignal.timeout(12000)});
     if (!response.ok) return providerFailure(response.status);
-    return confirmed(await response.json(), record);
+    const result = confirmed(await response.json(), record);
+    if (result.status === 200) result.created = false;
+    return result;
   } catch {
     // Provider errors can contain secrets or personal data; never return them.
     return failure(502, 'delivery_failed');

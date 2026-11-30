@@ -1,6 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {persistContactToSupabase} from './supabase-contact.mjs';
 import {canonicalOrigin} from './site-origin.mjs';
+import {originPage, sendContactAlert} from './contact-alert.mjs';
 const SERVICE_VALUES=['creation-entreprise','domiciliation','conseil-fiscal','conseil-gestion','formalites-administratives','investir-au-maroc','legal-advisory','modify-company','mre','support','other'];
 const PROFILE_VALUES=['resident','mre','foreign','company'];
 const STRUCTURE_VALUES=['undecided','sarl','sarl-au','sa','sas','filiale','succursale','auto-entrepreneur','association'];
@@ -33,15 +34,24 @@ export function validateContact(input){
 export function createContactHandler({env=process.env,fetcher=fetch}={}){
  const rates=new Map(),delivered=new Map(),inflight=new Map(),payloads=new Map();
  const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
- async function deliver(data){
+ async function alertOffice(payload, page){
+  if(payload.kind!=='contact'&&payload.kind!=='project')return;
+  try{await sendContactAlert({payload,page,env,fetcher});}catch{/* the stored request still succeeds */}
+ }
+ async function deliver(data, page=''){
   const requestId=data.requestId||randomUUID();
   const reference='FLX-'+createHash('sha256').update(requestId).digest('hex').slice(0,8).toUpperCase();
   const cacheKey=`${data.email}:${requestId}:${createHash('sha256').update(JSON.stringify(data)).digest('hex')}`;
   const payload=payloads.get(cacheKey)?.data||{...data,requestId,reference,receivedAt:new Date().toISOString()};delete payload.website;
   if(!payloads.has(cacheKey)){payloads.set(cacheKey,{data:payload,time:Date.now()});setTimeout(()=>payloads.delete(cacheKey),3600000).unref();}
-  if(env.SUPABASE_URL||env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY)return persistContactToSupabase(payload,{env,fetcher});
+  if(env.SUPABASE_URL||env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY){
+   const result=await persistContactToSupabase(payload,{env,fetcher});
+   if(result.status===200&&result.created)await alertOffice(payload,page);
+   return {status:result.status,body:result.body};
+  }
   if(env.CONTACT_WEBHOOK_URL){const target=new URL(env.CONTACT_WEBHOOK_URL);if(target.protocol!=='https:'&&!(env.NODE_ENV==='test'&&target.hostname==='127.0.0.1'))throw new Error('insecure_webhook');
    const response=await fetcher(target,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':requestId,...(env.CONTACT_WEBHOOK_TOKEN?{'Authorization':`Bearer ${env.CONTACT_WEBHOOK_TOKEN}`}:{})},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000),redirect:'error'});if(!response.ok)throw new Error('delivery_failed');
+   await alertOffice(payload,page);
   }else if(env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL&&env.CONTACT_TO_EMAIL){
    const text=Object.entries(payload).filter(([k,v])=>v&&!['requestId','receivedAt'].includes(k)).map(([k,v])=>`${k}: ${v}`).join('\n\n');
    const response=await fetcher('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.RESEND_API_KEY}`,'Idempotency-Key':requestId},body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[env.CONTACT_TO_EMAIL],...(data.email?{reply_to:data.email}:{}),subject:`Felexia — ${data.kind} — ${reference}`,text}),signal:AbortSignal.timeout(12000)});if(!response.ok)throw new Error('delivery_failed');
@@ -68,8 +78,9 @@ export function createContactHandler({env=process.env,fetcher=fetch}={}){
   const data=checked.data;
   if(data.website)return json(res,400,{ok:false,code:'spam'});
   const rate=rates.get(ip)||{start:now,count:0};if(!rates.has(ip))setTimeout(()=>rates.delete(ip),600000).unref();rate.count++;rates.set(ip,rate);if(rate.count>5){res.setHeader('Retry-After','600');return json(res,429,{ok:false,code:'rate_limited'});}
+  const page=originPage(req.headers.referer||req.headers.referrer,allowed);
   const dedupKey=data.requestId?`${data.email}:${data.requestId}:${createHash('sha256').update(JSON.stringify(data)).digest('hex')}`:null;
   if(dedupKey&&delivered.has(dedupKey))return json(res,200,delivered.get(dedupKey).body);
-  try{let job=dedupKey&&inflight.get(dedupKey);if(!job){job=deliver(data);if(dedupKey)inflight.set(dedupKey,job);}const result=await job;if(dedupKey&&result.status===200){delivered.set(dedupKey,{time:now,body:result.body});setTimeout(()=>delivered.delete(dedupKey),3600000).unref();}return json(res,result.status,result.body);}catch{return json(res,502,{ok:false,code:'delivery_failed'});}finally{if(dedupKey)inflight.delete(dedupKey);}
+  try{let job=dedupKey&&inflight.get(dedupKey);if(!job){job=deliver(data,page);if(dedupKey)inflight.set(dedupKey,job);}const result=await job;if(dedupKey&&result.status===200){delivered.set(dedupKey,{time:now,body:result.body});setTimeout(()=>delivered.delete(dedupKey),3600000).unref();}return json(res,result.status,result.body);}catch{return json(res,502,{ok:false,code:'delivery_failed'});}finally{if(dedupKey)inflight.delete(dedupKey);}
  };
 }
