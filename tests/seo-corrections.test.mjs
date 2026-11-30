@@ -13,10 +13,11 @@ test('contact mobile matches the Google Business number and the office line stay
     const $ = page(`dist/${lang}/contact/index.html`);
     const mobile = $('main a[href^="tel:"]').filter((_, el) => /Mobile|المحمول/.test($(el).text())).first();
     assert.equal(mobile.attr('href'), 'tel:+212661080862', lang);
-    assert.match(mobile.text(), /06 61 08 08 62/);
+    assert.match(mobile.text(), /\+212 6 61 08 08 62/);
     const office = $('main a[href="tel:+212520825825"]').filter((_, el) => /Bureau|Office|المكتب/.test($(el).text()));
     assert.ok(office.length, lang);
     assert.match(office.first().text(), /520 825 825/);
+    assert.ok(mobile.index() < office.first().index(), lang);
   }
 });
 

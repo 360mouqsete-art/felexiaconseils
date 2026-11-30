@@ -38,7 +38,9 @@ function brandText(value) {
   if(value.trim()==='Oasis Offices Latitudes')return value.replace('Oasis Offices Latitudes',company.name);
   return value.replace(/contact@mylegal\.ma/gi,company.email)
     .replace(/mylegal(?:\.ma)?(?:\s+SARL\s*AU)?/gi,company.name)
-    .replace(/\+212\s*6\s*00\s*71\s*00\s*60/g,company.phone)
+    .replace(/\+212\s*6\s*00\s*71\s*00\s*60/g,company.mobilePhone)
+    .replace(/\+212[\s\u00a0]*661[\s\u00a0]*080[\s\u00a0]*862/g,company.mobilePhone)
+    .replace(/06[\s\u00a0]*61[\s\u00a0]*08[\s\u00a0]*08[\s\u00a0]*62/g,company.mobilePhone)
     .replace(/Oasis Offices Latitudes,?\s*(?:Route de l['’]Oasis[, —·]*\s*)?(?:Bureau 304[, —·]*\s*)?(?:Maarif[, —·]*\s*)?(?:Casablanca)?/gi,company.address)
     .replace(/Route de l['’]Oasis\s*[·—,]?\s*Maarif,?\s*Casablanca/gi,'Mabrouka · Marrakech, Maroc')
     .replace(/Quartier Maarif/gi,'Mabrouka, Marrakech').replace(/Bureau 304/g,'Immeuble 3 · Appartement 4')
@@ -53,7 +55,7 @@ function brandText(value) {
 }
 
 const formZone = content => `<div class="felexia-form-zone">${content}</div>`;
-const contactBlock = () => `<div><h3 class="felexia-contact-title">Contactez-nous</h3><ul class="felexia-contact-details text-sm text-brand-midnight/85"><li><a href="${esc(mapHref)}">${esc(company.address)}</a></li><li><a href="tel:${company.officeTel}">Bureau : ${company.officePhone}</a></li><li><a href="https://wa.me/${company.whatsapp}">WhatsApp : ${company.whatsappDisplay}</a></li><li><a href="mailto:${company.email}">${company.email}</a></li></ul></div>`;
+const contactBlock = () => `<div><h3 class="felexia-contact-title">Contactez-nous</h3><ul class="felexia-contact-details text-sm text-brand-midnight/85"><li><a href="${esc(mapHref)}">${esc(company.address)}</a></li><li><a href="tel:${company.tel}">Mobile : ${company.mobilePhone}</a></li><li><a href="tel:${company.officeTel}">Bureau : ${company.officePhone}</a></li><li><a href="https://wa.me/${company.whatsapp}">WhatsApp : ${company.whatsappDisplay}</a></li><li><a href="mailto:${company.email}">${company.email}</a></li></ul></div>`;
 
 export function renderReferenceSite(existing) {
   const pages=[...manifest().pages,{route:'/guides/page/2',file:'reference/mylegal/pages/guides-page-2.html'}];
@@ -131,7 +133,7 @@ export function renderReferenceSite(existing) {
       const fragment=load(contactForm('fr'),null,false);fragment('form>h2').remove();
       const form=fragment('form').prop('outerHTML');
       $('main form').replaceWith(`<div class="felexia-form-zone is-embedded">${form}</div>`);
-      const mobile=$('main a[href^="tel:"]').first();const office=mobile.clone();office.find('h3').text('Bureau');office.find('p').text(company.officePhone);office.attr('href','tel:'+company.officeTel);mobile.before(office);mobile.find('h3').text('Mobile');mobile.find('p').text(company.mobileDisplay);mobile.attr('href','tel:'+company.mobileTel);
+      const mobile=$('main a[href^="tel:"]').first();const office=mobile.clone();office.find('h3').text('Bureau');office.find('p').text(company.officePhone);office.attr('href','tel:'+company.officeTel);mobile.after(office);mobile.find('h3').text('Mobile');mobile.find('p').text(company.mobilePhone);mobile.attr('href','tel:'+company.mobileTel);
       $('main a').filter((_,e)=>$(e).text().trim()==='Prendre rendez-vous').attr('href','/fr/rendez-vous/');
       $('main a[href*="google.com/maps"]').filter((_,e)=>/avis|expérience/i.test($(e).text())).remove();
       $('main dl').filter((_,e)=>/Lundi|Vendredi/.test($(e).text())).replaceWith('<p>Accueil au cabinet sur rendez-vous.</p><a class="text-brand-ocean" href="/fr/rendez-vous/">Choisir mes préférences de rendez-vous →</a>');
@@ -191,7 +193,7 @@ export function renderReferenceSite(existing) {
     const css=[...baseCss,'/mylegal/site-inline.css','/mylegal/identity.css','/mylegal/behavior.css','/mylegal/forms.css','/mylegal/legacy.css','/mylegal/site.css','/header-tools.css','/theme.css','/mylegal/locale.css'];
     const scripts=['/mylegal/interaction-copy.js','/mylegal/home.js','/mylegal/pages.js','/app.js'];
     $('html').attr({lang:'fr',dir:'ltr'});$('body').attr('data-lang','fr');
-    $('head').html(`<meta charset="utf-8"><script src="/theme.js?v=${version}"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#2446D8"><link rel="canonical" href="${canonical}">${alternates.map(x=>`<link rel="alternate" hreflang="${x.l}" href="${company.origin+x.path}">`).join('')}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${company.origin}/assets/logo-original.png"><link rel="icon" href="/assets/logo-simple-mark.svg" type="image/svg+xml">${css.map(x=>`<link rel="stylesheet" href="${x}?v=${version}">`).join('')}${scripts.map(x=>`<script src="${x}?v=${version}" defer></script>`).join('')}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ProfessionalService',name:company.name,url:company.origin,logo:company.origin+'/assets/logo-original.png',email:company.email,telephone:company.officeTel,areaServed:'MA',address:{'@type':'PostalAddress',streetAddress:company.address,addressCountry:'MA'}}).replace(/</g,'\\u003c')}</script>`);
+    $('head').html(`<meta charset="utf-8"><script src="/theme.js?v=${version}"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#2446D8"><link rel="canonical" href="${canonical}">${alternates.map(x=>`<link rel="alternate" hreflang="${x.l}" href="${company.origin+x.path}">`).join('')}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${company.origin}/assets/logo-original.png"><link rel="icon" href="/assets/logo-simple-mark.svg" type="image/svg+xml">${css.map(x=>`<link rel="stylesheet" href="${x}?v=${version}">`).join('')}${scripts.map(x=>`<script src="${x}?v=${version}" defer></script>`).join('')}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ProfessionalService',name:company.name,url:company.origin,logo:company.origin+'/assets/logo-original.png',email:company.email,telephone:company.mobilePhone,areaServed:'MA',address:{'@type':'PostalAddress',streetAddress:company.address,addressCountry:'MA'}}).replace(/</g,'\\u003c')}</script>`);
     $('body').prepend('<a class="felexia-skip" href="#main">Aller au contenu</a>');
     return $.html();
   }
