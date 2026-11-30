@@ -10,7 +10,7 @@ const copy = {
     h1a: 'Felexia Conseils',
     h1b: 'Créez et développez',
     h1c: 'votre entreprise au Maroc.',
-    lead: 'Un cabinet à Marrakech pour la création de société, la domiciliation et les modifications. Un devis précède tout engagement.',
+    lead: 'Un cabinet à Marrakech fondé par un ancien Inspecteur Divisionnaire des Impôts : création de société, domiciliation et modifications, même depuis l’étranger. Votre devis avant tout engagement.',
     primary: 'Créer une société',
     quiet: 'Demander un devis',
     quoteFree: 'Devis gratuit',
@@ -25,7 +25,7 @@ const copy = {
     stepsP: 'Les pièces et l’ordre se précisent avec le cabinet.',
     t1: 'Échange', t1d: 'Votre situation, la forme envisagée et les pièces à réunir.',
     t2: 'Statuts', t2d: 'Rédaction et signature, y compris par procuration.',
-    t3: 'Dossier', t3d: privateAdvice.fr,
+    t3: 'Dossier', t3d: 'Nous préparons le dossier avec vous, pièce par pièce, et vous savez à chaque étape ce qui reste à faire.',
     t4: 'Suite', t4d: 'Domiciliation, modifications et questions après l’immatriculation.',
     close: 'Parlons de votre projet.',
     closeP: 'Écrivez au cabinet ou prenez rendez-vous. Le devis vient avant l’engagement.',
@@ -33,14 +33,14 @@ const copy = {
     advice: privateAdvice.fr,
     paperA: 'Statuts', paperB: 'Dossier',
     more: 'Pour aller plus loin',
-    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides'
+    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides', l7: 'Facturer dès l’immatriculation : FelexiaERP'
   },
   en: {
     kicker: 'Marrakech · Moroccans abroad · foreign investors',
     h1a: 'Felexia Conseils',
     h1b: 'Form and grow',
     h1c: 'your company in Morocco.',
-    lead: 'A Marrakech firm for company formation, a registered office and later changes. A quote comes before any commitment.',
+    lead: 'A Marrakech firm founded by a former Divisional Tax Inspector: company formation, registered office and later changes, even from abroad. Your quote comes before any commitment.',
     primary: 'Form a company',
     quiet: 'Request a quote',
     quoteFree: 'Free quote',
@@ -55,7 +55,7 @@ const copy = {
     stepsP: 'The documents and their order are confirmed with the firm.',
     t1: 'A conversation', t1d: 'Your situation, the form you have in mind and the papers to gather.',
     t2: 'Bylaws', t2d: 'Drafting and signature, including under a power of attorney.',
-    t3: 'File', t3d: privateAdvice.en,
+    t3: 'File', t3d: 'We prepare the file with you, document by document, and you always know what is left to do.',
     t4: 'Afterward', t4d: 'Domiciliation, amendments and questions once the company exists.',
     close: 'Tell us about the project.',
     closeP: 'Write to the firm or book a meeting. The quote comes first.',
@@ -63,7 +63,7 @@ const copy = {
     advice: privateAdvice.en,
     paperA: 'Bylaws', paperB: 'File',
     more: 'Read on',
-    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides'
+    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Invoice from day one: FelexiaERP'
   },
   ar: {
     kicker: 'مراكش · مغاربة العالم · مستثمرون أجانب',
@@ -93,7 +93,7 @@ const copy = {
     advice: privateAdvice.ar,
     paperA: 'النظام الأساسي', paperB: 'الملف',
     more: 'للمتابعة',
-    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة'
+    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'FelexiaERP'
   }
 };
 
@@ -206,6 +206,7 @@ function markup(lang) {
     <a href="${p('guides/creer-une-sarl-maroc/')}">${c.l4}</a>
     <a href="${p('guides/mre-etranger/')}">${c.l5}</a>
     <a href="${p('guides/')}">${c.l6}</a>
+    <a href="https://www.felexia.pro/?utm_source=felexiaconseils.com&amp;utm_medium=referral&amp;utm_campaign=home" rel="noopener" target="_blank">${c.l7}</a>
   </nav>
 </div>`;
 }
