@@ -1,8 +1,10 @@
 import {createHash} from 'node:crypto';
 import {privateAdvice} from './private-status.mjs';
 import {company} from './content.mjs';
+import {googleMapsUrl, googleReviews} from './google-reviews.mjs';
 
-const version = createHash('sha1').update('home-d-illustrated-v2').digest('hex').slice(0, 8);
+const version = createHash('sha1').update('home-d-reviews-v1').digest('hex').slice(0, 8);
+const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
 const copy = {
   fr: {
@@ -32,6 +34,11 @@ const copy = {
     book: 'Prendre rendez-vous',
     advice: privateAdvice.fr,
     paperA: 'Statuts', paperB: 'Dossier',
+    rating: '5,0 sur Google · 16 avis',
+    ratingLabel: '5 sur 5',
+    reviewsTitle: 'Avis Google',
+    reviewSource: 'Avis Google',
+    translation: 'traduction',
     more: 'Pour aller plus loin',
     l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides', l7: 'Facturer dès l’immatriculation : FelexiaERP'
   },
@@ -62,6 +69,11 @@ const copy = {
     book: 'Book a meeting',
     advice: privateAdvice.en,
     paperA: 'Bylaws', paperB: 'File',
+    rating: '5.0 on Google · 16 reviews',
+    ratingLabel: '5 out of 5',
+    reviewsTitle: 'Avis Google',
+    reviewSource: 'Avis Google',
+    translation: 'traduction',
     more: 'Read on',
     l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Invoice from day one: FelexiaERP'
   },
@@ -92,10 +104,29 @@ const copy = {
     book: 'حجز موعد',
     advice: privateAdvice.ar,
     paperA: 'النظام الأساسي', paperB: 'الملف',
+    rating: '5.0 على Google · 16 تقييمًا',
+    ratingLabel: '5 من 5',
+    reviewsTitle: 'Avis Google',
+    reviewSource: 'Avis Google',
+    translation: 'traduction',
     more: 'للمتابعة',
     l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'FelexiaERP'
   }
 };
+
+function reviewCards(lang) {
+  return googleReviews.map(review => {
+    const translated = lang === 'fr' ? review.fr : lang === 'en' ? review.en : review.ar;
+    const translation = translated
+      ? `<p class="d-review-tr" lang="${lang}"><span>${esc(copy[lang].translation)}</span> ${esc(translated)}</p>`
+      : '';
+    return `<article class="d-review">
+      <p class="d-review-who"><strong>${esc(review.name)}</strong> <span class="d-stars" aria-label="${esc(copy[lang].ratingLabel)}">★★★★★</span> <span>${esc(copy[lang].reviewSource)}</span></p>
+      <blockquote lang="${review.lang}"><p>${esc(review.text)}</p></blockquote>
+      ${translation}
+    </article>`;
+  }).join('');
+}
 
 function heroArt() {
   return `<svg class="d-scene" viewBox="0 0 640 520" aria-hidden="true">
@@ -174,6 +205,7 @@ function markup(lang) {
       <p class="d-kicker">${c.kicker}</p>
       <h1><span class="d-grad">${c.h1b}</span> ${c.h1c}</h1>
       <p class="d-brand">${c.h1a}</p>
+      <p class="d-rate"><a class="d-google" href="${googleMapsUrl}" target="_blank" rel="noopener"><span class="d-stars" aria-hidden="true">★★★★★</span> ${esc(c.rating)}</a></p>
       <p class="d-actions"><a class="d-primary" href="https://wa.me/${company.whatsapp}">WhatsApp</a><a class="d-quiet" href="${p('contact/')}">${c.quoteFree}</a></p>
       <p class="d-lead">${c.lead}</p>
       <p class="d-scope">${c.advice}</p>
@@ -194,6 +226,10 @@ function markup(lang) {
   <section class="d-steps" aria-labelledby="d-steps" data-reveal>
     <div class="d-steps-head"><h2 id="d-steps">${c.steps}</h2><p>${c.stepsP}</p></div>
     <ol>${steps}</ol>
+  </section>
+  <section class="d-reviews" aria-labelledby="d-reviews" data-reveal>
+    <h2 id="d-reviews">${esc(c.reviewsTitle)}</h2>
+    <div class="d-review-grid">${reviewCards(lang)}</div>
   </section>
   <section class="d-close" data-reveal>
     <div><h2>${c.close}</h2><p>${c.closeP}</p></div>
