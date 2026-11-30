@@ -314,6 +314,11 @@ export function renderGuidesSite(pages) {
       if (target && !String(target.html || '').includes('declaration-accident-du-travail-maroc-2026')) target.html += workAccidentNote;
     }
   }
+  const liaisonReturnSlugs = new Set(['succursale-au-maroc','filiale-ou-succursale-maroc','succursale-dune-societe-etrangere']);
+  const liaisonNote = `<p data-related-guide="bureau-de-liaison-maroc-2026">Le bureau de liaison n’est pas décrit comme une succursale. Le guide <a href="/fr/guides/bureau-de-liaison-maroc-2026/">Bureau de liaison au Maroc 2026</a> reprend ce que l’instruction de change de 2026 et le code des impôts disent, et ce qu’ils ne disent pas. Felexia Conseils est un cabinet privé : il n’ouvre pas ce bureau à la place de la société.</p>`;
+  for (const guide of catalogues.fr) {
+    if (liaisonReturnSlugs.has(guide.slug) && !String(guide.html || '').includes('bureau-de-liaison-maroc-2026')) guide.html = `${guide.html || ''}${liaisonNote}`;
+  }
   // Ministry editorial is a separate, explicit publication set. Reserve every
   // translated route before metadata is rendered so all alternates are real.
   for (const item of ministryData.articles) {
