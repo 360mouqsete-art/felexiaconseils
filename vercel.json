@@ -54,6 +54,26 @@
       "statusCode": 301
     },
     {
+      "source": "/:locale(fr|en|ar)/guides/calcul-de-lis/",
+      "destination": "/:locale/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(fr|en|ar)/guides/cotisations-cnss-2026-taux-assiettes/",
+      "destination": "/:locale/guides/cotisations-cnss-maroc-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(fr|en|ar)/guides/taxe-sur-la-valeur-ajoutee-tva-au-maroc/",
+      "destination": "/:locale/guides/tva-au-maroc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(fr|en|ar)/guides/succursale-au-maroc/",
+      "destination": "/:locale/guides/filiale-ou-succursale-maroc/",
+      "statusCode": 301
+    },
+    {
       "source": "/",
       "destination": "/fr/",
       "statusCode": 308

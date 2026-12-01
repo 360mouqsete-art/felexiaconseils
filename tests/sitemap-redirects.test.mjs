@@ -13,10 +13,14 @@ test('redirected guide addresses are recognised in every language', () => {
     '/ar/guides/brief-besoins-avant-choix-erp/',
     '/en/guides/erp-needs-brief-before-selection/',
     '/ar/guides/موجز-الاحتياجات-قبل-اختيار-نظام-تدبير/',
+    '/fr/guides/calcul-de-lis/',
+    '/en/guides/cotisations-cnss-2026-taux-assiettes/',
+    '/ar/guides/taxe-sur-la-valeur-ajoutee-tva-au-maroc/',
+    '/fr/guides/succursale-au-maroc/',
     '/fr/guides/7-principes-comptables-au-maroc/',
     '/guides/creer-une-sarl-maroc/'
   ]) assert.equal(isRedirectedPath(origin + path), true, path);
-  for (const path of ['/fr/', '/fr/contact/', '/fr/creation-entreprise/', '/fr/guides/', '/fr/guides/creer-une-sarl-maroc/', '/en/guides/radiation-registre-de-commerce-maroc-2026/']) {
+  for (const path of ['/fr/', '/fr/contact/', '/fr/creation-entreprise/', '/fr/guides/', '/fr/guides/creer-une-sarl-maroc/', '/fr/guides/calcul-de-limpot-sur-les-societes/', '/fr/guides/cotisations-cnss-maroc-2026/', '/fr/guides/tva-au-maroc/', '/fr/guides/filiale-ou-succursale-maroc/', '/en/guides/radiation-registre-de-commerce-maroc-2026/']) {
     assert.equal(isRedirectedPath(path), false, path);
   }
 });

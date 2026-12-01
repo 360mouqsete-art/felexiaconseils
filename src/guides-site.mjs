@@ -8,6 +8,7 @@ import {originalGuidesFor} from './original-guides.mjs';
 import {guideThemes, themeOfCategory, themeLabel} from './guide-themes.mjs';
 import {isUnpublishedAccountingGuide, publishedSlugFor, unpublishedAccountingSlugs} from './unpublished-accounting-guides.mjs';
 import {withdrawnGuideSlugs} from './withdrawn-guides.mjs';
+import {duplicateGuideSlugs} from './duplicate-guides.mjs';
 import {scrubAccountingText} from './accounting-language.mjs';
 
 // Extend the existing, already localised Guides templates at build time. Only
@@ -279,7 +280,7 @@ function renderThemePages(pages) {
 }
 
 export function renderGuidesSite(pages) {
-  for (const lang of ['fr','en','ar']) for (const slug of [...unpublishedAccountingSlugs, ...withdrawnGuideSlugs]) delete pages[articleFile(slug, lang)];
+  for (const lang of ['fr','en','ar']) for (const slug of [...unpublishedAccountingSlugs, ...withdrawnGuideSlugs, ...duplicateGuideSlugs]) delete pages[articleFile(slug, lang)];
   const importedData = readJson('./guides-imported.json', []);
   const imported = Array.isArray(importedData) ? importedData : importedData.articles || [];
   const ministryData = readJson('./guides-ministry.json', {articles:[]});
@@ -293,7 +294,7 @@ export function renderGuidesSite(pages) {
   const workAccidentSlugs = new Set(['contrat-de-travail-au-maroc','embaucher-premier-salarie-maroc','declaration-cnss-maroc','guide-damancom-cnss-maroc']);
   const workAccidentNote = `<p data-related-guide="declaration-accident-du-travail-maroc-2026">La déclaration d’un accident du travail suit la loi n° 18-12. Elle n’est pas la formalité décrite dans la page ci-dessus. Le guide <a href="/fr/guides/declaration-accident-du-travail-maroc-2026/">Déclaration d’un accident du travail au Maroc 2026</a> indique qui déclare, à qui, et avec quels documents. Felexia Conseils est un cabinet privé de conseil : il ne déclare pas l’accident et ne délivre pas le certificat de l’employeur.</p>`;
   for (const item of imported) {
-    if (isUnpublishedAccountingGuide(item.slug) || withdrawnGuideSlugs.includes(item.slug)) continue;
+    if (isUnpublishedAccountingGuide(item.slug) || withdrawnGuideSlugs.includes(item.slug) || duplicateGuideSlugs.includes(item.slug)) continue;
     const slug = publishedSlugFor(item.slug);
     const previous = catalogues.fr.find(guide => guide.slug === slug);
     if (previous) {
@@ -314,7 +315,7 @@ export function renderGuidesSite(pages) {
       if (target && !String(target.html || '').includes('declaration-accident-du-travail-maroc-2026')) target.html += workAccidentNote;
     }
   }
-  const liaisonReturnSlugs = new Set(['succursale-au-maroc','filiale-ou-succursale-maroc','succursale-dune-societe-etrangere']);
+  const liaisonReturnSlugs = new Set(['filiale-ou-succursale-maroc','succursale-dune-societe-etrangere']);
   const liaisonNote = `<p data-related-guide="bureau-de-liaison-maroc-2026">Le bureau de liaison n’est pas décrit comme une succursale. Le guide <a href="/fr/guides/bureau-de-liaison-maroc-2026/">Bureau de liaison au Maroc 2026</a> reprend ce que l’instruction de change de 2026 et le code des impôts disent, et ce qu’ils ne disent pas. Felexia Conseils est un cabinet privé : il n’ouvre pas ce bureau à la place de la société.</p>`;
   for (const guide of catalogues.fr) {
     if (liaisonReturnSlugs.has(guide.slug) && !String(guide.html || '').includes('bureau-de-liaison-maroc-2026')) guide.html = `${guide.html || ''}${liaisonNote}`;

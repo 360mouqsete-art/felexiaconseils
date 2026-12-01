@@ -123,9 +123,9 @@ export const lot7 = [
             'أصدر مكتب الصرف المنشور العام لعمليات الصرف 2026. وتقول صفحته إن المقتضيات تدخل حيز التنفيذ في فاتح يناير 2026. وفي هذا المنشور، تُستعمل عبارة «مكتب ارتباط» مرتين، في اتجاهين لا يجوز خلطهما. والمادة 170 تخص الاستثمار الأجنبي بالمغرب. وأحد أشكاله إحداث فرع أو مكتب تمثيل أو ارتباط. ثم يخص المنشور استثمار شخص معنوي مغربي بالخارج. وأحد أشكاله فتح مكاتب ارتباط أو تمثيل أو فروع خارج المغرب. وتعالج هذه الصفحة أولاً المكتب الذي تفتحه شركة أجنبية بالمغرب. ونظام المكتب الذي تفتحه شركة مغربية بالخارج باب آخر، في الأسفل.'
           ),
           t(
-            'La même liste figure sur la foire aux questions de l’Office : création d’une succursale ou d’un bureau de représentation ou de liaison. Le [guide de la filiale et de la succursale](guides/filiale-ou-succursale-maroc) et les pages françaises sur la [succursale](/fr/guides/succursale-au-maroc/) et la [succursale d’une société étrangère](/fr/guides/succursale-dune-societe-etrangere/) traitent de la succursale. Ils ne définissent pas le bureau de liaison. Cette page ne recopie pas ces guides.',
-            'The same list appears on the Office’s questions page: creation of a branch or of a representation or liaison office. The [subsidiary and branch guide](guides/filiale-ou-succursale-maroc) and the French pages on the [branch](/fr/guides/succursale-au-maroc/) and the [branch of a foreign company](/fr/guides/succursale-dune-societe-etrangere/) deal with the branch. They do not define the liaison office. This page does not copy those guides.',
-            'واللائحة نفسها في أسئلة مكتب الصرف: إحداث فرع أو مكتب تمثيل أو ارتباط. ويعالج [دليل الشركة التابعة والفرع](guides/filiale-ou-succursale-maroc) والصفحتان الفرنسيتان عن [الفرع](/fr/guides/succursale-au-maroc/) و[فرع شركة أجنبية](/fr/guides/succursale-dune-societe-etrangere/) الفرع. وهما لا يعرّفان مكتب الارتباط. وهذه الصفحة لا تنسخ تلك الأدلة.'
+            'La même liste figure sur la foire aux questions de l’Office : création d’une succursale ou d’un bureau de représentation ou de liaison. Le [guide de la filiale et de la succursale](guides/filiale-ou-succursale-maroc) et la page sur la [succursale d’une société étrangère](/fr/guides/succursale-dune-societe-etrangere/) traitent de la succursale. Ils ne définissent pas le bureau de liaison. Cette page ne recopie pas ces guides.',
+            'The same list appears on the Office’s questions page: creation of a branch or of a representation or liaison office. The [subsidiary and branch guide](guides/filiale-ou-succursale-maroc) and the page on the [branch of a foreign company](/fr/guides/succursale-dune-societe-etrangere/) deal with the branch. They do not define the liaison office. This page does not copy those guides.',
+            'واللائحة نفسها في أسئلة مكتب الصرف: إحداث فرع أو مكتب تمثيل أو ارتباط. ويعالج [دليل الشركة التابعة والفرع](guides/filiale-ou-succursale-maroc) وصفحة [فرع شركة أجنبية](/fr/guides/succursale-dune-societe-etrangere/) الفرع. وهما لا يعرّفان مكتب الارتباط. وهذه الصفحة لا تنسخ تلك الأدلة.'
           )
         ]
       },
@@ -239,7 +239,6 @@ export const lot7 = [
     ],
     links:[
       link('guides/filiale-ou-succursale-maroc', 'Filiale ou succursale', 'Subsidiary or branch', 'شركة تابعة أو فرع'),
-      link('/fr/guides/succursale-au-maroc/', 'La succursale', 'The branch', 'الفرع'),
       link('/fr/guides/succursale-dune-societe-etrangere/', 'Succursale d’une société étrangère', 'Branch of a foreign company', 'فرع شركة أجنبية'),
       link('contact', 'Demander un échange', 'Request a conversation', 'طلب حوار')
     ],
