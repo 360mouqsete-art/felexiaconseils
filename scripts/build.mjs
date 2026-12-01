@@ -23,7 +23,46 @@ await writeFile('dist/route-manifest.json',JSON.stringify(Object.keys(pages).map
 await writeFile('public/mylegal/legacy.css','@scope (.felexia-legacy) {\n'+await readFile('public/styles.css','utf8')+'\n}\n');
 await cp('public', 'dist', {recursive:true});
 const hashes=Object.fromEntries(await Promise.all(['app.js','styles.css'].map(async name=>[name,createHash('sha256').update(await readFile('public/'+name)).digest('hex').slice(0,12)])));
-for(const [path,source] of Object.entries(pages)){ const file=`dist/${path}`;const html=scrubAccountingHtml(source).replace('/app.js"',`/app.js?v=${hashes['app.js']}"`).replace('/styles.css"',`/styles.css?v=${hashes['styles.css']}"`);pages[path]=html;await mkdir(file.slice(0,file.lastIndexOf('/')), {recursive:true}); await writeFile(file,html); }
+const titleBrand=' | Felexia Conseils';
+const danglingTitleWord=new Set(['de','des','du','la','le','les','et','au','aux','un','une','pour','sur','ou','à','a','d','l','avec','dans','par','que','qui']);
+function fitPublicTitle(value){
+  if(value.length<=60)return value;
+  const branded=value.endsWith(titleBrand);
+  let topic=branded?value.slice(0,-titleBrand.length):value;
+  const budget=branded?60-titleBrand.length:60;
+  for(const separator of [' : ',' — ',' – ',' - ']){
+    if(!topic.includes(separator))continue;
+    const left=topic.split(separator)[0].trim();
+    if(left.length>=18&&left.length<=budget){topic=left;break;}
+  }
+  if(topic.length>budget){
+    const kept=[];
+    for(const word of topic.split(/\s+/)){
+      const trial=[...kept,word].join(' ');
+      if(trial.length>budget)break;
+      kept.push(word);
+    }
+    topic=kept.join(' ');
+  }
+  const words=topic.split(/\s+/);
+  while(words.length>2&&danglingTitleWord.has(words.at(-1).toLowerCase().replace(/[.,:;]+$/,'')))words.pop();
+  topic=words.join(' ').replace(/[\s:–—-]+$/,'');
+  return topic+(branded?titleBrand:'');
+}
+for(const [path,source] of Object.entries(pages)){
+  const file=`dist/${path}`;
+  let html=scrubAccountingHtml(source).replace('/app.js"',`/app.js?v=${hashes['app.js']}"`).replace('/styles.css"',`/styles.css?v=${hashes['styles.css']}"`);
+  const $=load(html);
+  const fitted=fitPublicTitle($('title').first().text());
+  if(fitted&&fitted!==$('title').first().text()){
+    $('title').first().text(fitted);
+    $('meta[property="og:title"],meta[name="twitter:title"]').attr('content',fitted);
+    html=$.html();
+  }
+  pages[path]=html;
+  await mkdir(file.slice(0,file.lastIndexOf('/')), {recursive:true});
+  await writeFile(file,html);
+}
 const routes=Object.entries(pages).filter(([p,html])=>{
   if(p==='index.html'||isRedirectedPath('/'+p.replace(/index\.html$/,'')))return false;
   const $=load(html);

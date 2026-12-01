@@ -881,6 +881,24 @@
   ],
   "headers": [
     {
+      "source": "/:locale(fr|en|ar)/guides/page/:page/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/:locale(fr|en|ar)/guides/theme/:theme/page/:page/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
