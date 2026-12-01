@@ -82,5 +82,25 @@
   "d10b8ed3eb01": {
     "en": "WhatsApp: 06 61 40 03 52",
     "ar": "واتساب: 06 61 40 03 52"
+  },
+  "ecf4d9f8a1b6": {
+    "en": "Mail scanning as set out in your contract",
+    "ar": "رقمنة البريد وفق الترتيبات المحددة في عقدكم"
+  },
+  "707ce924c668": {
+    "en": "Mail forwarding through the channel agreed in your contract",
+    "ar": "إرسال البريد عبر القناة المتفق عليها في العقد"
+  },
+  "4aaae262dbd6": {
+    "en": "Mail received in your company's name",
+    "ar": "استقبال البريد باسم شركتكم"
+  },
+  "1f79c802a812": {
+    "en": "Document handover as set out in your contract",
+    "ar": "تسليم الوثائق وفق الترتيبات المحددة في عقدكم"
+  },
+  "af5f5b87d7cc": {
+    "en": "What your domiciliation contract covers",
+    "ar": "ما يتضمنه عقد التوطين"
   }
 }
