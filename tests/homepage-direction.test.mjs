@@ -44,7 +44,12 @@ test('the homepages quote the six Google reviews and link the 5.0 badge', () => 
     page('.d-review').each((index, element) => {
       const review = googleReviews[index];
       const card = page(element);
-      assert.equal(card.find('blockquote p').text(), review.text);
+      const quote = card.find('blockquote');
+      assert.equal(quote.find('p').text(), review.text);
+      if (lang === 'ar' && review.lang !== 'ar') {
+        assert.equal(quote.attr('dir'), 'ltr');
+        assert.equal(quote.attr('lang'), review.lang);
+      }
       assert.equal(card.find('.d-review-who strong').text(), review.name);
       assert.equal(card.find('.d-stars').text(), '★★★★★');
       assert.match(card.text(), /Avis Google/);

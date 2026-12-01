@@ -122,7 +122,7 @@ function reviewCards(lang) {
       : '';
     return `<article class="d-review">
       <p class="d-review-who"><strong>${esc(review.name)}</strong> <span class="d-stars" aria-label="${esc(copy[lang].ratingLabel)}">★★★★★</span> <span>${esc(copy[lang].reviewSource)}</span></p>
-      <blockquote lang="${review.lang}"><p>${esc(review.text)}</p></blockquote>
+      <blockquote lang="${review.lang}"${review.lang === 'ar' ? '' : ' dir="ltr"'}><p>${esc(review.text)}</p></blockquote>
       ${translation}
     </article>`;
   }).join('');

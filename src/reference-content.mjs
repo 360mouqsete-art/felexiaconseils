@@ -50,12 +50,12 @@ const replacements = new Map(Object.entries({
   "Faites ce que vous aimez faire, on s'occupe du juridique.": 'Concentrez-vous sur votre activité avec un accompagnement pour vos formalités.',
   'Notre équipe vous répond rapidement.': 'Parlons de votre projet.',
   'Réponse rapide pendant les heures ouvrées': 'Échangez directement avec le cabinet',
-  'Scan des courriers en temps réel': 'Modalités de numérisation du courrier à convenir',
-  'Notification immédiate par WhatsApp et e-mail': 'Canaux de transmission du courrier à convenir',
-  'Réception et gestion du courrier au nom de votre société': 'Organisation de la réception du courrier à préciser',
-  'Mise à disposition sécurisée des documents': 'Modalités de remise des documents à préciser',
+  'Scan des courriers en temps réel': 'Numérisation du courrier selon les modalités fixées dans votre contrat',
+  'Notification immédiate par WhatsApp et e-mail': 'Transmission du courrier par le canal choisi avec vous au contrat',
+  'Réception et gestion du courrier au nom de votre société': 'Réception du courrier au nom de votre société',
+  'Mise à disposition sécurisée des documents': 'Remise des documents selon les modalités fixées dans votre contrat',
   'Domiciliation incluse dès la création': 'Domiciliation à prévoir selon votre projet',
-  'Ce que comprend la domiciliation': 'Les points à préciser pour votre domiciliation',
+  'Ce que comprend la domiciliation': 'Ce que prévoit votre contrat de domiciliation',
   'Une domiciliation professionnelle à Casablanca': 'Une domiciliation adaptée à votre activité',
   'Adresse professionnelle reconnue': 'Adresse professionnelle adaptée au projet',
   'Réception et gestion du courrier': 'Organisation de votre courrier',
@@ -273,9 +273,13 @@ export function adaptReferenceContent($, route) {
 
   if (!isGuide) {
     $('main li').each((_, el) => { if (officialDeliverables.has(normalize($(el).text()))) $(el).remove(); });
-    $('main article').each((_, article) => {
-      if ($(article).find('li').length && !$(article).text().includes(privateAdvice.fr)) $(article).find('ul').first().after(`<p>${privateAdvice.fr}</p>`);
-    });
+    // Une seule fois par page, centrée sous la grille : la répéter sous chaque pack sonnait défensif (audit 30/11).
+    const offerArticles = $('main article').filter((_, article) => $(article).find('li').length > 0);
+    if (offerArticles.length && !$('main').text().includes(privateAdvice.fr)) {
+      const sentence = `<p class="mt-8 text-sm leading-relaxed text-center felexia-private-advice">${privateAdvice.fr}</p>`;
+      const grid = offerArticles.last().parents('ul,ol').filter((_, el) => /\bgrid\b/.test($(el).attr('class') || '')).first();
+      (grid.length ? grid : offerArticles.last().parent()).after(sentence);
+    }
     $('main ul').filter((_, el) => !$(el).children('li').length).each((_, el) => { $(el).replaceWith(`<p>${privateAdvice.fr}</p>`); });
   }
   const values = metadata[route];
