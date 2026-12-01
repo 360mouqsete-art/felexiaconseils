@@ -1,4 +1,20 @@
 (() => {
+  const hero = document.querySelector('.d-hero');
+  const bar = document.querySelector('.fx-mobile-actions');
+  const narrow = window.matchMedia('(max-width: 900px)');
+  if (hero && bar && 'IntersectionObserver' in window) {
+    const place = () => {
+      if (!narrow.matches) {
+        bar.classList.remove('is-stuck');
+        return;
+      }
+      const passed = hero.getBoundingClientRect().bottom <= 0;
+      bar.classList.toggle('is-stuck', passed);
+    };
+    new IntersectionObserver(place, {threshold: 0}).observe(hero);
+    narrow.addEventListener('change', place);
+    place();
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   document.documentElement.classList.add('d-motion');

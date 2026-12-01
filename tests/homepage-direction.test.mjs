@@ -61,3 +61,21 @@ test('the homepages quote the six Google reviews and link the 5.0 badge', () => 
   }
   assert.match($('a.d-google').text(), /5,0 sur Google · 16 avis/);
 });
+
+test('the homepage hero leads with the title, the Google chip and one pair of actions', () => {
+  const lead = "Un cabinet de conseil juridique, social et fiscal à Marrakech : création de société, domiciliation et modifications, même depuis l'étranger. Votre devis avant tout engagement.";
+  const hero = $('.d-hero .d-copy').children().map((_, element) => element.name === 'h1' ? 'h1' : $(element).attr('class') || element.name).get();
+  assert.deepEqual(hero, ['d-kicker', 'h1', 'd-rate', 'd-actions', 'd-lead']);
+  assert.equal($('.d-hero .d-lead').text(), lead);
+  assert.equal($('.d-hero .d-scope').length, 0);
+  assert.equal($('.d-hero a[href="https://wa.me/212661400352"]').length, 1);
+  assert.equal($('.d-hero a[href="/fr/contact/"]').length, 1);
+  assert.equal($('.d-hero a[href="/fr/create/"]').length, 0);
+  assert.match($('.d-note').text(), /sans nous substituer à l'administration/);
+  assert.equal($('.d-tile').length, 4);
+  assert.equal($('.d-close a[href="/fr/create/"]').length, 1);
+  assert.equal($('.d-close a[href="/fr/contact/"]').length, 0);
+  assert.match(readFileSync(new URL('../public/home-direction.js', import.meta.url), 'utf8'), /fx-mobile-actions/);
+  assert.match(readFileSync(new URL('../public/home-direction.css', import.meta.url), 'utf8'), /\.fx-mobile-actions\.is-stuck/);
+  assert.match(readFileSync(new URL('../public/seo.css', import.meta.url), 'utf8'), /a\.whatsapp,a\[class\*="25D366"\]\{display:none\}/);
+});

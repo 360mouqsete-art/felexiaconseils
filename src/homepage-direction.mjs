@@ -3,7 +3,7 @@ import {privateAdvice} from './private-status.mjs';
 import {company} from './content.mjs';
 import {googleMapsUrl, googleReviews} from './google-reviews.mjs';
 
-const version = createHash('sha1').update('home-d-reviews-v1').digest('hex').slice(0, 8);
+const version = createHash('sha1').update('home-d-flow-v2').digest('hex').slice(0, 8);
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
 const copy = {
@@ -27,10 +27,10 @@ const copy = {
     stepsP: 'Les pièces et l’ordre se précisent avec le cabinet.',
     t1: 'Échange', t1d: 'Votre situation, la forme envisagée et les pièces à réunir.',
     t2: 'Statuts', t2d: 'Rédaction et signature, y compris par procuration.',
-    t3: 'Dossier', t3d: 'Nous préparons le dossier avec vous, pièce par pièce, et vous savez à chaque étape ce qui reste à faire.',
+    t3: 'Dossier', t3d: 'Le dossier se prépare avec vous, pièce par pièce.',
     t4: 'Suite', t4d: 'Domiciliation, modifications et questions après l’immatriculation.',
     close: 'Parlons de votre projet.',
-    closeP: 'Écrivez au cabinet ou prenez rendez-vous. Le devis vient avant l’engagement.',
+    closeP: 'Écrivez au cabinet ou commencez le dossier.',
     book: 'Prendre rendez-vous',
     advice: privateAdvice.fr,
     paperA: 'Statuts', paperB: 'Dossier',
@@ -62,16 +62,16 @@ const copy = {
     stepsP: 'The documents and their order are confirmed with the firm.',
     t1: 'A conversation', t1d: 'Your situation, the form you have in mind and the papers to gather.',
     t2: 'Bylaws', t2d: 'Drafting and signature, including under a power of attorney.',
-    t3: 'File', t3d: 'We prepare the file with you, document by document, and you always know what is left to do.',
+    t3: 'File', t3d: 'The file is prepared with you, document by document.',
     t4: 'Afterward', t4d: 'Domiciliation, amendments and questions once the company exists.',
     close: 'Tell us about the project.',
-    closeP: 'Write to the firm or book a meeting. The quote comes first.',
+    closeP: 'Write to the firm or start the file.',
     book: 'Book a meeting',
     advice: privateAdvice.en,
     paperA: 'Bylaws', paperB: 'File',
     rating: '5.0 on Google · 16 reviews',
     ratingLabel: '5 out of 5',
-    reviewsTitle: 'Avis Google',
+    reviewsTitle: 'Google reviews',
     reviewSource: 'Avis Google',
     translation: 'traduction',
     more: 'Read on',
@@ -97,16 +97,16 @@ const copy = {
     stepsP: 'تتضح الوثائق وترتيبها مع المكتب.',
     t1: 'تبادل', t1d: 'وضعكم، والصيغة المتوقعة، والوثائق اللازمة.',
     t2: 'النظام الأساسي', t2d: 'الصياغة والتوقيع، بما في ذلك عبر وكالة.',
-    t3: 'الملف', t3d: privateAdvice.ar,
+    t3: 'الملف', t3d: 'يُحضَّر الملف معكم، وثيقة بوثيقة.',
     t4: 'المتابعة', t4d: 'التوطين والتعديلات والأسئلة بعد التسجيل.',
     close: 'لنتحدث عن مشروعكم.',
-    closeP: 'اكتبوا إلى المكتب أو احجزوا موعداً. عرض السعر يسبق الالتزام.',
+    closeP: 'اكتبوا إلى المكتب أو ابدأوا الملف.',
     book: 'حجز موعد',
     advice: privateAdvice.ar,
     paperA: 'النظام الأساسي', paperB: 'الملف',
     rating: '5.0 على Google · 16 تقييمًا',
     ratingLabel: '5 من 5',
-    reviewsTitle: 'Avis Google',
+    reviewsTitle: 'تقييمات Google',
     reviewSource: 'Avis Google',
     translation: 'traduction',
     more: 'للمتابعة',
@@ -188,9 +188,7 @@ function markup(lang) {
     ['create', 'creation-entreprise/', c.b1, c.b1d],
     ['home', 'domiciliation/', c.b2, c.b2d],
     ['gears', 'modify-company/', c.b3, c.b3d],
-    ['globe', 'guides/mre-etranger/', c.b4, c.b4d],
-    ['quote', 'tarif/creation/', c.b5, c.b5d],
-    ['chat', 'contact/', c.b6, c.b6d]
+    ['globe', 'guides/mre-etranger/', c.b4, c.b4d]
   ];
   const grid = tiles.map(([kind, href, title, text], index) => `<a class="d-tile d-s${index}" href="${p(href)}">${art(kind, `t${index}`)}<h3>${title}</h3><p>${text}</p></a>`).join('');
   const steps = [
@@ -204,12 +202,9 @@ function markup(lang) {
     <div class="d-copy">
       <p class="d-kicker">${c.kicker}</p>
       <h1><span class="d-grad">${c.h1b}</span> ${c.h1c}</h1>
-      <p class="d-brand">${c.h1a}</p>
       <p class="d-rate"><a class="d-google" href="${googleMapsUrl}" target="_blank" rel="noopener"><span class="d-stars" aria-hidden="true">★★★★★</span> ${esc(c.rating)}</a></p>
       <p class="d-actions"><a class="d-primary" href="https://wa.me/${company.whatsapp}">WhatsApp</a><a class="d-quiet" href="${p('contact/')}">${c.quoteFree}</a></p>
       <p class="d-lead">${c.lead}</p>
-      <p class="d-scope">${c.advice}</p>
-      <p class="d-actions d-actions-more"><a href="${p('create/')}">${c.primary}</a></p>
     </div>
     <div class="d-stage">
       <div class="d-back"><div class="d-y">${heroArt()}</div></div>
@@ -226,6 +221,7 @@ function markup(lang) {
   <section class="d-steps" aria-labelledby="d-steps" data-reveal>
     <div class="d-steps-head"><h2 id="d-steps">${c.steps}</h2><p>${c.stepsP}</p></div>
     <ol>${steps}</ol>
+    <p class="d-note">${c.advice}</p>
   </section>
   <section class="d-reviews" aria-labelledby="d-reviews" data-reveal>
     <h2 id="d-reviews">${esc(c.reviewsTitle)}</h2>
@@ -233,14 +229,10 @@ function markup(lang) {
   </section>
   <section class="d-close" data-reveal>
     <div><h2>${c.close}</h2><p>${c.closeP}</p></div>
-    <p class="d-actions"><a class="d-primary" href="${p('rendez-vous/')}">${c.book}</a><a class="d-quiet" href="${p('contact/')}">${c.quiet}</a></p>
+    <p class="d-actions"><a class="d-primary" href="${p('rendez-vous/')}">${c.book}</a><a class="d-quiet" href="${p('create/')}">${c.primary}</a></p>
   </section>
   <nav class="d-more" aria-label="${c.more}">
-    <a href="${p('creation-entreprise/')}">${c.l1}</a>
-    <a href="${p('domiciliation/')}">${c.l2}</a>
-    <a href="${p('modify-company/')}">${c.l3}</a>
     <a href="${p('guides/creer-une-sarl-maroc/')}">${c.l4}</a>
-    <a href="${p('guides/mre-etranger/')}">${c.l5}</a>
     <a href="${p('guides/')}">${c.l6}</a>
     <a href="https://www.felexia.pro/?utm_source=felexiaconseils.com&amp;utm_medium=referral&amp;utm_campaign=home" rel="noopener" target="_blank">${c.l7}</a>
   </nav>

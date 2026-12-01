@@ -43,7 +43,7 @@ html[data-theme="dark"] .audience-consent a{color:#aabaff}
  .fx-mobile-actions a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:700 15px/1 Inter,sans-serif;text-decoration:none}
  .fx-wa{background:#128c7e;color:#fff}
  .fx-quote{background:#2446d8;color:#fff}
- a.whatsapp{display:none}
+ a.whatsapp,a[class*="25D366"]{display:none}
  body{padding-bottom:64px}
  .audience-consent{inset-inline:8px;bottom:60px;max-width:none;padding:8px 10px;border-radius:12px}
  .audience-consent h2{margin:0;height:0;overflow:hidden;font-size:0}

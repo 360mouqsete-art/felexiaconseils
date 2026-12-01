@@ -54,7 +54,7 @@ test('Open Graph no longer uses the generic stock photo and the homepage has one
     const $ = page(`dist/${lang}/index.html`);
     assert.equal($('main h1').length, 1);
     assert.equal($('main h1 .d-brand').length, 0);
-    assert.equal($('main .d-brand').length, 1);
+    assert.equal($('main .d-brand').length, 0);
     const image = $('meta[property="og:image"]').attr('content');
     assert.match(image, /\/assets\/og-felexia-conseils\.png$/);
     assert.equal(/Why-you-should-get-help|mylegal\/images\/static/.test(image), false);
