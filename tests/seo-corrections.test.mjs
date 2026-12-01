@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
 import {company} from '../src/content.mjs';
+import {institutionalLastmod} from '../src/sitemap-dates.mjs';
 import {landingDisclaimer, privateNotice, privateNoticeShort} from '../src/private-status.mjs';
 
 const page = path => load(readFileSync(path));
@@ -47,6 +48,17 @@ test('every sitemap URL has a real lastmod and the daily guides are included', (
     }
   }
   assert.equal([...locations.keys()].some(path => path.includes('brief-besoins-avant-choix-erp')), false);
+  for (const path of ['/fr/', '/en/', '/ar/', '/fr/contact/', '/fr/mentions-legales/', '/fr/faq/', '/en/domiciliation/']) {
+    assert.equal(locations.get(path), institutionalLastmod(path), path);
+    assert.notEqual(locations.get(path), '2026-09-22', path);
+  }
+});
+
+test('the English navigation translates the domiciliation label', () => {
+  const $ = page('dist/en/contact/index.html');
+  const labels = $('a[href="/en/domiciliation/"]').map((_, element) => $(element).text().trim()).get();
+  assert.ok(labels.includes('Registered office'));
+  assert.equal(labels.includes('Domiciliation'), false);
 });
 
 test('Open Graph no longer uses the generic stock photo and the homepage has one clear heading', () => {

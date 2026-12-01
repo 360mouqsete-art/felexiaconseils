@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {load} from 'cheerio';
 import {company} from '../src/content.mjs';
+import {institutionalLastmod} from '../src/sitemap-dates.mjs';
 const docs=new Map();
 function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const path=dir+'/'+e.name;if(e.isDirectory())walk(path);else if(e.name==='index.html'&&/^dist\/(fr|en|ar)\//.test(path))docs.set(path.replace(/^dist/,'').replace(/index\.html$/,''),load(readFileSync(path)));}}
 walk('dist');
@@ -17,7 +18,7 @@ test('SEO has one coherent metadata set and real reciprocal language equivalents
 });
 test('sitemap excludes noindex and canonical duplicates and uses stable modification dates',()=>{
   const $=load(readFileSync('dist/sitemap.xml'),{xmlMode:true});const urls=$('url');const seen=new Set();
-  urls.each((_,e)=>{const loc=$(e).find('loc').text();assert.equal(new URL(loc).origin,company.origin);assert.ok(!seen.has(loc));seen.add(loc);const page=docs.get(new URL(loc).pathname);assert.ok(page);assert.equal(page('link[rel=canonical]').attr('href'),loc);assert.ok(!/noindex/.test(page('meta[name=robots]').attr('content')||''));const modified=$(e).find('lastmod').text();assert.match(modified,/^\d{4}-\d{2}-\d{2}$/);const dates=[page('meta[property="article:modified_time"]').attr('content'),page('meta[property="article:published_time"]').attr('content'),page('main time').first().attr('datetime')].map(value=>value?.slice(0,10)).filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')).sort();assert.equal(modified,dates.at(-1)||'2026-09-22');});
+  urls.each((_,e)=>{const loc=$(e).find('loc').text();assert.equal(new URL(loc).origin,company.origin);assert.ok(!seen.has(loc));seen.add(loc);const page=docs.get(new URL(loc).pathname);assert.ok(page);assert.equal(page('link[rel=canonical]').attr('href'),loc);assert.ok(!/noindex/.test(page('meta[name=robots]').attr('content')||''));const modified=$(e).find('lastmod').text();assert.match(modified,/^\d{4}-\d{2}-\d{2}$/);const dates=[page('meta[property="article:modified_time"]').attr('content'),page('meta[property="article:published_time"]').attr('content'),page('main time').first().attr('datetime')].map(value=>value?.slice(0,10)).filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')).sort();assert.equal(modified,dates.at(-1)||institutionalLastmod(new URL(loc).pathname));});
   for(const [path,page]of docs){const canonical=page('link[rel=canonical]').attr('href');if(!/noindex/.test(page('meta[name=robots]').attr('content')||'')&&canonical===company.origin+path)assert.ok(seen.has(canonical),path);}
   assert.match(readFileSync('dist/robots.txt','utf8'),new RegExp('Sitemap: '+company.origin+'/sitemap.xml'));
 });

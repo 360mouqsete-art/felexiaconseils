@@ -72,7 +72,7 @@ const copy = {
     rating: '5.0 on Google · 16 reviews',
     ratingLabel: '5 out of 5',
     reviewsTitle: 'Google reviews',
-    reviewSource: 'Avis Google',
+    reviewSource: 'Google review',
     translation: 'traduction',
     more: 'Read on',
     l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Invoice from day one: FelexiaERP'
@@ -91,7 +91,7 @@ const copy = {
     b2: 'التوطين', b2d: 'عنوان مقر بمراكش، مع العقد والشهادة.',
     b3: 'التعديل', b3d: 'التسيير، المقر، التسمية، رأس المال أو النشاط.',
     b4: 'من الخارج', b4d: 'تتيح الوكالة تقدم الملف وأنتم خارج المغرب.',
-    b5: 'عرض سعر', b5d: 'يُحدد المبلغ حسب الملف، قبل البدء.',
+    b5: 'عرض سعر', b5d: 'المبلغ يُحدد حسب الملف، قبل البدء.',
     b6: 'ثلاث لغات', b6d: 'يجيب المكتب بالفرنسية والإنجليزية والعربية.',
     steps: 'كيف يتقدم الملف',
     stepsP: 'تتضح الوثائق وترتيبها مع المكتب.',
@@ -107,7 +107,7 @@ const copy = {
     rating: '5.0 على Google · 16 تقييمًا',
     ratingLabel: '5 من 5',
     reviewsTitle: 'تقييمات Google',
-    reviewSource: 'Avis Google',
+    reviewSource: 'تقييم Google',
     translation: 'traduction',
     more: 'للمتابعة',
     l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'FelexiaERP'

@@ -7,7 +7,7 @@ import { renderSite } from '../src/templates.mjs';
 import {company,languages} from '../src/content.mjs';
 import {load} from 'cheerio';
 import {scrubAccountingHtml} from '../src/accounting-language.mjs';
-import {editorialDate} from '../src/seo-content.mjs';
+import {institutionalLastmod} from '../src/sitemap-dates.mjs';
 import {isRedirectedPath} from '../src/sitemap-redirects.mjs';
 await mkdir('dist', {recursive:true});
 // Only retire the old, generated Guides pagination directories. Verify each
@@ -31,16 +31,16 @@ const routes=Object.entries(pages).filter(([p,html])=>{
 }).map(([p])=>'/'+p.replace(/index\.html$/,''));
 const xmlEscape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const isoDate=value=>{const match=String(value||'').match(/\d{4}-\d{2}-\d{2}/);return match?match[0]:'';};
-const contentDate=html=>{
+const lastmod=route=>{
+  const html=pages[route.replace(/^\//,'')+'index.html']||'';
   const $=load(html);
   const dates=[
     isoDate($('meta[property="article:modified_time"]').attr('content')),
     isoDate($('meta[property="article:published_time"]').attr('content')),
     isoDate($('main time').first().attr('datetime'))
   ].filter(Boolean).sort();
-  return dates.at(-1)||editorialDate;
+  return `<lastmod>${dates.at(-1)||institutionalLastmod(route)}</lastmod>`;
 };
-const lastmod=route=>`<lastmod>${contentDate(pages[route.replace(/^\//,'')+'index.html']||'')}</lastmod>`;
 const alternates=route=>{const present=languages.filter(l=>routes.includes(route.replace(/^\/(fr|en|ar)\//,'/'+l+'/')));const french=route.replace(/^\/(fr|en|ar)\//,'/fr/');const fallback=routes.includes(french)?french:route;return present.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${xmlEscape(company.origin+route.replace(/^\/(fr|en|ar)\//,'/'+l+'/'))}"/>`).join('')+`<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(company.origin+fallback)}"/>`;};
 const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+routes.map(route=>`<url><loc>${xmlEscape(company.origin+route)}</loc>${lastmod(route)}${alternates(route)}</url>`).join('')+'</urlset>';
 await writeFile('dist/sitemap.xml',sitemap);

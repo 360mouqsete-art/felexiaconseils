@@ -52,7 +52,8 @@ test('the homepages quote the six Google reviews and link the 5.0 badge', () => 
       }
       assert.equal(card.find('.d-review-who strong').text(), review.name);
       assert.equal(card.find('.d-stars').text(), '★★★★★');
-      assert.match(card.text(), /Avis Google/);
+      const source = lang === 'en' ? 'Google review' : lang === 'ar' ? 'تقييم Google' : 'Avis Google';
+      assert.match(card.text(), new RegExp(source));
       const translation = card.find('.d-review-tr').text().replace(/^traduction\s*/, '');
       const expected = lang === 'fr' ? review.fr : lang === 'en' ? review.en : review.ar;
       assert.equal(translation, expected || '');
