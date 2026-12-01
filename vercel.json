@@ -54,6 +54,26 @@
       "statusCode": 301
     },
     {
+      "source": "/:locale(fr|en|ar)/guides/erp-maroc",
+      "destination": "/:locale/guides/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(fr|en|ar)/guides/erp-maroc/",
+      "destination": "/:locale/guides/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(fr|en|ar)/index.html",
+      "destination": "/:locale/",
+      "statusCode": 301
+    },
+    {
       "source": "/",
       "destination": "/fr/",
       "statusCode": 308

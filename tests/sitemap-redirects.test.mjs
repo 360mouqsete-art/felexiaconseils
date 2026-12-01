@@ -14,9 +14,16 @@ test('redirected guide addresses are recognised in every language', () => {
     '/en/guides/erp-needs-brief-before-selection/',
     '/ar/guides/موجز-الاحتياجات-قبل-اختيار-نظام-تدبير/',
     '/fr/guides/7-principes-comptables-au-maroc/',
-    '/guides/creer-une-sarl-maroc/'
+    '/guides/creer-une-sarl-maroc/',
+    '/fr/guides/erp-maroc/',
+    '/en/guides/erp-maroc/',
+    '/ar/guides/erp-maroc/',
+    '/index.html',
+    '/fr/index.html',
+    '/en/index.html',
+    '/ar/index.html'
   ]) assert.equal(isRedirectedPath(origin + path), true, path);
-  for (const path of ['/fr/', '/fr/contact/', '/fr/creation-entreprise/', '/fr/guides/', '/fr/guides/creer-une-sarl-maroc/', '/en/guides/radiation-registre-de-commerce-maroc-2026/']) {
+  for (const path of ['/fr/', '/en/', '/ar/', '/fr/contact/', '/fr/creation-entreprise/', '/fr/guides/', '/fr/guides/creer-une-sarl-maroc/', '/en/guides/radiation-registre-de-commerce-maroc-2026/']) {
     assert.equal(isRedirectedPath(path), false, path);
   }
 });

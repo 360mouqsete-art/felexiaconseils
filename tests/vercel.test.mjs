@@ -99,6 +99,17 @@ test('Vercel preserves original routes and leaves contact POST URLs unredirected
   assert.equal(config.outputDirectory, 'dist-site');
   assert.equal(config.buildCommand, 'npm run build');
   assert.deepEqual(config.redirects.find(rule=>rule.source==='/'), { source: '/', destination: '/fr/', statusCode: 308 });
+  for (const locale of ['fr', 'en', 'ar']) {
+    const bare = config.redirects.find(rule => rule.source === `/:locale(fr|en|ar)/guides/erp-maroc`);
+    const slashed = config.redirects.find(rule => rule.source === `/:locale(fr|en|ar)/guides/erp-maroc/`);
+    assert.equal(bare?.destination, '/:locale/guides/');
+    assert.equal(slashed?.destination, '/:locale/guides/');
+    assert.equal(bare?.statusCode, 301);
+    assert.equal(slashed?.statusCode, 301);
+    assert.equal(config.redirects.find(rule => rule.source === '/:locale(fr|en|ar)/index.html')?.destination, '/:locale/');
+    assert.equal(config.redirects.find(rule => rule.source === '/:locale(fr|en|ar)/index.html')?.statusCode, 301);
+  }
+  assert.deepEqual(config.redirects.find(rule => rule.source === '/index.html'), { source: '/index.html', destination: '/fr/', statusCode: 301 });
   assert.equal(config.trailingSlash, undefined);
   // Regex portions mirror Vercel's documented strict source matching. The root
   // and locale rules preserve the current 33 historical paths in every locale.
