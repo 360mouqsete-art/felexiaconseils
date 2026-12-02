@@ -181,6 +181,7 @@ export const lot4 = [
       link('guides/statut-non-resident-fiscal-maroc', 'Non-résident fiscal', 'Non-resident tax status', 'غير المقيم ضريبياً'),
       link('conseil-fiscal', 'Conseil fiscal', 'Tax advisory', 'الاستشارة الضريبية'),
       link('creation-entreprise', 'Création d’entreprise', 'Company formation', 'تأسيس المقاولة'),
+      link('guides/droits-de-timbre-maroc-2026', 'Droits de timbre', 'Stamp duty', 'واجبات التمبر'),
       link('contact', 'Demander un échange', 'Request a conversation', 'طلب حوار')
     ],
     sources
