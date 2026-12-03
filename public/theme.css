@@ -61,6 +61,12 @@ html[data-theme="dark"] .felexia-landing-disclaimer a, html.dark .felexia-landin
 .felexia-private-full { margin: 16px 20px 0; max-width: 72rem; color: inherit; font-size: 14px; line-height: 1.55; }
 html[data-theme="dark"] .felexia-private-notice, html.dark .felexia-private-notice { background: #141c3a; color: #f4f7ff; border-bottom-color: rgba(255,255,255,.16); }
 @media (max-width: 640px) { .felexia-private-notice { padding: 12px 16px; font-size: 14px; } }
+.felexia-plf-2027 { margin: 1rem 0 1.25rem; padding: 16px 18px; background: #fff; color: #0e1730; border: 1px solid #2446d8; border-radius: 12px; font-size: 16px; line-height: 1.55; }
+.felexia-plf-2027 p { margin: 0 0 .65rem; color: #0e1730; font-size: 16px; line-height: 1.55; }
+.felexia-plf-2027 p:last-child { margin: 0; }
+.felexia-plf-2027 a { color: #2446d8; font-weight: 700; }
+html[data-theme="dark"] .felexia-plf-2027, html.dark .felexia-plf-2027, html[data-theme="dark"] .felexia-plf-2027 p, html.dark .felexia-plf-2027 p { background: #10182f; color: #f4f7ff; border-color: #8eabff; }
+html[data-theme="dark"] .felexia-plf-2027 a, html.dark .felexia-plf-2027 a { color: #d4e0ff; }
 p.felexia-status-line, .page-hero p.felexia-status-line, .felexia-legacy .page-hero p.felexia-status-line { display: block; margin: .85rem 0 0; padding: 12px 14px; max-width: 40rem; background: #fff; color: #0e1730; border: 1px solid #2446d8; border-radius: 10px; font-size: 16px; font-weight: 700; line-height: 1.45; white-space: normal; }
 html[data-theme="dark"] p.felexia-status-line, html.dark p.felexia-status-line, html[data-theme="dark"] .felexia-legacy .page-hero p.felexia-status-line, html.dark .felexia-legacy .page-hero p.felexia-status-line { background: #10182f; color: #f4f7ff; border-color: #8eabff; }
 html[data-theme="dark"] ::selection { background: #a9bfff; color: #09152b; }
