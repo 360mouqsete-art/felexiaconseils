@@ -158,6 +158,7 @@ export const lot8 = [
       link('guides/droits-enregistrement-maroc-2026', 'Droits d’enregistrement', 'Registration duties', 'واجبات التسجيل'),
       link('guides/prix-de-transfert-au-maroc', 'Prix de transfert', 'Transfer pricing', 'أسعار التحويل'),
       link('guides/attestation-regularite-fiscale-dgi-2026', 'Attestation de régularité fiscale', 'Tax regularity certificate', 'شهادة الوضعية الجبائية'),
+      link('guides/reclamation-recours-imposition-maroc-2026', 'Réclamation et recours', 'Tax claim and appeal', 'التظلم والطعن'),
       link('conseil-fiscal', 'Conseil fiscal', 'Tax advisory', 'الاستشارة الضريبية'),
       link('contact', 'Demander un échange', 'Request a conversation', 'طلب حوار')
     ],
