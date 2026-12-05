@@ -70,7 +70,7 @@ Dans les variables d’environnement Vercel, choisir les environnements Preview 
 - `SITE_URL` : origine HTTPS canonique. Sous Vercel, les domaines exacts des variables système `VERCEL_URL`, `VERCEL_PROJECT_PRODUCTION_URL` et `VERCEL_BRANCH_URL` sont aussi autorisés. Pour d’autres domaines, `CONTACT_ALLOWED_ORIGINS` accepte une liste HTTPS explicite, sans joker.
 - `NODE_ENV=production` et `TRUST_PROXY=1` sur Vercel.
 - Stockage Supabase prioritaire : `SUPABASE_URL=https://yxdmkqdnesemaqzagatm.supabase.co` et `SUPABASE_SECRET_KEY`, après application de la migration documentée dans `docs/SUPABASE.md`. La clé reste exclusivement côté serveur. La réception est enregistrée en base ; aucun e-mail de notification n’est simulé.
-- Alternatives : vider les variables Supabase puis utiliser soit `CONTACT_WEBHOOK_URL` HTTPS et éventuellement `CONTACT_WEBHOOK_TOKEN`, soit `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` et `CONTACT_TO_EMAIL=hadigui.aziz@gmail.com`.
+- Alternatives : vider les variables Supabase puis utiliser soit `CONTACT_WEBHOOK_URL` HTTPS et éventuellement `CONTACT_WEBHOOK_TOKEN`, soit `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` et `CONTACT_TO_EMAIL=contact@felexiaconseils.com`.
 
 Sans fournisseur configuré, le formulaire répond honnêtement `503 not_configured` et propose les coordonnées directes. Sur les environnements Vercel Production et Preview, Supabase est désormais configuré. La migration et la réception réelle depuis la production ont été vérifiées, y compris la reprise sans doublon et le refus d’écrasement. La réception depuis un déploiement Preview n’a pas fait l’objet d’un envoi distinct.
 

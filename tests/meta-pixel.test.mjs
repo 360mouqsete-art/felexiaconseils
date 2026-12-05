@@ -57,7 +57,7 @@ test('refusing cookies never requests Facebook, and accepting sends one PageView
   await loadConsent('/fr/');
   assert.equal(home.scripts.length, 0);
   assert.equal(window.fbq, undefined);
-  clickLink(home, 'tel:+212661080862');
+  clickLink(home, 'tel:+212661400352');
   clickLink(home, 'https://wa.me/212661400352');
   assert.equal(home.scripts.length, 0);
   assert.equal(window.fbq, undefined);
@@ -66,7 +66,7 @@ test('refusing cookies never requests Facebook, and accepting sends one PageView
   assert.match(home.scripts[0].src, pixelScript);
   assert.equal(tracked('PageView').length, 1);
   assert.equal(tracked('Lead').length, 0);
-  clickLink(home, 'tel:+212661080862');
+  clickLink(home, 'tel:+212661400352');
   clickLink(home, 'https://wa.me/212661400352');
   clickLink(home, 'https://www.felexiaconseils.com/fr/contact/');
   assert.equal(tracked('Contact').length, 2);
@@ -102,7 +102,7 @@ test('each thank-you page sends one Lead after consent and none before it', asyn
     assert.equal(accepted.scripts.some(script => /facebook\.com/.test(script.src) && !pixelScript.test(script.src)), false);
     assert.equal(tracked('PageView').length, 1, path);
     assert.equal(tracked('Lead').length, 1, path);
-    clickLink(accepted, 'tel:+212661080862');
+    clickLink(accepted, 'tel:+212661400352');
     clickLink(accepted, 'https://wa.me/212661400352?text=bonjour');
     assert.equal(tracked('Contact').length, 2, path);
     assert.equal(tracked('Lead').length, 1, path);

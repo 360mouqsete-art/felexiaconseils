@@ -9,11 +9,11 @@ Sources : https://felexiaconseils.com/fr, `/fr/services`, `/fr/about`, `/fr/cont
 Coordonnées retenues :
 
 - Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech, Maroc.
-- Mobile : +212 661 080 862.
-- WhatsApp : +212 661 400 352, https://wa.me/212661400352.
-- E-mail : hadigui.aziz@gmail.com.
+- Mobile et WhatsApp : 06 61 40 03 52, format international +212 661 400 352, https://wa.me/212661400352.
+- Fixe : 05 20 82 58 25, format international +212 520 825 825.
+- E-mail : contact@felexiaconseils.com.
 
-Le numéro de bureau +212 520 825 825, initialement écarté car également affiché par LegalPlus, a été explicitement confirmé par le propriétaire le 20 septembre 2026. Il est réintégré avec un libellé distinct du mobile et de WhatsApp.
+Le numéro de bureau 05 20 82 58 25, initialement écarté car également affiché par LegalPlus, a été explicitement confirmé par le propriétaire le 20 septembre 2026. Il est réintégré avec un libellé distinct du mobile et de WhatsApp.
 
 Le logo d’origine provient de https://felexiaconseils.com/assets/logo-felexia-BRwphyRr.png. La charte fournie par le demandeur est conservée dans `docs/charte-felexia.jpeg`. Les couleurs sont celles du brief écrit, notamment indigo #2D20BF.
 

@@ -19,10 +19,10 @@ Le véritable fichier `public/assets/logo-original.png` est utilisé, sans embl�
 Coordonnées confirmées par le propriétaire :
 
 - Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech, Maroc.
-- Bureau : +212 520 825 825.
-- Mobile : +212 661 080 862.
+- Bureau : 05 20 82 58 25.
+- Mobile : 06 61 40 03 52, format international +212 661 400 352.
 - WhatsApp : +212 661 400 352.
-- E-mail : hadigui.aziz@gmail.com.
+- E-mail : contact@felexiaconseils.com.
 
 L’adresse désigne le cabinet ; l’accompagnement est présenté pour tout le Maroc. Les cartes externes utilisent cette adresse.
 

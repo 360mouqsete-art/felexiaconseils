@@ -19,10 +19,10 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
   assert.equal(/05\s*25\s*41\s*05\s*83|0525410583/.test(combined), false);
   for (const lang of ['fr', 'en', 'ar']) {
     const $ = load(readFileSync(`dist/${lang}/index.html`));
-    const headerPhone = $('.topbar a[href="tel:+212661080862"], header a[href="tel:+212661080862"]').first();
-    assert.match(headerPhone.text(), /\+212 6 61 08 08 62/, lang);
-    const footerPhone = $(`footer a[href="tel:+212661080862"]`).first();
-    assert.match(footerPhone.text(), /\+212 6 61 08 08 62/, lang);
+    const headerPhone = $('.topbar a[href="tel:+212661400352"], header a[href="tel:+212661400352"]').first();
+    assert.match(headerPhone.text(), /06 61 40 03 52/, lang);
+    const footerPhone = $(`footer a[href="tel:+212661400352"]`).first();
+    assert.match(footerPhone.text(), /06 61 40 03 52/, lang);
     const phones = [];
     $('script[type="application/ld+json"]').each((_, element) => {
       const data = JSON.parse($(element).text());
@@ -32,7 +32,7 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
         for (const point of node.contactPoint || []) if (point.contactType !== 'office' && point.telephone) phones.push(point.telephone);
       }
     });
-    assert.ok(phones.includes('+212 6 61 08 08 62'), lang);
+    assert.ok(phones.includes('+212 661 400 352'), lang);
     assert.equal(phones.includes('+212520825825'), false, lang);
   }
   for (const file of files) {
@@ -45,7 +45,7 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
       const href = $(element).attr('href');
       const context = `${$(element).text()} ${$(element).parent().text()}`;
       if (href === 'tel:+212520825825') assert.match(context, /Bureau|Office|المكتب/, file);
-      else assert.equal(href, 'tel:+212661080862', `${file} ${context}`);
+      else assert.equal(href, 'tel:+212661400352', `${file} ${context}`);
     });
   }
 });

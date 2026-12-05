@@ -12,11 +12,11 @@ test('contact mobile matches the Google Business number and the office line stay
   for (const lang of languages) {
     const $ = page(`dist/${lang}/contact/index.html`);
     const mobile = $('main a[href^="tel:"]').filter((_, el) => /Mobile|المحمول/.test($(el).text())).first();
-    assert.equal(mobile.attr('href'), 'tel:+212661080862', lang);
-    assert.match(mobile.text(), /\+212 6 61 08 08 62/);
+    assert.equal(mobile.attr('href'), 'tel:+212661400352', lang);
+    assert.match(mobile.text(), /06 61 40 03 52/);
     const office = $('main a[href="tel:+212520825825"]').filter((_, el) => /Bureau|Office|المكتب/.test($(el).text()));
     assert.ok(office.length, lang);
-    assert.match(office.first().text(), /520 825 825/);
+    assert.match(office.first().text(), /05 20 82 58 25/);
     assert.ok(mobile.index() < office.first().index(), lang);
   }
 });
@@ -24,10 +24,10 @@ test('contact mobile matches the Google Business number and the office line stay
 test('LocalBusiness schema uses the mobile number and the Marrakech postal code', () => {
   const data = JSON.parse(page('dist/fr/index.html')('script[type="application/ld+json"]').text());
   const business = data['@graph'].find(node => [].concat(node['@type']).includes('LocalBusiness'));
-  assert.equal(business.telephone, '+212 6 61 08 08 62');
+  assert.equal(business.telephone, '+212 661 400 352');
   assert.equal(business.address.postalCode, '40000');
-  assert.equal(business.contactPoint.find(point => point.contactType === 'office').telephone, company.officeTel);
-  assert.equal(business.contactPoint.find(point => point.contactType === 'mobile').telephone, '+212 6 61 08 08 62');
+  assert.equal(business.contactPoint.find(point => point.contactType === 'office').telephone, company.officeInternational);
+  assert.equal(business.contactPoint.find(point => point.contactType === 'mobile').telephone, '+212 661 400 352');
 });
 
 test('every sitemap URL has a real lastmod and the daily guides are included', () => {
