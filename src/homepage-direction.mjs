@@ -40,7 +40,8 @@ const copy = {
     reviewSource: 'Avis Google',
     translation: 'traduction',
     more: 'Pour aller plus loin',
-    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides', l7: 'Facturer dès l’immatriculation : FelexiaERP'
+    software: 'Felexia, logiciel de gestion. Formules Essentiel et Pro.',
+    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides'
   },
   en: {
     kicker: 'Marrakech · Moroccans abroad · foreign investors',
@@ -75,7 +76,8 @@ const copy = {
     reviewSource: 'Avis Google',
     translation: 'traduction',
     more: 'Read on',
-    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Invoice from day one: FelexiaERP'
+    software: 'Felexia, management software. Plans Essentiel and Pro.',
+    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides'
   },
   ar: {
     kicker: 'مراكش · مغاربة العالم · مستثمرون أجانب',
@@ -110,7 +112,8 @@ const copy = {
     reviewSource: 'Avis Google',
     translation: 'traduction',
     more: 'للمتابعة',
-    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'FelexiaERP'
+    software: 'Felexia، برنامج التدبير. الصيغتان Essentiel وPro.',
+    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة'
   }
 };
 
@@ -222,6 +225,7 @@ function markup(lang) {
   <section class="d-bento" aria-labelledby="d-services" data-reveal>
     <h2 id="d-services">${c.services}</h2>
     <div class="d-grid">${grid}</div>
+    <p class="d-software"><a href="https://felexia.pro" rel="noopener" target="_blank">${c.software}</a></p>
   </section>
   <section class="d-steps" aria-labelledby="d-steps" data-reveal>
     <div class="d-steps-head"><h2 id="d-steps">${c.steps}</h2><p>${c.stepsP}</p></div>
@@ -242,7 +246,6 @@ function markup(lang) {
     <a href="${p('guides/creer-une-sarl-maroc/')}">${c.l4}</a>
     <a href="${p('guides/mre-etranger/')}">${c.l5}</a>
     <a href="${p('guides/')}">${c.l6}</a>
-    <a href="https://www.felexia.pro/?utm_source=felexiaconseils.com&amp;utm_medium=referral&amp;utm_campaign=home" rel="noopener" target="_blank">${c.l7}</a>
   </nav>
 </div>`;
 }
