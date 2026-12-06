@@ -40,7 +40,7 @@ test('every sitemap URL has a real lastmod and the daily guides are included', (
     locations.set(new URL(loc).pathname, lastmod);
   });
   for (const lang of languages) {
-    for (const [slug, date] of [['attestation-regularite-fiscale-dgi-2026', '2026-12-03'], ['radiation-registre-de-commerce-maroc-2026', '2026-11-28'], ['declaration-accident-du-travail-maroc-2026', '2026-11-29'], ['bureau-de-liaison-maroc-2026', '2026-11-30'], ['droits-de-timbre-maroc-2026', '2026-12-02'], ['reclamation-recours-imposition-maroc-2026', '2026-12-03'], ['facture-electronique-2027', '2026-12-03'], ['certificat-travail-solde-tout-compte-maroc-2026', '2026-12-04'], ['licenciement-motif-economique-maroc-2026', '2026-12-05']]) {
+    for (const [slug, date] of [['attestation-regularite-fiscale-dgi-2026', '2026-12-03'], ['radiation-registre-de-commerce-maroc-2026', '2026-11-28'], ['declaration-accident-du-travail-maroc-2026', '2026-11-29'], ['bureau-de-liaison-maroc-2026', '2026-11-30'], ['droits-de-timbre-maroc-2026', '2026-12-02'], ['reclamation-recours-imposition-maroc-2026', '2026-12-03'], ['facture-electronique-2027', '2026-12-03'], ['certificat-travail-solde-tout-compte-maroc-2026', '2026-12-04'], ['licenciement-motif-economique-maroc-2026', '2026-12-05'], ['delai-prescription-fiscale-maroc-2026', '2026-12-06']]) {
       const path = `/${lang}/guides/${slug}/`;
       assert.equal(locations.get(path), date, path);
       assert.equal(readFileSync(`dist${path}index.html`, 'utf8').includes(slug), true);
