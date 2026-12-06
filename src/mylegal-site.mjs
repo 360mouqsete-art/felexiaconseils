@@ -169,6 +169,13 @@ export function renderReferenceSite(existing) {
     $('main a').filter((_,e)=>$(e).attr('href')==='/fr/espace-client/').attr('href','/fr/contact/');
     $('main img').first().attr({loading:'eager',fetchpriority:'high'});
     $('header nav[aria-label="Navigation principale"]').attr('data-primary-navigation','');
+    $('header nav a[href="/fr/guides/"]').each((_,el)=>{
+      const software=$(el).clone();
+      software.removeAttr('aria-current').addClass('nav-felexia');
+      software.find('span').remove();
+      software.attr({href:'https://felexia.pro',rel:'noopener',target:'_blank'}).text('Logiciel Felexia');
+      $(el).after(software);
+    });
     $('button[aria-label="Retour en haut"]').attr('data-back-to-top','');
     $('button[aria-label="Copier le lien"]').attr('data-copy-guide','');
     for(const [label,network] of [['Partager sur LinkedIn','linkedin'],['Partager sur X','x'],['Partager sur Facebook','facebook']])$(`a[aria-label="${label}"]`).attr('data-share-guide',network);

@@ -61,3 +61,18 @@ test('the homepages quote the six Google reviews and link the 5.0 badge', () => 
   }
   assert.match($('a.d-google').text(), /5,0 sur Google · 16 avis/);
 });
+
+test('Felexia software sits after the services and is not named FelexiaERP', () => {
+  for (const lang of ['fr', 'en', 'ar']) {
+    const page = load(readFileSync(new URL(`../dist/${lang}/index.html`, import.meta.url)));
+    const software = page('main .d-software a');
+    assert.equal(software.attr('href'), 'https://felexia.pro');
+    assert.match(software.text(), /Essentiel/);
+    assert.match(software.text(), /Pro/);
+    assert.ok(page('.d-bento').index() < page('.d-software').parent().index() || page('.d-software').closest('.d-bento').length === 1);
+    assert.ok(page('.d-bento').index() < page('.d-steps').index());
+    assert.equal(page('main').text().includes('FelexiaERP'), false);
+    assert.equal(page('header a.nav-felexia').attr('href'), 'https://felexia.pro');
+    assert.equal(page('.d-more a[href*="felexia.pro"]').length, 0);
+  }
+});
