@@ -1,5 +1,6 @@
 // Sanitized diagnostics for contact delivery. Never log secrets or visitor data.
 const logged = Symbol('contactDeliveryLogged');
+const deliveryDetails = new WeakMap();
 const ROUTES = new Set(['supabase', 'webhook', 'resend', 'handler']);
 const PUBLIC_CODES = new Set(['delivery_failed', 'configuration', 'not_configured']);
 const CONFIG_KEYS = [
@@ -30,6 +31,17 @@ export function markDeliveryLogged(error) {
 
 export function wasDeliveryLogged(error) {
   return Boolean(error && typeof error === 'object' && error[logged]);
+}
+
+export function attachDeliveryDetails(result, info) {
+  try {
+    if (result && typeof result === 'object' && info) deliveryDetails.set(result, info);
+  } catch { /* The response shape stays unchanged when details cannot be attached. */ }
+  return result;
+}
+
+export function readDeliveryDetails(result) {
+  return deliveryDetails.get(result) || null;
 }
 
 export function personalValues(record) {
@@ -181,18 +193,23 @@ export function formatThrown(error) {
   return `${name}: ${message}`.trim();
 }
 
-export function logContactDeliveryFailure({env, logger = console.error, requestId, route, providerStatus, providerError, redact, code} = {}) {
+export function logContactDeliveryFailure({env, logger = console.error, requestId, route, providerStatus, providerError, redact, code, fallback, fallbackResult} = {}) {
   try {
+    const secrets = secretValues(env);
     const entry = {
       event: 'contact_delivery_failure',
       code: PUBLIC_CODES.has(code) ? code : 'delivery_failed',
       requestId: safeRequestId(requestId),
       route: ROUTES.has(route) ? route : 'handler',
       providerStatus: httpStatus(providerStatus),
-      providerError: sanitize(providerError, redact, secretValues(env)),
+      providerError: sanitize(providerError, redact, secrets),
       config: contactConfigFlags(env),
       fromDomain: sendingDomain(env?.CONTACT_FROM_EMAIL),
     };
+    if (fallback === 'resend' || fallback === 'webhook') {
+      entry.fallback = fallback;
+      entry.fallbackResult = fallbackResult === 'ok' ? 'ok' : (sanitize(typeof fallbackResult === 'string' ? fallbackResult : '', redact, secrets) || 'failed');
+    }
     const write = typeof logger === 'function' ? logger : console.error;
     write(JSON.stringify(entry));
   } catch { /* Diagnostics must not change the response. */ }

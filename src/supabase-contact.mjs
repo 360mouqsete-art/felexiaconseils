@@ -1,11 +1,18 @@
 import {createHash} from 'node:crypto';
-import {formatThrown, logContactDeliveryFailure, personalValues, readProviderError} from './contact-delivery-log.mjs';
+import {attachDeliveryDetails, formatThrown, logContactDeliveryFailure, personalValues, readProviderError} from './contact-delivery-log.mjs';
 
 // Server-only adapter. This module is never imported by the static build or public JS.
 const TABLE = 'felexia_contact_requests';
 const SELECT = 'request_id,reference,payload_hash';
 const FIELDS = ['kind','locale','language','name','email','phone','message','country','city','activity','partners','service','profile','structure','date','time','mode'];
 const failure = (status, code) => ({status, body:{ok:false, code}});
+function eligibleFailure(status, code, providerStatus, providerError) {
+  return attachDeliveryDetails(failure(status, code), {
+    fallbackEligible: true,
+    providerStatus: Number.isInteger(providerStatus) ? providerStatus : null,
+    providerError: providerError || null,
+  });
+}
 
 function configuration(env) {
   const key = env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY;
@@ -63,7 +70,7 @@ function report(context, providerStatus, providerError, code) {
 function confirmed(rows, expected, status, context) {
   if (!Array.isArray(rows) || rows.length !== 1 || rows[0]?.request_id !== expected.request_id || !/^FLX-[A-F0-9]{8}$/.test(rows[0]?.reference || '')) {
     report(context, status, 'unconfirmed_response', 'delivery_failed');
-    return failure(502, 'delivery_failed');
+    return eligibleFailure(502, 'delivery_failed', status, 'unconfirmed_response');
   }
   if (rows[0].payload_hash !== expected.payload_hash) return failure(409, 'idempotency_conflict');
   return {status:200, body:{ok:true, reference:rows[0].reference}};
@@ -74,7 +81,8 @@ async function providerFailure(response, context) {
   const providerError = await readProviderError(response);
   const code = [401, 403, 404].includes(status) ? 'configuration' : 'delivery_failed';
   report(context, status, providerError, code);
-  return failure(code === 'configuration' ? 503 : 502, code);
+  const http = code === 'configuration' ? 503 : 502;
+  return eligibleFailure(http, code, status, providerError);
 }
 
 /**
@@ -106,7 +114,7 @@ export async function persistContactToSupabase(payload, {env=process.env, fetche
     const rows = await inserted.json();
     if (!Array.isArray(rows)) {
       report(context, inserted.status, 'response_not_array', 'delivery_failed');
-      return failure(502, 'delivery_failed');
+      return eligibleFailure(502, 'delivery_failed', inserted.status, 'response_not_array');
     }
     if (rows.length) return confirmed(rows, record, inserted.status, context);
 
@@ -121,7 +129,8 @@ export async function persistContactToSupabase(payload, {env=process.env, fetche
     return confirmed(await response.json(), record, response.status, context);
   } catch (error) {
     // Never return provider errors: they can contain secrets or personal data.
-    report(context, null, formatThrown(error), 'delivery_failed');
-    return failure(502, 'delivery_failed');
+    const providerError = formatThrown(error);
+    report(context, null, providerError, 'delivery_failed');
+    return eligibleFailure(502, 'delivery_failed', null, providerError);
   }
 }

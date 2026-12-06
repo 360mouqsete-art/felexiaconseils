@@ -1,7 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {persistContactToSupabase} from './supabase-contact.mjs';
 import {canonicalOrigin} from './site-origin.mjs';
-import {formatThrown,logContactDeliveryFailure,markDeliveryLogged,personalValues,readProviderError,wasDeliveryLogged} from './contact-delivery-log.mjs';
+import {formatThrown,logContactDeliveryFailure,markDeliveryLogged,personalValues,readDeliveryDetails,readProviderError,wasDeliveryLogged} from './contact-delivery-log.mjs';
 const SERVICE_VALUES=['creation-entreprise','domiciliation','conseil-fiscal','conseil-gestion','formalites-administratives','investir-au-maroc','legal-advisory','modify-company','mre','support','other'];
 const PROFILE_VALUES=['resident','mre','foreign','company'];
 const STRUCTURE_VALUES=['undecided','sarl','sarl-au','sa','sas','filiale','succursale','auto-entrepreneur','association'];
@@ -40,31 +40,52 @@ export function createContactHandler({env=process.env,fetcher=fetch,logger=conso
   const cacheKey=`${data.email}:${requestId}:${createHash('sha256').update(JSON.stringify(data)).digest('hex')}`;
   const payload=payloads.get(cacheKey)?.data||{...data,requestId,reference,receivedAt:new Date().toISOString()};delete payload.website;
   if(!payloads.has(cacheKey)){payloads.set(cacheKey,{data:payload,time:Date.now()});setTimeout(()=>payloads.delete(cacheKey),3600000).unref();}
-  const report=(route,providerStatus,providerError)=>logContactDeliveryFailure({env,logger,requestId,route,providerStatus,providerError,redact:personalValues(payload),code:'delivery_failed'});
+  const webhookConfigured=()=>Boolean(env.CONTACT_WEBHOOK_URL);
+  const resendConfigured=()=>Boolean(env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL&&env.CONTACT_TO_EMAIL);
+  const nextChannel=()=>webhookConfigured()?'webhook':resendConfigured()?'resend':null;
+  const report=(route,providerStatus,providerError,extra={})=>logContactDeliveryFailure({env,logger,requestId,route,providerStatus,providerError,redact:personalValues(payload),code:extra.code||'delivery_failed',fallback:extra.fallback,fallbackResult:extra.fallbackResult});
   const giveUp=(error)=>{markDeliveryLogged(error);return error;};
-  async function send(route,dispatch){
+  async function postChannel(route){
    try{
-    const response=await dispatch();
-    if(!response?.ok){report(route,response?.status,await readProviderError(response));throw giveUp(new Error('delivery_failed'));}
-   }catch(error){
-    if(!wasDeliveryLogged(error)){report(route,null,formatThrown(error));markDeliveryLogged(error);}
-    throw error;
-   }
+    if(route==='webhook'){
+     let target;
+     try{target=new URL(env.CONTACT_WEBHOOK_URL);}
+     catch(error){return {ok:false,providerStatus:null,providerError:formatThrown(error)};}
+     if(target.protocol!=='https:'&&!(env.NODE_ENV==='test'&&target.hostname==='127.0.0.1'))return {ok:false,providerStatus:null,providerError:'insecure_webhook'};
+     const response=await fetcher(target,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':requestId,...(env.CONTACT_WEBHOOK_TOKEN?{'Authorization':`Bearer ${env.CONTACT_WEBHOOK_TOKEN}`}:{})},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000),redirect:'error'});
+     if(!response?.ok)return {ok:false,providerStatus:response?.status??null,providerError:await readProviderError(response)};
+     return {ok:true};
+    }
+    const text=Object.entries(payload).filter(([k,v])=>v&&!['requestId','receivedAt'].includes(k)).map(([k,v])=>`${k}: ${v}`).join('\n\n');
+    const response=await fetcher('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.RESEND_API_KEY}`,'Idempotency-Key':requestId},body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[env.CONTACT_TO_EMAIL],...(data.email?{reply_to:data.email}:{}),subject:`Felexia — ${data.kind} — ${reference}`,text}),signal:AbortSignal.timeout(12000)});
+    if(!response?.ok)return {ok:false,providerStatus:response?.status??null,providerError:await readProviderError(response)};
+    return {ok:true};
+   }catch(error){return {ok:false,providerStatus:null,providerError:formatThrown(error)};}
+  }
+  function fallbackSummary(outcome){
+   if(outcome.ok)return 'ok';
+   return [Number.isInteger(outcome.providerStatus)?String(outcome.providerStatus):'',outcome.providerError].filter(Boolean).join(': ')||'failed';
+  }
+  async function finishChannel(route){
+   const outcome=await postChannel(route);
+   if(!outcome.ok){report(route,outcome.providerStatus,outcome.providerError);throw giveUp(new Error('delivery_failed'));}
   }
   if(env.SUPABASE_URL||env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY){
-   try{return await persistContactToSupabase(payload,{env,fetcher,logger});}
+   const channel=nextChannel();
+   const held=[];
+   let result;
+   try{result=await persistContactToSupabase(payload,{env,fetcher,logger:channel?line=>held.push(String(line)):logger});}
    catch(error){if(!wasDeliveryLogged(error)){report('supabase',null,formatThrown(error));markDeliveryLogged(error);}throw error;}
+   const meta=readDeliveryDetails(result);
+   if(!channel||!meta?.fallbackEligible){for(const line of held)logger(line);return result;}
+   const outcome=await postChannel(channel);
+   report('supabase',meta.providerStatus,meta.providerError,{code:result.body?.code,fallback:channel,fallbackResult:fallbackSummary(outcome)});
+   if(outcome.ok)return {status:200,body:{ok:true,reference}};
+   return {status:result.status,body:result.body};
   }
-  if(env.CONTACT_WEBHOOK_URL){
-   let target;
-   try{target=new URL(env.CONTACT_WEBHOOK_URL);}
-   catch(error){report('webhook',null,formatThrown(error));throw giveUp(new Error('delivery_failed'));}
-   if(target.protocol!=='https:'&&!(env.NODE_ENV==='test'&&target.hostname==='127.0.0.1')){report('webhook',null,'insecure_webhook');throw giveUp(new Error('insecure_webhook'));}
-   await send('webhook',()=>fetcher(target,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':requestId,...(env.CONTACT_WEBHOOK_TOKEN?{'Authorization':`Bearer ${env.CONTACT_WEBHOOK_TOKEN}`}:{})},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000),redirect:'error'}));
-  }else if(env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL&&env.CONTACT_TO_EMAIL){
-   const text=Object.entries(payload).filter(([k,v])=>v&&!['requestId','receivedAt'].includes(k)).map(([k,v])=>`${k}: ${v}`).join('\n\n');
-   await send('resend',()=>fetcher('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.RESEND_API_KEY}`,'Idempotency-Key':requestId},body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[env.CONTACT_TO_EMAIL],...(data.email?{reply_to:data.email}:{}),subject:`Felexia — ${data.kind} — ${reference}`,text}),signal:AbortSignal.timeout(12000)}));
-  }else return {status:503,body:{ok:false,code:'not_configured'}};
+  if(webhookConfigured())await finishChannel('webhook');
+  else if(resendConfigured())await finishChannel('resend');
+  else return {status:503,body:{ok:false,code:'not_configured'}};
   return {status:200,body:{ok:true,reference}};
  }
  return async function contact(req,res){
