@@ -5,6 +5,7 @@ import {company} from './content.mjs';
 import {addAnalytics} from './analytics.mjs';
 import {editorial,editorialDate,creationSections,guideBody,contentHelpers,pick} from './seo-content.mjs';
 import {applyHomepage} from './homepage-direction.mjs';
+import {diagnosticCallLink} from './diagnostic-call.mjs';
 import {googleAggregateRating} from './google-reviews.mjs';
 import {applyDirection} from './direction-pages.mjs';
 import {darijaNoticeMore, darijaNoticeShort, landingDisclaimer, landingDisclaimerSlugs, officialPortals, privateNotice, privateNoticeMore, privateNoticeShort, privateNoticeSlugs} from './private-status.mjs';
@@ -165,6 +166,7 @@ export function optimizeSeo(pages){
     addAnalytics($,l,slug);
     applyDirection($, l, file);
     if(/^(fr|en|ar)\/index\.html$/.test(file)) applyHomepage($, l);
+    if(slug==='contact' && !$('a.diagnostic-call').length) $('main').prepend(`<p class="diagnostic-call-row">${diagnosticCallLink(l)}</p>`);
     if(landingDisclaimerSlugs.has(slug)){
       const note=landingDisclaimer[l];
       const links=officialPortals.map(portal=>`<a href="${portal.href}">${esc(portal[l])}</a>`).join(' · ');

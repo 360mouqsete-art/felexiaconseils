@@ -10,6 +10,7 @@ import {isUnpublishedAccountingGuide, publishedSlugFor, unpublishedAccountingSlu
 import {withdrawnGuideSlugs} from './withdrawn-guides.mjs';
 import {scrubAccountingText} from './accounting-language.mjs';
 import {authorPerson, guideAuthorBox} from './guide-author.mjs';
+import {diagnosticCallLink} from './diagnostic-call.mjs';
 
 // Extend the existing, already localised Guides templates at build time. Only
 // catalogue summaries reach the browser; article bodies remain static HTML.
@@ -220,6 +221,7 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   updateMetadata($, guide, lang, pages, knownPaths, {imported:isNew});
   const author = guideAuthorBox(lang);
   if (author) prose.after(author);
+  if (!$('a.diagnostic-call').length) (author ? $('aside.guide-author').first() : prose).after(`<p class="diagnostic-call-row">${diagnosticCallLink(lang)}</p>`);
   pages[file] = $.html();
 }
 

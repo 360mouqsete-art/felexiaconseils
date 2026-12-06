@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {privateAdvice} from './private-status.mjs';
 import {company} from './content.mjs';
+import {diagnosticCallLink} from './diagnostic-call.mjs';
 import {googleMapsUrl, googleReviews} from './google-reviews.mjs';
 
 const version = createHash('sha1').update('home-d-reviews-v1').digest('hex').slice(0, 8);
@@ -209,7 +210,7 @@ function markup(lang) {
       <h1><span class="d-grad">${c.h1b}</span> ${c.h1c}</h1>
       <p class="d-brand">${c.h1a}</p>
       <p class="d-rate"><a class="d-google" href="${googleMapsUrl}" target="_blank" rel="noopener"><span class="d-stars" aria-hidden="true">★★★★★</span> ${esc(c.rating)}</a></p>
-      <p class="d-actions"><a class="d-primary" href="https://wa.me/${company.whatsapp}">WhatsApp</a><a class="d-quiet" href="${p('contact/')}">${c.quoteFree}</a></p>
+      <p class="d-actions"><a class="d-primary" href="https://wa.me/${company.whatsapp}">WhatsApp</a><a class="d-quiet" href="${p('contact/')}">${c.quoteFree}</a>${diagnosticCallLink(lang, 'd-quiet diagnostic-call')}</p>
       <p class="d-lead">${c.lead}</p>
       <p class="d-scope">${c.advice}</p>
       <p class="d-actions d-actions-more"><a href="${p('create/')}">${c.primary}</a></p>
@@ -237,7 +238,7 @@ function markup(lang) {
   </section>
   <section class="d-close" data-reveal>
     <div><h2>${c.close}</h2><p>${c.closeP}</p></div>
-    <p class="d-actions"><a class="d-primary" href="${p('rendez-vous/')}">${c.book}</a><a class="d-quiet" href="${p('contact/')}">${c.quiet}</a></p>
+    <p class="d-actions"><a class="d-primary" href="${p('rendez-vous/')}">${c.book}</a><a class="d-quiet" href="${p('contact/')}">${c.quiet}</a>${diagnosticCallLink(lang, 'd-quiet diagnostic-call')}</p>
   </section>
   <nav class="d-more" aria-label="${c.more}">
     <a href="${p('creation-entreprise/')}">${c.l1}</a>
