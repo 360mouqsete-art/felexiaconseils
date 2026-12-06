@@ -9,6 +9,7 @@ import {guideThemes, themeOfCategory, themeLabel} from './guide-themes.mjs';
 import {isUnpublishedAccountingGuide, publishedSlugFor, unpublishedAccountingSlugs} from './unpublished-accounting-guides.mjs';
 import {withdrawnGuideSlugs} from './withdrawn-guides.mjs';
 import {scrubAccountingText} from './accounting-language.mjs';
+import {authorPerson, guideAuthorBox} from './guide-author.mjs';
 
 // Extend the existing, already localised Guides templates at build time. Only
 // catalogue summaries reach the browser; article bodies remain static HTML.
@@ -118,7 +119,8 @@ function visibleFaq($, supplied) {
 
 function updateMetadata($, guide, lang, pages, knownPaths, {imported = false} = {}) {
   const path = route(guide.slug, lang), canonical = company.origin + path;
-  const title = imported ? (guide.metaTitle || guide.title).replace(/\s*[|—–-]\s*Felexia Conseils\s*$/i, '') + ' | Felexia Conseils' : $('title').text();
+  const branded = imported ? (guide.metaTitle || guide.title).replace(/\s*[|—–-]\s*Felexia Conseils\s*$/i, '') + ' | Felexia Conseils' : $('title').text();
+  const title = guide.seoTitle && guide.seoTitle.length <= 60 ? guide.seoTitle : branded;
   const description = imported ? guide.metaDescription || guide.excerpt : $('meta[name="description"]').attr('content');
   $('title').text(title);
   $('meta[name="description"]').attr('content', description);
@@ -146,7 +148,7 @@ function updateMetadata($, guide, lang, pages, knownPaths, {imported = false} = 
   const organization = company.origin + '/#organization';
   graph.push({'@type':'WebPage','@id':canonical + '#webpage',url:canonical,name:title,description,inLanguage:lang,isPartOf:{'@id':company.origin + '/#website'},breadcrumb:{'@id':canonical + '#breadcrumb'}});
   graph.push({'@type':'BreadcrumbList','@id':canonical + '#breadcrumb',itemListElement:crumbs.map((crumb,i) => ({'@type':'ListItem',position:i+1,name:crumb.name,item:crumb.url}))});
-  const article = {'@type':'Article','@id':canonical + '#article',headline:guide.title,description,inLanguage:lang,image:company.origin + guide.cover.src,mainEntityOfPage:{'@id':canonical + '#webpage'},publisher:{'@id':organization},author:{'@id':organization},articleSection:guide.category};
+  const article = {'@type':'Article','@id':canonical + '#article',headline:guide.title,description,inLanguage:lang,image:company.origin + guide.cover.src,mainEntityOfPage:{'@id':canonical + '#webpage'},publisher:{'@id':organization},author:authorPerson(lang),articleSection:guide.category};
   if (guide.publicationDate) article.datePublished = guide.publicationDate;
   const previousArticle = originalGraph.find(item => item['@type'] === 'Article');
   if (guide.modifiedDate || previousArticle?.dateModified) article.dateModified = guide.modifiedDate || previousArticle.dateModified;
@@ -216,6 +218,8 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   prose.find('img').attr({loading:'lazy',decoding:'async'}).removeAttr('fetchpriority');
   if (!$('link[href^="/guides.css"]').length) $('head').append(`<link rel="stylesheet" href="/guides.css?v=${version}">`);
   updateMetadata($, guide, lang, pages, knownPaths, {imported:isNew});
+  const author = guideAuthorBox(lang);
+  if (author) prose.after(author);
   pages[file] = $.html();
 }
 

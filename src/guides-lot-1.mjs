@@ -205,6 +205,8 @@ export const lot1 = [
       link('formes-juridiques', 'Formes juridiques', 'Legal forms', 'الأشكال القانونية'),
       link('investir-au-maroc', 'Investir au Maroc', 'Invest in Morocco', 'الاستثمار بالمغرب'),
       link('domiciliation', 'Domiciliation', 'Domiciliation', 'التوطين'),
+      link('guides/creer-sarl-maroc-distance-mre', 'Créer une SARL à distance', 'Form a SARL remotely', 'تأسيس SARL عن بُعد'),
+      link('guides/creer-societe-maroc-etranger', 'Créer une société en étant étranger', 'Form a company as a foreigner', 'تأسيس شركة وأنتم أجنبي'),
       link('contact', 'Demander un devis', 'Request a quote', 'طلب عرض')
     ],
     sources:official

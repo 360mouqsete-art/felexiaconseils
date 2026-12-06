@@ -15,5 +15,9 @@
 .guide-toc-subheading{padding-inline-start:1.5rem;font-size:.8rem}.guide-source-credit{font-size:.8rem;color:#64748b;margin-top:2rem}
 .guide-source-supplement{margin-top:3rem;padding-top:2rem;border-top:1px solid #dce5ee}
 .guide-legacy-cover{max-width:1152px;margin-block:0 3rem}.guide-related{margin-block:3rem}
+.guide-author{display:flex;gap:1rem;align-items:flex-start;margin:1.5rem 0;padding:1rem;border:1px solid #dce5ee;border-radius:16px}
+.guide-author img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.guide-author p{margin:0 0 .4rem}.guide-author p:last-child{margin:0}
+.dark .guide-author{border-color:#ffffff26}
 .dark .guide-filters input,.dark .guide-filters select{background:#172233;color:#fff;border-color:#ffffff26}.dark .guide-table-scroll th{background:#ffffff0d}.dark .guide-table-scroll th,.dark .guide-table-scroll td,.dark .guide-source-supplement{border-color:#ffffff26}
 @media(max-width:639px){.guide-search,.guide-category{flex-basis:100%}.guide-result-count{margin:0}.guide-filters{gap:.75rem}}
