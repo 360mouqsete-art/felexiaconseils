@@ -12,6 +12,10 @@ export const businessDetails = {
   taxId: '53238466',
   professionalTax: '64404685',
   publicationDirector: 'My Abdelaziz Hadigui, gérant',
-  hostingProvider: '',
-  hostingAddress: ''
+  hostingProvider: 'FELEXIA CONSEILS',
+  hostingAddress: {
+    fr: 'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech 40000, Maroc',
+    en: 'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech 40000, Morocco',
+    ar: 'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech 40000, المغرب'
+  }
 };
