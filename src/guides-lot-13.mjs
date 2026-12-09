@@ -167,6 +167,7 @@ export const lot13 = [
       }
     ],
     links:[
+      link('guides/declaration-honoraires-remunerations-tiers-article-151-maroc-2026', 'La déclaration des honoraires versés aux tiers', 'The return of fees paid to third parties', 'تصريح الأتعاب المدفوعة للغير'),
       link('guides/reclamation-recours-imposition-maroc-2026', 'La réclamation et le recours', 'The claim and the appeal', 'التظلم والطعن'),
       link('/fr/guides/controle-fiscal-au-maroc-ce-quil-faut-savoir/', 'Le contrôle fiscal', 'The tax audit', 'المراقبة الجبائية'),
       link('conseil-fiscal', 'Conseil fiscal', 'Tax advisory', 'الاستشارة الضريبية'),

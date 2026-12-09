@@ -19,6 +19,7 @@ import {lot11} from './guides-lot-11.mjs';
 import {lot12} from './guides-lot-12.mjs';
 import {lot13} from './guides-lot-13.mjs';
 import {lot14} from './guides-lot-14.mjs';
+import {lot15} from './guides-lot-15.mjs';
 
 // dateModified stays 19 November 2026. The catalogue date and datePublished
 // are the day the lot goes online.
@@ -37,6 +38,7 @@ const lot11Published = '2026-12-04';
 const lot12Published = '2026-12-05';
 const lot13Published = '2026-12-06';
 const lot14Published = '2026-12-06';
+const lot15Published = '2026-12-09';
 const cover = {
   src:'/assets/corporate/documents.jpg',
   smallSrc:'/assets/corporate/documents-small.jpg',
@@ -137,6 +139,7 @@ export function originalGuidesFor(language) {
     ...dated(lot11, lot11Published),
     ...dated(lot12, lot12Published),
     ...dated(lot13, lot13Published),
-    ...dated(lot14, lot14Published)
+    ...dated(lot14, lot14Published),
+    ...dated(lot15, lot15Published)
   ].map(guide => publish(guide, language));
 }
