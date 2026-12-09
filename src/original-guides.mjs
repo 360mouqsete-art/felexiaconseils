@@ -20,6 +20,7 @@ import {lot12} from './guides-lot-12.mjs';
 import {lot13} from './guides-lot-13.mjs';
 import {lot14} from './guides-lot-14.mjs';
 import {lot15} from './guides-lot-15.mjs';
+import {lot16} from './guides-lot-16.mjs';
 
 // dateModified stays 19 November 2026. The catalogue date and datePublished
 // are the day the lot goes online.
@@ -39,6 +40,7 @@ const lot12Published = '2026-12-05';
 const lot13Published = '2026-12-06';
 const lot14Published = '2026-12-06';
 const lot15Published = '2026-12-09';
+const lot16Published = '2026-12-09';
 const cover = {
   src:'/assets/corporate/documents.jpg',
   smallSrc:'/assets/corporate/documents-small.jpg',
@@ -91,7 +93,8 @@ function article(language, guide) {
   const sections = guide.sections.map((section, index) => {
     const paragraphs = section.paragraphs.map(paragraph => `<p>${inline(language, t(paragraph))}</p>`).join('');
     const list = section.list ? `<ul>${t(section.list).map(item => `<li>${inline(language, item)}</li>`).join('')}</ul>` : '';
-    return `<h2 id="etape-${index + 1}">${esc(t(section.heading))}</h2>${paragraphs}${list}`;
+    const table = section.table ? `<table><caption>${esc(t(section.table.caption))}</caption><thead><tr>${section.table.headers[language].map(cell => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead><tbody>${section.table.rows.map(row => `<tr>${row[language].map(cell => `<td>${inline(language, cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    return `<h2 id="etape-${index + 1}">${esc(t(section.heading))}</h2>${paragraphs}${table}${list}`;
   }).join('');
   const faqs = guide.faqs.map(item => `<details class="seo-faq"><summary>${esc(t(item.q))}</summary><p>${inline(language, t(item.a))}</p></details>`).join('');
   const links = guide.links.map(item => `<li><a href="${esc(sitePath(language, item.path))}">${esc(t(item.label))}</a></li>`).join('');
@@ -140,6 +143,7 @@ export function originalGuidesFor(language) {
     ...dated(lot12, lot12Published),
     ...dated(lot13, lot13Published),
     ...dated(lot14, lot14Published),
-    ...dated(lot15, lot15Published)
+    ...dated(lot15, lot15Published),
+    ...dated(lot16, lot16Published)
   ].map(guide => publish(guide, language));
 }
