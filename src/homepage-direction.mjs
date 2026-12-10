@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {privateAdvice} from './private-status.mjs';
 import {company} from './content.mjs';
 import {diagnosticCallLink} from './diagnostic-call.mjs';
-import {googleMapsUrl, googleReviews} from './google-reviews.mjs';
+import {googleMapsUrl, googleRatingLabel, googleReviews} from './google-reviews.mjs';
 
 const version = createHash('sha1').update('home-d-reviews-v1').digest('hex').slice(0, 8);
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -35,7 +35,7 @@ const copy = {
     book: 'Prendre rendez-vous',
     advice: privateAdvice.fr,
     paperA: 'Statuts', paperB: 'Dossier',
-    rating: '5,0 sur Google · 16 avis',
+    rating: googleRatingLabel.fr,
     ratingLabel: '5 sur 5',
     reviewsTitle: 'Avis Google',
     reviewSource: 'Avis Google',
@@ -71,7 +71,7 @@ const copy = {
     book: 'Book a meeting',
     advice: privateAdvice.en,
     paperA: 'Bylaws', paperB: 'File',
-    rating: '5.0 on Google · 16 reviews',
+    rating: googleRatingLabel.en,
     ratingLabel: '5 out of 5',
     reviewsTitle: 'Avis Google',
     reviewSource: 'Avis Google',
@@ -107,7 +107,7 @@ const copy = {
     book: 'حجز موعد',
     advice: privateAdvice.ar,
     paperA: 'النظام الأساسي', paperB: 'الملف',
-    rating: '5.0 على Google · 16 تقييمًا',
+    rating: googleRatingLabel.ar,
     ratingLabel: '5 من 5',
     reviewsTitle: 'Avis Google',
     reviewSource: 'Avis Google',

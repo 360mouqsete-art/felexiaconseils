@@ -2,15 +2,40 @@
 // Cuts already present in the source are kept as [...]. Nothing here is rewritten.
 export const googleMapsUrl = 'https://www.google.com/maps/place/FELEXIA+CONSEILS+SARL+AU/@31.6608302,-8.0347941,17z/data=!3m1!4b1!4m6!3m5!1s0x82048370f5c487d:0xfa202a49c4ffcc30!8m2!3d31.6608302!4d-8.0347941!16s%2Fg%2F11p1hvs3zq';
 
+// Public Google listing as read on 10 December 2026. Update this file each week.
+export const googleRatingValue = '5.0';
+export const googleReviewCount = '21';
+
 export const googleAggregateRating = {
   '@type': 'AggregateRating',
-  ratingValue: '5.0',
-  reviewCount: '16',
+  ratingValue: googleRatingValue,
+  reviewCount: googleReviewCount,
   bestRating: '5',
   worstRating: '1'
 };
 
+export const googleRatingLabel = {
+  fr: `5,0 sur Google · ${googleReviewCount} avis`,
+  en: `5.0 on Google · ${googleReviewCount} reviews`,
+  ar: `5.0 على Google · ${googleReviewCount} تقييمًا`
+};
+
 export const googleReviews = [
+  {
+    name: 'Hafsa Ait Ahmed',
+    lang: 'fr',
+    text: "Très satisfaite de l'accompagnement pour la constitution de mon dossier juridique et l'obtention de ma patente. Même à distance depuis Tanger, service impeccable et très réactif ! Ils se sont occupés de toutes mes démarches administratives et la communication était fluide et le dossier a été traité dans les délais. Une équipe de confiance que je recommande Mr Aziz à tous les professionnels de santé merci pour tout 🙏🏻"
+  },
+  {
+    name: '2MH Premium',
+    lang: 'fr',
+    text: "Je tiens à remercier toute l'équipe de Felexia Conseil pour son accompagnement dans la création de mon agence 2MH Premium SARL AUI. Une équipe professionnelle, réactive, sérieuse et toujours à l'écoute. Leurs conseils et leur expertise m'ont permis de réaliser toutes les démarches en toute sérénité . Je recommande vivement Felexia Conseil à tous les entrepreneurs qui souhaitent créer leur entreprise et bénéficier d'un accompagnement de qualité. Merci encore pour votre professionnalisme et votre disponibilité !"
+  },
+  {
+    name: 'Yassine elkorde',
+    lang: 'fr',
+    text: 'Je recommande vivement'
+  },
   {
     name: 'Patrick',
     lang: 'fr',

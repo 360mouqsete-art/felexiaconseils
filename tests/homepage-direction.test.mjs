@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
-import {googleMapsUrl, googleReviews} from '../src/google-reviews.mjs';
+import {googleAggregateRating, googleMapsUrl, googleRatingLabel, googleReviews} from '../src/google-reviews.mjs';
 
 const $ = load(readFileSync(new URL('../dist/fr/index.html', import.meta.url)));
 
@@ -13,13 +13,7 @@ test('the French homepage keeps one heading, the cabinet schema and real links',
   const data = JSON.parse($('script[type="application/ld+json"]').text());
   const organization = data['@graph'].find(node => [].concat(node['@type']).includes('LegalService'));
   assert.equal(organization.address.addressLocality, 'Marrakech');
-  assert.deepEqual(organization.aggregateRating, {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    reviewCount: '16',
-    bestRating: '5',
-    worstRating: '1'
-  });
+  assert.deepEqual(organization.aggregateRating, googleAggregateRating);
   assert.equal(JSON.stringify(data).includes('priceCurrency'), false);
   assert.equal($('main').text().includes('MAD'), false);
   for (const href of ['/fr/create/','/fr/creation-entreprise/','/fr/domiciliation/','/fr/modify-company/','/fr/contact/','/fr/guides/creer-une-sarl-maroc/']) {
@@ -27,19 +21,18 @@ test('the French homepage keeps one heading, the cabinet schema and real links',
   }
 });
 
-test('the homepages quote the six Google reviews and link the 5.0 badge', () => {
-  assert.equal(googleReviews.length, 6);
-  assert.equal(googleReviews.some(review => /hafsa/i.test(review.name + review.text)), false);
+test('the homepages quote the Google reviews and link the 5.0 badge', () => {
+  assert.equal(googleReviews.length, 9);
+  assert.equal(googleReviews.some(review => review.name === 'Hafsa Ait Ahmed'), true);
   for (const lang of ['fr', 'en', 'ar']) {
     const page = load(readFileSync(new URL(`../dist/${lang}/index.html`, import.meta.url)));
     const badge = page('a.d-google');
     assert.equal(badge.attr('href'), googleMapsUrl);
     assert.equal(badge.attr('target'), '_blank');
     assert.equal(badge.attr('rel'), 'noopener');
-    assert.match(badge.text(), /16/);
+    assert.ok(badge.text().includes(googleRatingLabel[lang]), lang);
     assert.ok(page('.d-reviews').index() < page('.d-close').index());
-    assert.equal(page('.d-review').length, 6);
-    assert.equal(page('main').text().includes('Hafsa'), false);
+    assert.equal(page('.d-review').length, googleReviews.length);
     assert.equal(/comptab|accounting|محاسب/i.test(page('main').text()), false);
     page('.d-review').each((index, element) => {
       const review = googleReviews[index];
@@ -59,7 +52,7 @@ test('the homepages quote the six Google reviews and link the 5.0 badge', () => 
       if (expected) assert.match(card.find('.d-review-tr span').text(), /^traduction$/);
     });
   }
-  assert.match($('a.d-google').text(), /5,0 sur Google · 16 avis/);
+  assert.ok($('a.d-google').text().includes(googleRatingLabel.fr));
 });
 
 test('the homepage does not link Felexia Pro or FelexiaERP', () => {
