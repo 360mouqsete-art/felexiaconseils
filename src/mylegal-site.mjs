@@ -176,11 +176,6 @@ export function renderReferenceSite(existing) {
       tariffs.find('span').remove();
       tariffs.attr('href','/fr/tarifs/').text('Tarifs');
       $(el).before(tariffs);
-      const software=$(el).clone();
-      software.removeAttr('aria-current').addClass('nav-felexia');
-      software.find('span').remove();
-      software.attr({href:'https://felexia.pro',rel:'noopener',target:'_blank'}).text('Logiciel Felexia');
-      $(el).after(software);
     });
     $('button[aria-label="Retour en haut"]').attr('data-back-to-top','');
     $('button[aria-label="Copier le lien"]').attr('data-copy-guide','');

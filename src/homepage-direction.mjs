@@ -226,7 +226,6 @@ function markup(lang) {
   <section class="d-bento" aria-labelledby="d-services" data-reveal>
     <h2 id="d-services">${c.services}</h2>
     <div class="d-grid">${grid}</div>
-    <p class="d-software"><a href="https://felexia.pro" rel="noopener" target="_blank">${c.software}</a></p>
   </section>
   <section class="d-steps" aria-labelledby="d-steps" data-reveal>
     <div class="d-steps-head"><h2 id="d-steps">${c.steps}</h2><p>${c.stepsP}</p></div>

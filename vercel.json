@@ -54,6 +54,86 @@
       "statusCode": 301
     },
     {
+      "source": "/:locale(fr|en|ar)/guides/erp-maroc/",
+      "destination": "/:locale/guides/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/guides/calcul-de-lis/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/guides/calcul-impot-societes-bareme-progressif/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/guides/impot-sur-les-societes-au-maroc/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/guides/taux-de-retenue-a-la-source-sur-dividendes/",
+      "destination": "/fr/guides/retenue-a-la-source-sur-dividendes-au-maroc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/guides/cotisations-cnss-2026-taux-assiettes/",
+      "destination": "/fr/guides/cotisations-cnss-maroc-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/calcul-de-lis/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/calcul-impot-societes-bareme-progressif/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/impot-sur-les-societes-au-maroc/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/taux-de-retenue-a-la-source-sur-dividendes/",
+      "destination": "/fr/guides/retenue-a-la-source-sur-dividendes-au-maroc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/cotisations-cnss-2026-taux-assiettes/",
+      "destination": "/fr/guides/cotisations-cnss-maroc-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/calcul-de-lis/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/calcul-impot-societes-bareme-progressif/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/impot-sur-les-societes-au-maroc/",
+      "destination": "/fr/guides/calcul-de-limpot-sur-les-societes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/taux-de-retenue-a-la-source-sur-dividendes/",
+      "destination": "/fr/guides/retenue-a-la-source-sur-dividendes-au-maroc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/cotisations-cnss-2026-taux-assiettes/",
+      "destination": "/fr/guides/cotisations-cnss-maroc-2026/",
+      "statusCode": 301
+    },
+    {
       "source": "/",
       "destination": "/fr/",
       "statusCode": 308

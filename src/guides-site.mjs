@@ -7,7 +7,7 @@ import {auditGuidesFor} from './audit-guides.mjs';
 import {originalGuidesFor} from './original-guides.mjs';
 import {guideThemes, themeOfCategory, themeLabel} from './guide-themes.mjs';
 import {isUnpublishedAccountingGuide, publishedSlugFor, unpublishedAccountingSlugs} from './unpublished-accounting-guides.mjs';
-import {withdrawnGuideSlugs} from './withdrawn-guides.mjs';
+import {duplicateGuideRedirects, withdrawnGuideSlugs} from './withdrawn-guides.mjs';
 import {scrubAccountingText} from './accounting-language.mjs';
 import {authorPerson, guideAuthorBox} from './guide-author.mjs';
 import {diagnosticCallLink} from './diagnostic-call.mjs';
@@ -220,6 +220,9 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
   }
+  if (guide.slug === 'calcul-de-limpot-sur-les-societes' && lang === 'fr' && !prose.find('[data-is-rate]').length) {
+    prose.prepend('<p data-is-rate>La <a href="https://tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Impots-sur-les-societes">Direction générale des impôts</a> indique un taux de 20 %, un taux de 35 % lorsque le bénéfice net est égal ou supérieur à 100 000 000 de dirhams, avec les exclusions qu’elle énumère, et un taux de 40 % pour les établissements de crédit et organismes assimilés, Bank Al-Maghrib, la Caisse de dépôt et de gestion et les entreprises d’assurances et de réassurance. Les autres adresses qui décrivaient un barème différent renvoient à cette page.</p>');
+  }
   const priceGuides = new Set(['creer-une-sarl-maroc','cout-creation-sarl-maroc-2026','auto-entrepreneur-vers-sarl','cout-creation-societe-maroc','domiciliation-marrakech','creation-sarl-marrakech','gerant-dune-sarl-au-maroc','transfert-de-siege-social-au-maroc','domiciliation-de-societe','creation-entreprise']);
   if (priceGuides.has(guide.slug) && !prose.find('.felexia-prices').length) {
     prose.prepend(guidePriceBlock(lang, guide.slug));
@@ -298,7 +301,8 @@ function renderThemePages(pages) {
 }
 
 export function renderGuidesSite(pages) {
-  for (const lang of ['fr','en','ar']) for (const slug of [...unpublishedAccountingSlugs, ...withdrawnGuideSlugs]) delete pages[articleFile(slug, lang)];
+  const retiredGuideSlugs = [...withdrawnGuideSlugs, ...Object.keys(duplicateGuideRedirects)];
+  for (const lang of ['fr','en','ar']) for (const slug of [...unpublishedAccountingSlugs, ...retiredGuideSlugs]) delete pages[articleFile(slug, lang)];
   const importedData = readJson('./guides-imported.json', []);
   const imported = Array.isArray(importedData) ? importedData : importedData.articles || [];
   const ministryData = readJson('./guides-ministry.json', {articles:[]});
@@ -312,7 +316,7 @@ export function renderGuidesSite(pages) {
   const workAccidentSlugs = new Set(['contrat-de-travail-au-maroc','embaucher-premier-salarie-maroc','declaration-cnss-maroc','guide-damancom-cnss-maroc']);
   const workAccidentNote = `<p data-related-guide="declaration-accident-du-travail-maroc-2026">La déclaration d’un accident du travail suit la loi n° 18-12. Elle n’est pas la formalité décrite dans la page ci-dessus. Le guide <a href="/fr/guides/declaration-accident-du-travail-maroc-2026/">Déclaration d’un accident du travail au Maroc 2026</a> indique qui déclare, à qui, et avec quels documents. Felexia Conseils est un cabinet privé de conseil : il ne déclare pas l’accident et ne délivre pas le certificat de l’employeur.</p>`;
   for (const item of imported) {
-    if (isUnpublishedAccountingGuide(item.slug) || withdrawnGuideSlugs.includes(item.slug)) continue;
+    if (isUnpublishedAccountingGuide(item.slug) || retiredGuideSlugs.includes(item.slug)) continue;
     const slug = publishedSlugFor(item.slug);
     const previous = catalogues.fr.find(guide => guide.slug === slug);
     if (previous) {
