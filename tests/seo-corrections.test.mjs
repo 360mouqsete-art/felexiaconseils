@@ -14,9 +14,9 @@ test('contact mobile matches the Google Business number and the office line stay
     const mobile = $('main a[href^="tel:"]').filter((_, el) => /Mobile|المحمول/.test($(el).text())).first();
     assert.equal(mobile.attr('href'), 'tel:+212661400352', lang);
     assert.match(mobile.text(), /06 61 40 03 52/);
-    const office = $('main a[href="tel:+212520825825"]').filter((_, el) => /Bureau|Office|المكتب/.test($(el).text()));
+    const office = $('main a[href="tel:+212525410583"]').filter((_, el) => /Bureau|Office|المكتب/.test($(el).text()));
     assert.ok(office.length, lang);
-    assert.match(office.first().text(), /05 20 82 58 25/);
+    assert.match(office.first().text(), /05 25 41 05 83/);
     assert.ok(mobile.index() < office.first().index(), lang);
   }
 });

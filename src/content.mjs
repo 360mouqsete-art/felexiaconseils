@@ -4,7 +4,7 @@ try{loadEnvFile();}catch(e){if(e.code!=='ENOENT')throw e;}
 // Verified against the existing Vercel domain redirect on 2026-09-22.
 const publicOrigin=new URL(canonicalOrigin(process.env.SITE_URL));
 if(!['https:','http:'].includes(publicOrigin.protocol))throw new Error('SITE_URL must be an HTTP(S) origin');
-export const company = { name: 'Felexia Conseils', email: 'contact@felexiaconseils.com', phone: '06 61 40 03 52', tel: '+212661400352', mobileDisplay: '06 61 40 03 52', mobileTel: '+212661400352', mobilePhone: '06 61 40 03 52', mobileInternational: '+212 661 400 352', officePhone: '05 20 82 58 25', officeTel: '+212520825825', officeInternational: '+212 520 825 825', whatsapp: '212661400352', whatsappDisplay: '06 61 40 03 52', postalCode: '40000', address: 'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech, Maroc', origin: publicOrigin.origin };
+export const company = { name: 'Felexia Conseils', email: 'contact@felexiaconseils.com', phone: '06 61 40 03 52', tel: '+212661400352', mobileDisplay: '06 61 40 03 52', mobileTel: '+212661400352', mobilePhone: '06 61 40 03 52', mobileInternational: '+212 661 400 352', officePhone: '05 25 41 05 83', officeTel: '+212525410583', officeInternational: '+212 525 410 583', whatsapp: '212661400352', whatsappDisplay: '06 61 40 03 52', postalCode: '40000', address: 'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech, Maroc', origin: publicOrigin.origin };
 export const languages = ['fr', 'en', 'ar'];
 export const ui = {
 fr: {

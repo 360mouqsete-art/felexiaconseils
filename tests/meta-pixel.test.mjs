@@ -76,7 +76,7 @@ test('refusing cookies never requests Facebook, and accepting sends one PageView
   const refused = installBrowser({path:'/fr/creation-entreprise/', choice:'denied'});
   await loadConsent('/fr/creation-entreprise/');
   refused.buttons[0].click();
-  clickLink(refused, 'tel:+212520825825');
+  clickLink(refused, 'tel:+212525410583');
   clickLink(refused, 'https://wa.me/212661400352');
   assert.equal(refused.scripts.length, 0);
   assert.equal(window.fbq, undefined);

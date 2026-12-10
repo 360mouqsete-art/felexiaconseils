@@ -16,7 +16,8 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
   const files = htmlFiles('dist');
   assert.ok(files.length > 10);
   const combined = files.map(file => readFileSync(file, 'utf8')).join('\n');
-  assert.equal(/05\s*25\s*41\s*05\s*83|0525410583/.test(combined), false);
+  assert.equal(/05\s*20\s*82\s*58\s*25|0520825825|520825825|661080862/.test(combined), false);
+  assert.match(combined, /05 25 41 05 83/);
   for (const lang of ['fr', 'en', 'ar']) {
     const $ = load(readFileSync(`dist/${lang}/index.html`));
     const headerPhone = $('.topbar a[href="tel:+212661400352"], header a[href="tel:+212661400352"]').first();
@@ -33,7 +34,7 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
       }
     });
     assert.ok(phones.includes('+212 661 400 352'), lang);
-    assert.equal(phones.includes('+212520825825'), false, lang);
+    assert.equal(phones.includes('+212525410583'), false, lang);
   }
   for (const file of files) {
     const $ = load(readFileSync(file));
@@ -44,7 +45,7 @@ test('mobile calls, WhatsApp and the office line keep their own numbers', () => 
     $('a[href^="tel:"]').each((_, element) => {
       const href = $(element).attr('href');
       const context = `${$(element).text()} ${$(element).parent().text()}`;
-      if (href === 'tel:+212520825825') assert.match(context, /Bureau|Office|المكتب/, file);
+      if (href === 'tel:+212525410583') assert.match(context, /Bureau|Office|المكتب/, file);
       else assert.equal(href, 'tel:+212661400352', `${file} ${context}`);
     });
   }

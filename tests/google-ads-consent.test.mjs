@@ -32,12 +32,12 @@ test('stored consent and acceptance update consent, and conversions stay on the 
   const events = [];
   const measurement = createMeasurement((...entry) => events.push(entry), 'https://www.felexiaconseils.com/fr/', 'fr');
   measurement.click('https://wa.me/212661400352');
-  measurement.click('tel:+212520825825');
+  measurement.click('tel:+212525410583');
   measurement.received({kind:'contact', requestId:'confirmed'});
   assert.equal(events.length, 0);
   measurement.consent(true);
   measurement.click('https://wa.me/212661400352');
-  measurement.click('tel:+212520825825');
+  measurement.click('tel:+212525410583');
   measurement.received({kind:'contact', requestId:'confirmed'});
   const conversions = events.filter(entry => entry[0] === 'conversion');
   assert.equal(conversions.length, 3);
