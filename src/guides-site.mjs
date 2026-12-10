@@ -213,6 +213,9 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
     image.attr('aria-describedby','guide-cover-illustration-caption');
     image.parent().after(`<p id="guide-cover-illustration-caption" class="guide-image-caption" data-guide-image-caption data-ai-cover-credit>${labels[lang].imageIllustration}</p>`);
   }
+  if (lang === 'fr' && ['taxe-habitation-maroc','taxe-de-services-communaux-tsc','taxe-professionnelle-au-maroc'].includes(guide.slug) && !prose.find('a[href*="taxe-terrains-urbains-non-batis-maroc-2026"]').length) {
+    prose.append('<p>La <a href="/fr/guides/taxe-terrains-urbains-non-batis-maroc-2026/">taxe sur les terrains urbains non bâtis</a> est une autre taxe communale de la loi n° 47-06. Elle ne se confond pas avec la taxe de cette page.</p>');
+  }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
   }
