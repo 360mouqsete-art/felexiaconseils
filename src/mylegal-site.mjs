@@ -7,6 +7,7 @@ import {adaptReferenceContent} from './reference-content.mjs';
 import {headerTools, languageSwitch, simplifiedLogo} from './header-tools.mjs';
 import {localizeReferenceSite} from './localize-reference.mjs';
 import {optimizeSeo} from './seo.mjs';
+import {addPricingPages} from './formation-prices.mjs';
 import {addConversionPages} from './conversion-pages.mjs';
 
 // Frozen public pages supplied by the owner. Remote scripts are never executed.
@@ -170,6 +171,11 @@ export function renderReferenceSite(existing) {
     $('main img').first().attr({loading:'eager',fetchpriority:'high'});
     $('header nav[aria-label="Navigation principale"]').attr('data-primary-navigation','');
     $('header nav a[href="/fr/guides/"]').each((_,el)=>{
+      const tariffs=$(el).clone();
+      tariffs.removeAttr('aria-current').removeClass('nav-felexia');
+      tariffs.find('span').remove();
+      tariffs.attr('href','/fr/tarifs/').text('Tarifs');
+      $(el).before(tariffs);
       const software=$(el).clone();
       software.removeAttr('aria-current').addClass('nav-felexia');
       software.find('span').remove();
@@ -221,6 +227,7 @@ export function renderReferenceSite(existing) {
   const account=`<section class="felexia-extra-section"><span class="felexia-eyebrow">FELEXIA CONSEILS</span><h1>Parlons de votre dossier.</h1><p>Pour connaître l’avancement de votre accompagnement, contactez directement votre cabinet en précisant votre nom et, si vous en disposez, la référence de votre demande.</p><div class="felexia-account-actions"><a class="felexia-action" href="/fr/contact/?service=support">Contacter le cabinet ↗</a><a class="felexia-action secondary" href="https://wa.me/${company.whatsapp}">Échanger sur WhatsApp ↗</a></div><p class="felexia-account-note">Aucun compte en ligne n’est nécessaire pour nous contacter. Cet espace ne donne pas accès à des documents privés.</p></section>`;
   const $account=load(render(homeSource,'/espace-client',account));$account('title').text('Mon dossier | Felexia Conseils');$account('meta[property="og:title"]').attr('content','Mon dossier | Felexia Conseils');$account('meta[name="description"],meta[property="og:description"]').attr('content','Contactez Felexia Conseils pour faire le point sur votre dossier et les prochaines étapes de votre accompagnement.');out['fr/espace-client/index.html']=$account.html();
   Object.assign(out,localizeReferenceSite(out,existing,version));
+  addPricingPages(out);
   addConversionPages(out);
   writeFileSync(new URL('../public/mylegal/site-inline.css',import.meta.url),[...inline].map(([style,cls])=>`.${cls}{${style}}`).join('\n'));
   return optimizeSeo(out);

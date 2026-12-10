@@ -42,7 +42,7 @@ const copy = {
     translation: 'traduction',
     more: 'Pour aller plus loin',
     software: 'Felexia, logiciel de gestion. Formules Essentiel et Pro.',
-    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides'
+    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides', l7: 'Tarifs de création et de domiciliation'
   },
   en: {
     kicker: 'Marrakech · Moroccans abroad · foreign investors',
@@ -78,7 +78,7 @@ const copy = {
     translation: 'traduction',
     more: 'Read on',
     software: 'Felexia, management software. Plans Essentiel and Pro.',
-    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides'
+    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Formation and domiciliation prices'
   },
   ar: {
     kicker: 'مراكش · مغاربة العالم · مستثمرون أجانب',
@@ -114,7 +114,7 @@ const copy = {
     translation: 'traduction',
     more: 'للمتابعة',
     software: 'Felexia، برنامج التدبير. الصيغتان Essentiel وPro.',
-    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة'
+    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'أسعار التأسيس والتوطين'
   }
 };
 
@@ -247,6 +247,7 @@ function markup(lang) {
     <a href="${p('guides/creer-une-sarl-maroc/')}">${c.l4}</a>
     <a href="${p('guides/mre-etranger/')}">${c.l5}</a>
     <a href="${p('guides/')}">${c.l6}</a>
+    <a href="${p('tarifs/')}">${c.l7}</a>
   </nav>
 </div>`;
 }

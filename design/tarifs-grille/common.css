@@ -1,0 +1,26 @@
+@font-face{font-family:'Sora';src:url('fonts/Sora-VariableFont_wght.ttf');font-weight:100 800;}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --purple:#7850E8; --indigo:#4932C9; --teal:#00AFA8; --mint:#4FE3D8;
+ --navy:#0b1340; --deep:#070d2e;
+ --ink:#0e1730; --muted:#5b6480;
+}
+html,body{overflow:hidden}
+body{font-family:'Sora',sans-serif;color:var(--ink);
+ background:
+  radial-gradient(900px 700px at 105% -5%, rgba(0,175,168,.55) 0%, rgba(0,175,168,0) 60%),
+  radial-gradient(800px 700px at -10% 100%, rgba(120,80,232,.55) 0%, rgba(120,80,232,0) 60%),
+  linear-gradient(160deg,#4b2fd0 0%, #3a2fc2 30%, #2446d8 62%, #0f6fae 100%);
+ position:relative;}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(rgba(255,255,255,.13) 1.4px, transparent 1.6px);
+ background-size:26px 26px;opacity:.55;
+ -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.2) 60%,rgba(0,0,0,.8));}
+.wm{position:absolute;right:-110px;bottom:230px;width:560px;opacity:.10;pointer-events:none}
+.brand{display:flex;align-items:center;gap:18px}
+.brand .tile{background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(5,8,40,.28)}
+.brand .wm-txt{color:#fff;line-height:1}
+.brand .wm-txt strong{display:block;font-weight:800;letter-spacing:.14em}
+.brand .wm-txt span{display:block;font-weight:400;letter-spacing:.46em;margin-top:7px;opacity:.9}
+.chip{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;
+ letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,.08)}

@@ -7,7 +7,7 @@ const copy = {
 const pathFor = (language, slug) => `/${language}/${slug ? `${slug}/` : ''}`;
 const sectionFor = slug => slug.startsWith('guides/') ? 'guides' : ({
   'mentions-legales': 'legal', 'politique-confidentialite': 'privacy', cgu: 'terms',
-  'tarif/creation': 'offres', 'tarif/domiciliation': 'offres', domiciliation: 'services',
+  'tarif/creation': 'offres', 'tarif/domiciliation': 'offres', tarifs: 'offres', domiciliation: 'services',
   'espace-client': 'support', 'rejoignez-nous': 'contact'
 }[slug] || '');
 

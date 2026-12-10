@@ -50,3 +50,21 @@ html[data-theme="dark"] .audience-consent a{color:#aabaff}
  .audience-consent p{margin:0 0 8px;font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
  .audience-consent button{min-width:0;min-height:40px;padding:8px 10px;font-size:13px}
 }
+.felexia-prices{margin:1.5rem 0;padding:1.25rem;border:1px solid #d5def8;border-radius:16px;background:#f7f9ff;color:#0b1340}
+.felexia-prices h1,.felexia-prices h2{margin-top:0}
+.felexia-price-scroll{overflow-x:auto}
+.felexia-prices table{width:100%;border-collapse:collapse;min-width:640px}
+.felexia-prices th,.felexia-prices td{padding:.75rem;border-bottom:1px solid #e2e8f8;text-align:start;vertical-align:top}
+.felexia-prices th.recommended,.felexia-prices td.recommended{background:#e8edff}
+.felexia-prices th.recommended span{display:inline-block;margin-inline-start:.35rem;padding:.1rem .45rem;border-radius:999px;background:#2446d8;color:#fff;font-size:.75rem}
+.felexia-price-wa{display:inline-block;margin-top:.45rem;padding:.45rem .75rem;border-radius:999px;background:#2446d8;color:#fff;text-decoration:none}
+.felexia-price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.felexia-price-card{padding:1rem;border:1px solid #d5def8;border-radius:12px;background:#fff}
+.felexia-price-note{font-size:.95rem}
+.felexia-price-poster{margin:1.25rem 0 0}
+.felexia-price-poster img{display:block;width:min(100%,540px);height:auto;border-radius:16px}
+.felexia-price-download{display:inline-block;margin-top:.75rem;padding:.55rem .9rem;border-radius:999px;background:#2446d8;color:#fff;text-decoration:none}
+.felexia-price-cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+html[data-theme="dark"] .felexia-prices,html[data-theme="dark"] .felexia-price-card{background:#121a33;color:#e6e9ef;border-color:#364461}
+html[data-theme="dark"] .felexia-prices th.recommended,html[data-theme="dark"] .felexia-prices td.recommended{background:#1c2748}
+html[data-theme="dark"] .felexia-prices a:not(.felexia-price-wa){color:#9dafff}

@@ -11,6 +11,7 @@ import {withdrawnGuideSlugs} from './withdrawn-guides.mjs';
 import {scrubAccountingText} from './accounting-language.mjs';
 import {authorPerson, guideAuthorBox} from './guide-author.mjs';
 import {diagnosticCallLink} from './diagnostic-call.mjs';
+import {guidePriceBlock, guidePriceEnd} from './formation-prices.mjs';
 
 // Extend the existing, already localised Guides templates at build time. Only
 // catalogue summaries reach the browser; article bodies remain static HTML.
@@ -218,6 +219,12 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
+  }
+  const priceGuides = new Set(['creer-une-sarl-maroc','cout-creation-sarl-maroc-2026','auto-entrepreneur-vers-sarl','cout-creation-societe-maroc','domiciliation-marrakech','creation-sarl-marrakech','gerant-dune-sarl-au-maroc','transfert-de-siege-social-au-maroc','domiciliation-de-societe','creation-entreprise']);
+  if (priceGuides.has(guide.slug) && !prose.find('.felexia-prices').length) {
+    prose.prepend(guidePriceBlock(lang, guide.slug));
+    const end = guidePriceEnd(lang, guide.slug);
+    if (end) prose.append(end);
   }
   ensureHeadingIds($, prose, guide.slug);
   toc($, prose, lang);

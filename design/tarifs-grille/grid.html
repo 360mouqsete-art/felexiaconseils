@@ -1,0 +1,129 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{width:1080px;height:1350px;padding:40px 48px 34px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.brand .tile{width:84px;height:84px}.brand .tile img{width:62px}
+.brand .wm-txt strong{font-size:30px}.brand .wm-txt span{font-size:14px}
+.chip{padding:11px 20px;font-size:14px}
+h1{position:relative;z-index:2;color:#fff;font-weight:700;font-size:56px;line-height:1.08;letter-spacing:-.015em;margin-top:34px}
+h1 em{font-style:normal;color:var(--mint)}
+.sub{position:relative;z-index:2;color:#dfe6ff;font-size:20px;margin-top:14px;font-weight:400}
+.card{position:relative;z-index:2;background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(4,7,35,.35);margin-top:26px}
+.table{padding:18px 18px 16px}
+.grid{display:grid;grid-template-columns:258px 1fr 1fr 1fr;column-gap:10px}
+.th{font-size:17px;font-weight:600;color:var(--muted);text-align:center;padding:14px 6px 18px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.25}
+.th.first{text-align:left;padding-left:18px;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.th.reco{color:#fff;background:linear-gradient(160deg,#5a3fe0,#2446d8);border-radius:18px 18px 0 0;position:relative;padding-top:40px}
+.badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px;box-shadow:0 8px 18px rgba(0,175,168,.45);white-space:nowrap}
+.row{border-top:1px solid #e6e9f5}
+.lab{padding:20px 10px 20px 18px;display:flex;flex-direction:column;justify-content:center}
+.lab b{font-size:21px;font-weight:700;color:var(--ink);line-height:1.2}
+.lab small{font-size:15px;color:var(--muted);margin-top:5px}
+.cell{display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:600;color:#1b2350;font-variant-numeric:tabular-nums}
+.cell small{font-size:16px;font-weight:600;margin-left:6px;color:#59638a}
+.cell.reco{background:#eef1ff;color:#2446d8;font-weight:800}
+.cell.reco small{color:#2446d8}
+.row.last .cell.reco{border-radius:0 0 18px 18px}
+.cell .des{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.cell .des i{font-style:normal;font-size:15px;font-weight:600;margin-bottom:4px;color:#59638a}
+.cell.reco .des i{color:#2446d8}
+.lower{position:relative;z-index:2;display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:20px}
+.dom{background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border:1.5px solid rgba(255,255,255,.35);border-radius:24px;padding:22px 22px;color:#fff;backdrop-filter:blur(4px)}
+.dom h3,.inc h3{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.dom h3{color:var(--mint)}
+.dom p{font-size:16px;line-height:1.45;color:#e6ebff;margin-top:10px}
+.dom .p{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.22);padding-top:11px;margin-top:13px}
+.dom .p span{font-size:18px;color:#fff}
+.dom .p b{font-size:28px;font-weight:800}
+.dom .p b small{font-size:15px;font-weight:600;margin-left:4px}
+.inc{background:#fff;border-radius:24px;padding:20px 24px;box-shadow:0 20px 40px rgba(4,7,35,.25)}
+.inc h3{color:var(--indigo)}
+.inc ul{list-style:none;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;row-gap:9px;grid-auto-flow:column;grid-template-rows:repeat(4,auto)}
+.inc li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.3;color:#1b2350;font-weight:500}
+.inc li svg{flex:none;margin-top:1px}
+.cta{position:relative;z-index:2;margin-top:20px;background:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 30px;box-shadow:0 18px 36px rgba(4,7,35,.3)}
+.cta .ico{width:50px;height:50px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center}
+.cta span{font-size:25px;font-weight:600;color:var(--ink)}
+.cta b{font-size:28px;font-weight:800;color:#2446d8;letter-spacing:.02em}
+.foot{position:relative;z-index:2;margin-top:auto;padding-top:18px}
+.contacts{display:grid;grid-template-columns:1fr 1fr 1.55fr 1.35fr;gap:10px;color:#fff}
+.contacts div{display:flex;flex-direction:column}
+.contacts small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#bcd0ff;font-weight:600}
+.contacts b{font-size:19px;font-weight:600;margin-top:5px;white-space:nowrap}
+.legal{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;color:#d6dfff;font-size:13px;line-height:1.5;text-align:center}
+</style></head><body>
+<img class="wm" src="logo-site.svg" alt="">
+<div class="top">
+  <div class="brand"><div class="tile"><img src="logo-site.svg" alt=""></div>
+    <div class="wm-txt"><strong>FELEXIA</strong><span>CONSEILS</span></div></div>
+  <div class="chip">Cabinet de conseil · Marrakech</div>
+</div>
+<h1>Créez votre société à Marrakech,<br><em>frais officiels compris</em></h1>
+<div class="sub">Tarifs TTC en dirhams, du certificat négatif au registre de commerce.</div>
+
+<div class="card table">
+ <div class="grid">
+  <div class="th first">Forme juridique</div>
+  <div class="th">Sans<br>domiciliation</div>
+  <div class="th">Avec domiciliation<br>6 mois</div>
+  <div class="th reco"><span class="badge">Recommandé</span>Avec domiciliation<br>12 mois</div>
+
+  <div class="lab row"><b>Personne physique</b><small>Entreprise individuelle</small></div>
+  <div class="cell row">1 490<small>DH</small></div>
+  <div class="cell row">1 990<small>DH</small></div>
+  <div class="cell row reco">2 490<small>DH</small></div>
+
+  <div class="lab row"><b>SARL AU</b><small>Un seul associé</small></div>
+  <div class="cell row">3 490<small>DH</small></div>
+  <div class="cell row">3 990<small>DH</small></div>
+  <div class="cell row reco">4 490<small>DH</small></div>
+
+  <div class="lab row"><b>SARL</b><small>2 associés et plus</small></div>
+  <div class="cell row">3 990<small>DH</small></div>
+  <div class="cell row">4 490<small>DH</small></div>
+  <div class="cell row reco">4 990<small>DH</small></div>
+
+  <div class="lab row last"><b>SA / SAS</b><small>Devis selon le capital</small></div>
+  <div class="cell row last"><span class="des"><i>dès</i><span>7 990<small>DH</small></span></span></div>
+  <div class="cell row last"><span class="des"><i>dès</i><span>8 490<small>DH</small></span></span></div>
+  <div class="cell row last reco"><span class="des"><i>dès</i><span>8 990<small>DH</small></span></span></div>
+ </div>
+</div>
+
+<div class="lower">
+ <div class="dom">
+  <h3>Domiciliation seule</h3>
+  <p>Adresse à Marrakech, contrat loi 89-17, réception du courrier</p>
+  <div class="p"><span>6 mois</span><b>990<small>DH</small></b></div>
+  <div class="p"><span>12 mois</span><b>1 690<small>DH</small></b></div>
+ </div>
+ <div class="inc">
+  <h3>Inclus dans chaque création</h3>
+  <ul>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Conseil sur la forme juridique et le régime fiscal</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rédaction et enregistrement des statuts</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Registre de commerce et ICE</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Annonces légales (journal et Bulletin officiel)</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Certificat négatif (OMPIC)</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Taxe professionnelle et identifiant fiscal</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Affiliation à la CNSS</li>
+   <li><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AFA8"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Dossier pour l’ouverture du compte bancaire</li>
+  </ul>
+ </div>
+</div>
+
+<div class="cta">
+ <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></div>
+ <span>Demandez votre devis sur WhatsApp :</span><b>06 61 40 03 52</b>
+</div>
+
+<div class="foot">
+ <div class="contacts">
+  <div><small>WhatsApp / Tél</small><b>06 61 40 03 52</b></div>
+  <div><small>Fixe</small><b>05 20 82 58 25</b></div>
+  <div><small>E-mail</small><b>contact@felexiaconseils.com</b></div>
+  <div><small>Site web</small><b>www.felexiaconseils.com</b></div>
+ </div>
+ <div class="legal">Prix TTC en dirhams, frais officiels inclus, démarches selon la forme juridique. SA / SAS : prix de départ, devis selon le capital et les actionnaires.<br>Auto-entrepreneur : sur demande. Tarifs valables au 10/12/2026.</div>
+</div>
+</body></html>
