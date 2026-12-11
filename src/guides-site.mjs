@@ -217,6 +217,9 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   if (lang === 'fr' && ['taxe-habitation-maroc','taxe-de-services-communaux-tsc','taxe-professionnelle-au-maroc'].includes(guide.slug) && !prose.find('a[href*="taxe-terrains-urbains-non-batis-maroc-2026"]').length) {
     prose.append('<p>La <a href="/fr/guides/taxe-terrains-urbains-non-batis-maroc-2026/">taxe sur les terrains urbains non bâtis</a> est une autre taxe communale de la loi n° 47-06. Elle ne se confond pas avec la taxe de cette page.</p>');
   }
+  if (lang === 'fr' && ['preavis-rupture-contrat-maroc', 'contrat-de-travail-au-maroc'].includes(guide.slug) && !prose.find('a[href*="demission-salarie-cdi-maroc-2026"]').length) {
+    prose.append('<p>La <a href="/fr/guides/demission-salarie-cdi-maroc-2026/">démission d’un salarié en CDI au Maroc 2026</a> est l’acte de l’article 34 du Code du travail : une démission à signature légalisée, avec le préavis. Elle n’est pas l’abandon de poste.</p>');
+  }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
   }
