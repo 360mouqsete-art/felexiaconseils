@@ -220,6 +220,15 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   if (lang === 'fr' && ['preavis-rupture-contrat-maroc', 'contrat-de-travail-au-maroc'].includes(guide.slug) && !prose.find('a[href*="demission-salarie-cdi-maroc-2026"]').length) {
     prose.append('<p>La <a href="/fr/guides/demission-salarie-cdi-maroc-2026/">démission d’un salarié en CDI au Maroc 2026</a> est l’acte de l’article 34 du Code du travail : une démission à signature légalisée, avec le préavis. Elle n’est pas l’abandon de poste.</p>');
   }
+  const tradeRegisterEmailGuides = new Set(['creer-une-sarl-maroc','creation-direct-entreprise','certificat-negatif-ompic','mre-creer-societe-sans-vivre-au-maroc','creer-societe-maroc-etranger','siege-social-maroc']);
+  if (tradeRegisterEmailGuides.has(guide.slug) && !prose.find('a[href*="registre-commerce-adresse-electronique-2026"]').length) {
+    const tradeRegisterEmail = {
+      fr:'<p>Le <a href="/fr/guides/registre-commerce-adresse-electronique-2026/">projet de loi n° 62.26</a>, adopté en Conseil de gouvernement le 10 décembre 2026, prévoit une adresse électronique obligatoire au registre du commerce. Il n’est pas encore voté au Parlement ni publié au Bulletin officiel.</p>',
+      en:'<p><a href="/en/guides/registre-commerce-adresse-electronique-2026/">Bill No. 62.26</a>, adopted by the Government Council on 10 December 2026, would make an electronic address mandatory on the trade register. It has not yet been voted by Parliament or published in the Official Gazette.</p>',
+      ar:'<p><a href="/ar/guides/registre-commerce-adresse-electronique-2026/">مشروع القانون رقم 62.26</a>، الذي صادق عليه مجلس الحكومة في 10 ديسمبر 2026، ينص على عنوان إلكتروني إلزامي في السجل التجاري. ولم يُصوَّت عليه بعد في البرلمان ولم يُنشر في الجريدة الرسمية.</p>'
+    };
+    if (tradeRegisterEmail[lang]) prose.append(tradeRegisterEmail[lang]);
+  }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
   }
