@@ -162,6 +162,7 @@ export const lot11 = [
       link('/fr/guides/contrat-de-travail-au-maroc/', 'Le contrat de travail', 'The employment contract', 'عقد الشغل'),
       link('/fr/guides/preavis-rupture-contrat-maroc/', 'Le préavis de rupture', 'Notice of termination', 'أجل إنهاء العقد'),
       link('/fr/guides/indemnite-de-licenciement-au-maroc/', 'L’indemnité de licenciement', 'The dismissal indemnity', 'تعويض الفصل'),
+      link('guides/demission-salarie-cdi-maroc-2026', 'La démission du salarié', 'The employee’s resignation', 'استقالة الأجير'),
       link('contact', 'Demander un échange', 'Request a conversation', 'طلب حوار')
     ],
     sources
