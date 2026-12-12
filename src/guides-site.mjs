@@ -229,6 +229,15 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
     };
     if (tradeRegisterEmail[lang]) prose.append(tradeRegisterEmail[lang]);
   }
+  const jobLossIndemnityGuides = new Set(['cotisations-cnss-maroc-2026','declaration-cnss-maroc','guide-damancom-cnss-maroc','indemnite-de-licenciement-au-maroc','licenciement-motif-economique-maroc-2026','demission-salarie-cdi-maroc-2026','certificat-travail-solde-tout-compte-maroc-2026']);
+  if (jobLossIndemnityGuides.has(guide.slug) && !prose.find('a[href*="indemnite-perte-emploi-ipe-cnss-maroc-2026"]').length) {
+    const jobLossIndemnity = {
+      fr:'<p>L’<a href="/fr/guides/indemnite-perte-emploi-ipe-cnss-maroc-2026/">indemnité pour perte d’emploi</a> est une prestation de la Caisse nationale de sécurité sociale, ajoutée par la loi n° 03-14. Elle n’est pas l’indemnité de licenciement due par l’employeur. Le cabinet ne la verse pas.</p>',
+      en:'<p>The <a href="/en/guides/indemnite-perte-emploi-ipe-cnss-maroc-2026/">job-loss indemnity</a> is a benefit of the National Social Security Fund, added by Law 03-14. It is not the dismissal indemnity owed by the employer. The firm does not pay it.</p>',
+      ar:'<p><a href="/ar/guides/indemnite-perte-emploi-ipe-cnss-maroc-2026/">التعويض عن فقدان الشغل</a> تعويض من الصندوق الوطني للضمان الاجتماعي، أضافه القانون رقم 03.14. وهو ليس تعويض الفصل الذي يتحمله المشغل. والمكتب لا يصرفه.</p>'
+    };
+    if (jobLossIndemnity[lang]) prose.append(jobLossIndemnity[lang]);
+  }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
   }
