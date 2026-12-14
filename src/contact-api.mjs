@@ -1,6 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {persistContactToSupabase} from './supabase-contact.mjs';
 import {canonicalOrigin} from './site-origin.mjs';
+import {originPage,sendContactEmail} from './contact-email.mjs';
 import {formatThrown,logContactDeliveryFailure,markDeliveryLogged,personalValues,readProviderError,wasDeliveryLogged} from './contact-delivery-log.mjs';
 const SERVICE_VALUES=['creation-entreprise','domiciliation','conseil-fiscal','conseil-gestion','formalites-administratives','investir-au-maroc','legal-advisory','modify-company','mre','support','other'];
 const PROFILE_VALUES=['resident','mre','foreign','company'];
@@ -34,7 +35,7 @@ export function validateContact(input){
 export function createContactHandler({env=process.env,fetcher=fetch,logger=console.error}={}){
  const rates=new Map(),delivered=new Map(),inflight=new Map(),payloads=new Map();
  const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
- async function deliver(data){
+ async function deliver(data,page=''){
   const requestId=data.requestId||randomUUID();
   const reference='FLX-'+createHash('sha256').update(requestId).digest('hex').slice(0,8).toUpperCase();
   const cacheKey=`${data.email}:${requestId}:${createHash('sha256').update(JSON.stringify(data)).digest('hex')}`;
@@ -51,9 +52,28 @@ export function createContactHandler({env=process.env,fetcher=fetch,logger=conso
     throw error;
    }
   }
+  // E-mail copy to the firm. Failures are logged without personal data.
+  async function mail(fallback){
+   const result=await sendContactEmail({payload,page,fallback,env,fetcher});
+   if(!result.sent)report('resend',result.status,result.response?await readProviderError(result.response):result.reason);
+   return result;
+  }
   if(env.SUPABASE_URL||env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY){
-   try{return await persistContactToSupabase(payload,{env,fetcher,logger});}
-   catch(error){if(!wasDeliveryLogged(error)){report('supabase',null,formatThrown(error));markDeliveryLogged(error);}throw error;}
+   let stored;
+   try{stored=await persistContactToSupabase(payload,{env,fetcher,logger});}
+   catch(error){if(!wasDeliveryLogged(error)){report('supabase',null,formatThrown(error));markDeliveryLogged(error);}stored={status:502,body:{ok:false,code:'delivery_failed'}};}
+   if(stored.status===200){
+    // Alert the firm once per newly stored request (best effort).
+    if(stored.created)await mail(false);
+    return {status:200,body:stored.body};
+   }
+   // Invalid payload or idempotency conflict: not an outage, nothing to rescue.
+   if(stored.status<500)return {status:stored.status,body:stored.body};
+   // Supabase is down, blocked (402) or misconfigured: the e-mail becomes the
+   // delivery channel so the lead is not lost. Success if it went out.
+   const copy=await mail(true);
+   if(copy.sent)return {status:200,body:{ok:true,reference}};
+   return {status:stored.status,body:stored.body};
   }
   if(env.CONTACT_WEBHOOK_URL){
    let target;
@@ -89,6 +109,6 @@ export function createContactHandler({env=process.env,fetcher=fetch,logger=conso
   const rate=rates.get(ip)||{start:now,count:0};if(!rates.has(ip))setTimeout(()=>rates.delete(ip),600000).unref();rate.count++;rates.set(ip,rate);if(rate.count>5){res.setHeader('Retry-After','600');return json(res,429,{ok:false,code:'rate_limited'});}
   const dedupKey=data.requestId?`${data.email}:${data.requestId}:${createHash('sha256').update(JSON.stringify(data)).digest('hex')}`:null;
   if(dedupKey&&delivered.has(dedupKey))return json(res,200,delivered.get(dedupKey).body);
-  try{let job=dedupKey&&inflight.get(dedupKey);if(!job){job=deliver(data);if(dedupKey)inflight.set(dedupKey,job);}const result=await job;if(dedupKey&&result.status===200){delivered.set(dedupKey,{time:now,body:result.body});setTimeout(()=>delivered.delete(dedupKey),3600000).unref();}return json(res,result.status,result.body);}catch(error){if(!wasDeliveryLogged(error))logContactDeliveryFailure({env,logger,requestId:data.requestId||null,route:'handler',providerStatus:null,providerError:formatThrown(error),redact:personalValues(data),code:'delivery_failed'});return json(res,502,{ok:false,code:'delivery_failed'});}finally{if(dedupKey)inflight.delete(dedupKey);}
+  try{let job=dedupKey&&inflight.get(dedupKey);if(!job){job=deliver(data,originPage(req.headers.referer,allowed));if(dedupKey)inflight.set(dedupKey,job);}const result=await job;if(dedupKey&&result.status===200){delivered.set(dedupKey,{time:now,body:result.body});setTimeout(()=>delivered.delete(dedupKey),3600000).unref();}return json(res,result.status,result.body);}catch(error){if(!wasDeliveryLogged(error))logContactDeliveryFailure({env,logger,requestId:data.requestId||null,route:'handler',providerStatus:null,providerError:formatThrown(error),redact:personalValues(data),code:'delivery_failed'});return json(res,502,{ok:false,code:'delivery_failed'});}finally{if(dedupKey)inflight.delete(dedupKey);}
  };
 }

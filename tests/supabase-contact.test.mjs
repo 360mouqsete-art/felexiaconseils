@@ -58,7 +58,9 @@ test('duplicate retries survive different process calls and ignore server timest
   const db = database();
   const first = await persistContactToSupabase({...payload(), receivedAt:'2026-09-20T12:00:00Z'}, {env, fetcher:db.fetcher});
   const second = await persistContactToSupabase({...payload(), receivedAt:'2026-09-20T12:05:00Z'}, {env, fetcher:db.fetcher});
-  assert.deepEqual(second, first);
+  assert.equal(first.created, true);
+  assert.equal(second.created, undefined, 'a retry is not reported as a new request');
+  assert.deepEqual({status:second.status, body:second.body}, {status:first.status, body:first.body});
   assert.equal(db.records.size, 1);
   assert.equal(db.calls.filter(call => call.options.method === 'GET').length, 1);
 });
