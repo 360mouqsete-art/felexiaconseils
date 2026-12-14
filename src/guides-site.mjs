@@ -238,6 +238,15 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
     };
     if (jobLossIndemnity[lang]) prose.append(jobLossIndemnity[lang]);
   }
+  const oldAgePensionGuides = new Set(['indemnite-perte-emploi-ipe-cnss-maroc-2026','cotisations-cnss-maroc-2026','declaration-cnss-maroc']);
+  if (oldAgePensionGuides.has(guide.slug) && !prose.find('a[href*="pension-vieillesse-cnss-maroc-2026"]').length) {
+    const oldAgePension = {
+      fr:'<p>La <a href="/fr/guides/pension-vieillesse-cnss-maroc-2026/">pension de vieillesse CNSS</a> est le droit de l’article 53 du dahir n° 1-72-184. Elle n’est pas l’indemnité pour perte d’emploi. Le cabinet ne la verse pas.</p>',
+      en:'<p>The <a href="/en/guides/pension-vieillesse-cnss-maroc-2026/">CNSS old-age pension</a> is the right in article 53 of dahir 1-72-184. It is not the job-loss indemnity. The firm does not pay it.</p>',
+      ar:'<p><a href="/ar/guides/pension-vieillesse-cnss-maroc-2026/">راتب الشيخوخة لدى الصندوق</a> هو حق الفصل 53 من الظهير رقم 1.72.184. وهو ليس التعويض عن فقدان الشغل. والمكتب لا يصرفه.</p>'
+    };
+    if (oldAgePension[lang]) prose.append(oldAgePension[lang]);
+  }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
   }
