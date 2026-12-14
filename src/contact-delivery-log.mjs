@@ -11,6 +11,8 @@ const CONFIG_KEYS = [
   'RESEND_API_KEY',
   'CONTACT_FROM_EMAIL',
   'CONTACT_TO_EMAIL',
+  'ALERT_EMAIL_FROM',
+  'ALERT_EMAIL_TO',
 ];
 const SECRET_KEYS = [
   'SUPABASE_SECRET_KEY',
@@ -20,6 +22,8 @@ const SECRET_KEYS = [
   'CONTACT_WEBHOOK_URL',
   'CONTACT_FROM_EMAIL',
   'CONTACT_TO_EMAIL',
+  'ALERT_EMAIL_FROM',
+  'ALERT_EMAIL_TO',
 ];
 
 export function markDeliveryLogged(error) {
@@ -191,7 +195,7 @@ export function logContactDeliveryFailure({env, logger = console.error, requestI
       providerStatus: httpStatus(providerStatus),
       providerError: sanitize(providerError, redact, secretValues(env)),
       config: contactConfigFlags(env),
-      fromDomain: sendingDomain(env?.CONTACT_FROM_EMAIL),
+      fromDomain: sendingDomain(env?.ALERT_EMAIL_FROM || env?.CONTACT_FROM_EMAIL),
     };
     const write = typeof logger === 'function' ? logger : console.error;
     write(JSON.stringify(entry));
