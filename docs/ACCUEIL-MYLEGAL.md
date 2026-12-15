@@ -20,8 +20,7 @@ Coordonnées confirmées par le propriétaire :
 
 - Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech, Maroc.
 - Bureau : 05 25 41 05 83.
-- Mobile : 06 61 40 03 52, format international +212 661 400 352.
-- WhatsApp : +212 661 400 352.
+- Téléphone/WhatsApp : 06 61 40 03 52, format international +212 661 400 352, https://wa.me/212661400352. Une seule ligne pour le mobile et le WhatsApp.
 - E-mail : contact@felexiaconseils.com.
 
 L’adresse désigne le cabinet ; l’accompagnement est présenté pour tout le Maroc. Les cartes externes utilisent cette adresse.

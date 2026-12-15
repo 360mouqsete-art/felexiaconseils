@@ -56,7 +56,7 @@ function brandText(value) {
 }
 
 const formZone = content => `<div class="felexia-form-zone">${content}</div>`;
-const contactBlock = () => `<div><h3 class="felexia-contact-title">Contactez-nous</h3><ul class="felexia-contact-details text-sm text-brand-midnight/85"><li><a href="${esc(mapHref)}">${esc(company.address)}</a></li><li><a href="tel:${company.tel}">Mobile : ${company.mobilePhone}</a></li><li><a href="tel:${company.officeTel}">Bureau : ${company.officePhone}</a></li><li><a href="https://wa.me/${company.whatsapp}">WhatsApp : ${company.whatsappDisplay}</a></li><li><a href="mailto:${company.email}">${company.email}</a></li></ul></div>`;
+const contactBlock = () => `<div><h3 class="felexia-contact-title">Contactez-nous</h3><ul class="felexia-contact-details text-sm text-brand-midnight/85"><li><a href="${esc(mapHref)}">${esc(company.address)}</a></li><li><a href="tel:${company.tel}">Téléphone/WhatsApp : ${company.mobilePhone}</a></li><li><a href="tel:${company.officeTel}">Bureau : ${company.officePhone}</a></li><li><a href="mailto:${company.email}">${company.email}</a></li></ul></div>`;
 
 export function renderReferenceSite(existing) {
   const pages=[...manifest().pages,{route:'/guides/page/2',file:'reference/mylegal/pages/guides-page-2.html'}];
@@ -90,6 +90,15 @@ export function renderReferenceSite(existing) {
       $(el).attr('href',localLink(href,route));
       if($(el).attr('href').startsWith('/'))$(el).removeAttr('target rel');
       if($(el).attr('href')==='/fr/espace-client/')$(el).contents().filter((_,n)=>n.type==='text').each((_,n)=>n.data=n.data.replace(/Se connecter/g,'Mon dossier'));
+    });
+    // The mobile number is also the WhatsApp number: one contact line, not two.
+    $('li > a[href^="tel:"]').each((_,el)=>{
+      const item=$(el).parent('li');
+      const label=$(el).find('span').filter((_,span)=>$(span).text().trim()==='Téléphone');
+      const whatsapp=item.next('li').children('a[href*="wa.me"]');
+      if(!label.length||!whatsapp.find('span').filter((_,span)=>$(span).text().trim()==='WhatsApp').length)return;
+      label.text('Téléphone/WhatsApp');
+      item.next('li').remove();
     });
     $('img').each((_,el)=>{
       const src=$(el).attr('src')||'';
@@ -134,7 +143,7 @@ export function renderReferenceSite(existing) {
       const fragment=load(contactForm('fr'),null,false);fragment('form>h2').remove();
       const form=fragment('form').prop('outerHTML');
       $('main form').replaceWith(`<div class="felexia-form-zone is-embedded">${form}</div>`);
-      const mobile=$('main a[href^="tel:"]').first();const office=mobile.clone();office.find('h3').text('Bureau');office.find('p').text(company.officePhone);office.attr('href','tel:'+company.officeTel);mobile.after(office);mobile.find('h3').text('Mobile');mobile.find('p').text(company.mobilePhone);mobile.attr('href','tel:'+company.mobileTel);
+      const phone=$('main a[href^="tel:"]').first();const office=phone.clone();office.find('h3').text('Bureau');office.find('p').text(company.officePhone);office.attr('href','tel:'+company.officeTel);phone.after(office);phone.find('h3').text('Téléphone/WhatsApp');phone.find('p').text(company.mobilePhone);phone.attr('href','tel:'+company.mobileTel);phone.nextAll('a[href*="wa.me"]').filter((_,e)=>$(e).find('h3').text().trim()==='WhatsApp').first().remove();
       $('main a').filter((_,e)=>$(e).text().trim()==='Prendre rendez-vous').attr('href','/fr/rendez-vous/');
       $('main a[href*="google.com/maps"]').filter((_,e)=>/avis|expérience/i.test($(e).text())).remove();
       $('main dl').filter((_,e)=>/Lundi|Vendredi/.test($(e).text())).replaceWith('<p>Accueil au cabinet sur rendez-vous.</p><a class="text-brand-ocean" href="/fr/rendez-vous/">Choisir mes préférences de rendez-vous →</a>');

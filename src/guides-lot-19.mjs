@@ -203,9 +203,9 @@ export const lot19 = [
             'يحضّر Felexia Conseils معكم اختيار العنوان ومكان هذا البيان في ملف التأسيس أو التعديل، يوم يطلبه النص المنشور. وهو لا يودع في السجل بدل كتابة الضبط. ولا يعلن أجل معالجة ولا رسماً ولا مبلغ غرامة. ويُطلب عرض ثمن عبر [الاتصال](contact) أو عبر [واتساب](https://wa.me/212661400352).'
           ),
           t(
-            'Les coordonnées du cabinet sont le mobile et le WhatsApp 06 61 40 03 52, le fixe 05 25 41 05 83, l’adresse contact@felexiaconseils.com et le site www.felexiaconseils.com. Ce sont les coordonnées d’un cabinet privé à Marrakech. Elles ne sont pas celles du registre du commerce.',
-            'The firm’s details are the mobile and WhatsApp 06 61 40 03 52, the landline 05 25 41 05 83, the address contact@felexiaconseils.com and the site www.felexiaconseils.com. Those are the details of a private firm in Marrakech. They are not those of the trade register.',
-            'وعناوين المكتب هي الهاتف المحمول وواتساب 06 61 40 03 52، والهاتف الثابت 05 25 41 05 83، والعنوان contact@felexiaconseils.com والموقع www.felexiaconseils.com. وهذه عناوين مكتب خاص بمراكش. وهي ليست عناوين السجل التجاري.'
+            'Les coordonnées du cabinet sont le Téléphone/WhatsApp 06 61 40 03 52, l’adresse contact@felexiaconseils.com et le site www.felexiaconseils.com. Ce sont les coordonnées d’un cabinet privé à Marrakech. Elles ne sont pas celles du registre du commerce.',
+            'The firm’s details are the Phone/WhatsApp 06 61 40 03 52, the address contact@felexiaconseils.com and the site www.felexiaconseils.com. Those are the details of a private firm in Marrakech. They are not those of the trade register.',
+            'وعناوين المكتب هي الهاتف/واتساب 06 61 40 03 52، والعنوان contact@felexiaconseils.com والموقع www.felexiaconseils.com. وهذه عناوين مكتب خاص بمراكش. وهي ليست عناوين السجل التجاري.'
           )
         ]
       }

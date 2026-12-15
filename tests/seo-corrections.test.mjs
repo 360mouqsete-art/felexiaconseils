@@ -11,9 +11,10 @@ const languages = ['fr', 'en', 'ar'];
 test('contact mobile matches the Google Business number and the office line stays labelled', () => {
   for (const lang of languages) {
     const $ = page(`dist/${lang}/contact/index.html`);
-    const mobile = $('main a[href^="tel:"]').filter((_, el) => /Mobile|المحمول/.test($(el).text())).first();
+    const mobile = $('main a[href^="tel:"]').filter((_, el) => /Téléphone\/WhatsApp|Phone\/WhatsApp|الهاتف\/واتساب/.test($(el).text())).first();
     assert.equal(mobile.attr('href'), 'tel:+212661400352', lang);
     assert.match(mobile.text(), /06 61 40 03 52/);
+    assert.equal($('main a[href*="wa.me"]').filter((_, el) => $(el).find('h3').text().trim() === 'WhatsApp').length, 0, lang);
     const office = $('main a[href="tel:+212525410583"]').filter((_, el) => /Bureau|Office|المكتب/.test($(el).text()));
     assert.ok(office.length, lang);
     assert.match(office.first().text(), /05 25 41 05 83/);
@@ -27,7 +28,10 @@ test('LocalBusiness schema uses the mobile number and the Marrakech postal code'
   assert.equal(business.telephone, '+212 661 400 352');
   assert.equal(business.address.postalCode, '40000');
   assert.equal(business.contactPoint.find(point => point.contactType === 'office').telephone, company.officeInternational);
-  assert.equal(business.contactPoint.find(point => point.contactType === 'mobile').telephone, '+212 661 400 352');
+  const phone = business.contactPoint.find(point => point.contactType === 'telephone/whatsapp');
+  assert.equal(phone.telephone, '+212 661 400 352');
+  assert.equal(phone.url, 'https://wa.me/212661400352');
+  assert.equal(business.contactPoint.some(point => point.contactType === 'whatsapp' || point.contactType === 'mobile'), false);
 });
 
 test('every sitemap URL has a real lastmod and the daily guides are included', () => {
