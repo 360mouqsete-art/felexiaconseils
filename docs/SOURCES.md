@@ -9,11 +9,11 @@ Sources : https://felexiaconseils.com/fr, `/fr/services`, `/fr/about`, `/fr/cont
 Coordonnées retenues :
 
 - Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka, Marrakech, Maroc.
-- Mobile et WhatsApp : 06 61 40 03 52, format international +212 661 400 352, https://wa.me/212661400352.
-- Fixe : 05 25 41 05 83, format international +212 525 410 583.
+- Téléphone/WhatsApp : 06 61 40 03 52, format international +212 661 400 352, https://wa.me/212661400352. Le mobile et le WhatsApp sont la même ligne.
+- Fixe : 05 25 41 05 83, format international +212 525 410 583. Il reste sur sa propre ligne dans les coordonnées (pied de page, contact, mentions légales). Les guides ne citent pas le fixe.
 - E-mail : contact@felexiaconseils.com.
 
-Le 10 décembre 2026, le propriétaire a fixé le numéro de bureau à 05 25 41 05 83 (+212 525 410 583). Il reste libellé à part du mobile et de WhatsApp.
+Le 10 décembre 2026, le propriétaire a fixé le numéro de bureau à 05 25 41 05 83 (+212 525 410 583). Le 15 décembre 2026, il a demandé de fusionner le mobile et le WhatsApp en une seule ligne « Téléphone/WhatsApp », et de présenter l’expérience du cabinet depuis 2013.
 
 Le logo d’origine provient de https://felexiaconseils.com/assets/logo-felexia-BRwphyRr.png. La charte fournie par le demandeur est conservée dans `docs/charte-felexia.jpeg`. Les couleurs sont celles du brief écrit, notamment indigo #2D20BF.
 
