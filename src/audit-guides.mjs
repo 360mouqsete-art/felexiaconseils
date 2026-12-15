@@ -69,7 +69,7 @@ const guides = [
     links:[
       {path:'domiciliation', label:text('Page domiciliation','Domiciliation page','صفحة التوطين')},
       {path:'guides/siege-social-maroc', label:text('Trois façons de justifier un siège','Three ways to evidence an office','ثلاث طرق لإثبات المقر')},
-      {path:'guides/creation-sarl-marrakech', label:text('SARL à Marrakech','SARL in Marrakech','SARL بمراكش')},
+      {path:'creation-societe-marrakech', label:text('Création de société à Marrakech','Company formation in Marrakech','تأسيس شركة بمراكش')},
       {path:'tarifs', label:text('Tarifs publiés','Published prices','الأسعار المنشورة')}
     ]
   },

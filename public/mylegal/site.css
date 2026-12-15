@@ -21,6 +21,13 @@ header nav a[aria-current="page"]{color:#2446d8}
 .felexia-extra-section>h2{font-size:30px;font-weight:650;margin:0 0 20px}
 .felexia-extra-section>p{font-size:17px;line-height:1.7;max-width:760px;color:#536079;margin:0 0 28px}
 .felexia-extra-section .felexia-form-zone{margin-top:36px}
+.felexia-local-page :is(ul,ol){max-width:760px;margin:0 0 28px;padding-inline-start:1.25em;color:#536079;line-height:1.7}
+.felexia-local-page li{margin:0 0 10px}
+.felexia-local-page details{max-width:760px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #e6e9ef}
+.felexia-local-page summary{font-weight:650;color:#0b1340}
+.felexia-local-page details p{margin:8px 0 0}
+.felexia-social-row{display:flex;flex-wrap:wrap;gap:12px 18px;margin:12px 0 28px}
+.felexia-social-row a{color:#2446d8;font-weight:650}
 .felexia-form-zone.is-embedded .form-card{padding:0;border:0;box-shadow:none}
 .felexia-eyebrow{font-size:12px;letter-spacing:.12em;color:#2446d8;font-weight:600}
 .felexia-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:9px;background:#2446d8;color:#fff;padding:14px 22px;font-weight:600;text-decoration:none;border:1px solid #2446d8;transition:background .2s}

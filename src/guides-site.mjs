@@ -8,6 +8,7 @@ import {originalGuidesFor} from './original-guides.mjs';
 import {guideThemes, themeOfCategory, themeLabel} from './guide-themes.mjs';
 import {isUnpublishedAccountingGuide, publishedSlugFor, unpublishedAccountingSlugs} from './unpublished-accounting-guides.mjs';
 import {duplicateGuideRedirects, withdrawnGuideSlugs} from './withdrawn-guides.mjs';
+import {commercialGuideSlugs} from './creation-societe-marrakech.mjs';
 import {scrubAccountingText} from './accounting-language.mjs';
 import {authorPerson, guideAuthorBox} from './guide-author.mjs';
 import {diagnosticCallLink} from './diagnostic-call.mjs';
@@ -322,7 +323,7 @@ function renderThemePages(pages) {
 }
 
 export function renderGuidesSite(pages) {
-  const retiredGuideSlugs = [...withdrawnGuideSlugs, ...Object.keys(duplicateGuideRedirects)];
+  const retiredGuideSlugs = [...withdrawnGuideSlugs, ...Object.keys(duplicateGuideRedirects), ...commercialGuideSlugs];
   for (const lang of ['fr','en','ar']) for (const slug of [...unpublishedAccountingSlugs, ...retiredGuideSlugs]) delete pages[articleFile(slug, lang)];
   const importedData = readJson('./guides-imported.json', []);
   const imported = Array.isArray(importedData) ? importedData : importedData.articles || [];
@@ -382,6 +383,7 @@ export function renderGuidesSite(pages) {
   }
   for (const lang of ['fr','en','ar']) {
     for (const item of [...auditGuidesFor(lang), ...originalGuidesFor(lang)]) {
+      if (retiredGuideSlugs.includes(item.slug)) continue;
       const file = articleFile(item.slug, lang);
       if (pages[file]) throw new TypeError(`Audit guide route is already used: ${file}`);
       catalogues[lang].push(item);

@@ -29,6 +29,56 @@
   },
   "redirects": [
     {
+      "source": "/fr/guides/creer-une-societe-a-marrakech/",
+      "destination": "/fr/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/creer-une-societe-a-marrakech/",
+      "destination": "/en/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/creer-une-societe-a-marrakech/",
+      "destination": "/ar/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/guides/creation-sarl-marrakech/",
+      "destination": "/fr/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/guides/creation-sarl-marrakech/",
+      "destination": "/en/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/guides/creation-sarl-marrakech/",
+      "destination": "/ar/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/creer-une-societe-a-marrakech",
+      "destination": "/fr/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/creer-une-societe-a-marrakech/",
+      "destination": "/fr/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/creation-sarl-marrakech",
+      "destination": "/fr/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/creation-sarl-marrakech/",
+      "destination": "/fr/creation-societe-marrakech/",
+      "statusCode": 301
+    },
+    {
       "source": "/fr/guides/brief-besoins-avant-choix-erp/",
       "destination": "/fr/guides/",
       "statusCode": 301

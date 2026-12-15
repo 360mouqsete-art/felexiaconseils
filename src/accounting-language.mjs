@@ -1,5 +1,6 @@
 import {isUnpublishedAccountingGuide, publishedSlugFor, unpublishedAccountingSlugs} from './unpublished-accounting-guides.mjs';
 import {duplicateGuideRedirects, withdrawnGuideSlugs} from './withdrawn-guides.mjs';
+import {commercialGuideSlugs, commercialPageSlug} from './creation-societe-marrakech.mjs';
 
 // Visible wording only. The patterns are applied longest-first so a later,
 // broader replacement cannot rebuild a withdrawn phrase.
@@ -94,6 +95,9 @@ export function scrubAccountingHtml(html) {
   const lang = next.match(/<html[^>]*\blang="(fr|en|ar)"/)?.[1] || 'fr';
   for (const [slug, target] of Object.entries(duplicateGuideRedirects).sort((a, b) => b[0].length - a[0].length)) {
     next = next.replaceAll(`/guides/${slug}/`, `/guides/${target}/`);
+  }
+  for (const slug of [...commercialGuideSlugs].sort((a, b) => b.length - a.length)) {
+    next = next.replaceAll(`/guides/${slug}/`, `/${commercialPageSlug}/`);
   }
   for (const slug of [...unpublishedAccountingSlugs, ...withdrawnGuideSlugs].sort((a, b) => b.length - a.length)) {
     next = next.replaceAll(`/guides/${slug}/`, `/guides/`);

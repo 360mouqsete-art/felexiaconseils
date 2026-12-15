@@ -8,7 +8,8 @@ const $ = load(readFileSync(new URL('../dist/fr/index.html', import.meta.url)));
 
 test('the French homepage keeps one heading, the cabinet schema and real links', () => {
   assert.equal($('main h1').length, 1);
-  assert.match($('title').text(), /Création de société au Maroc/);
+  assert.match($('title').text(), /Création de société à Marrakech/);
+  assert.match($('main h1').text(), /Marrakech/);
   assert.match($('link[rel="stylesheet"]').last().attr('href'), /^\/home-direction\.css/);
   const data = JSON.parse($('script[type="application/ld+json"]').text());
   const organization = data['@graph'].find(node => [].concat(node['@type']).includes('LegalService'));
