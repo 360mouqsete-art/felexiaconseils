@@ -32,6 +32,9 @@ test('the four search-intent pages stay short, sourced and trilingual', () => {
       assert.equal(author.find('img').attr('loading'), 'lazy');
       assert.match(author.find('img').attr('alt'), /My Abdelaziz Hadigui/);
       assert.equal(author.find('a').attr('href'), 'https://www.linkedin.com/in/my-abdelaziz-hadigui-029518136/');
+      assert.match(author.text(), lang === 'fr' ? /Depuis 2013/ : lang === 'en' ? /Since 2013/ : /منذ 2013/);
+      assert.equal(/15 ans|15 years|15 عاماً/.test(author.text()), false, lang);
+      assert.equal($('main').text().includes('05 25 41 05 83'), false, `${lang} ${slug}`);
       const data = JSON.parse($('script[type="application/ld+json"]').first().text());
       const person = data['@graph'].find(item => item['@type'] === 'Article').author;
       assert.equal(person['@type'], 'Person');

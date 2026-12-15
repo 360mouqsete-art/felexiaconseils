@@ -17,9 +17,9 @@ export const guideAuthor = {
     ar: 'مؤسس ومدير عام'
   },
   sentence: {
-    fr: 'Depuis plus de 15 ans, il accompagne les entrepreneurs marocains, les MRE et les investisseurs étrangers dans la création et la vie de leur société au Maroc : conseil juridique, fiscal et social.',
-    en: 'For more than 15 years, he has supported Moroccan entrepreneurs, Moroccans living abroad and foreign investors in forming their company in Morocco and in its life there: legal, tax and social advice.',
-    ar: 'منذ أكثر من 15 عاماً، يواكب المقاولين المغاربة ومغاربة العالم والمستثمرين الأجانب في تأسيس شركتهم بالمغرب وفي حياتها: استشارة قانونية وضريبية واجتماعية.'
+    fr: 'Depuis 2013, il accompagne les entrepreneurs marocains, les MRE et les investisseurs étrangers dans la création et la vie de leur société au Maroc : conseil juridique, fiscal et social.',
+    en: 'Since 2013, he has supported Moroccan entrepreneurs, Moroccans living abroad and foreign investors in forming their company in Morocco and in its life there: legal, tax and social advice.',
+    ar: 'منذ 2013، يواكب المقاولين المغاربة ومغاربة العالم والمستثمرين الأجانب في تأسيس شركتهم بالمغرب وفي حياتها: استشارة قانونية وضريبية واجتماعية.'
   },
   education: {
     fr: 'EDBA (Università di Corsica), Master Finance (ENCG Marrakech), Licence en droit privé (Université Cadi Ayyad)',
