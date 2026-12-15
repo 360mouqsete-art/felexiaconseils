@@ -10,6 +10,7 @@ import {googleAggregateRating} from './google-reviews.mjs';
 import {applyDirection} from './direction-pages.mjs';
 import {darijaNoticeMore, darijaNoticeShort, landingDisclaimer, landingDisclaimerSlugs, officialPortals, privateNotice, privateNoticeMore, privateNoticeShort, privateNoticeSlugs} from './private-status.mjs';
 import {descriptions as priceDescriptions, domiciliationIntro, priceOffers, priceShowcase, titles as priceTitles} from './formation-prices.mjs';
+import {organizationSameAs, socialProfiles} from './social-profiles.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const canonicalAliases={legal:'mentions-legales',privacy:'politique-confidentialite',terms:'cgu'};
@@ -31,6 +32,15 @@ export function optimizeSeo(pages){
     const canonical=company.origin+route(canonicalSlug);
     // Keep service pages reachable through ordinary, localised HTML navigation.
     // Language alternatives alone do not connect a branch to its own homepage.
+    const marrakechHref=route('creation-societe-marrakech');
+    if(pages[`${l}/creation-societe-marrakech/index.html`]&&!$(`header a[href="${marrakechHref}"]`).length){
+      const navLabel=t('Création à Marrakech','Formation in Marrakech','التأسيس بمراكش');
+      $(`header [data-primary-navigation] a[href="${route('creation-entreprise')}"], header #mobile-menu a[href="${route('creation-entreprise')}"]`).each((_,el)=>{
+        const link=$(el).clone();
+        link.attr('href',marrakechHref).removeAttr('aria-current').text(navLabel);
+        $(el).after(link);
+      });
+    }
     const footer=$('footer').first();
     const footerServices=[
       ['services',t('Tous nos services','All our services','جميع خدماتنا')],
@@ -65,7 +75,7 @@ export function optimizeSeo(pages){
       // Replace the slogan, retaining the existing visual component.
       $('main h2').first().text(t('Créer votre société avec un accompagnement adapté','Create your company with tailored support','أسّس شركتك بمواكبة ملائمة'));
       const faq=$('main > section').last();
-      faq.before(`<div class="seo-content">${creationSections(l)}<a class="felexia-action" href="${route('create')}">${t('Démarrer mon dossier','Start my project','ابدأ ملف مشروعي')}</a></div>`);
+      faq.before(`<div class="seo-content">${creationSections(l)}<p>${a('creation-societe-marrakech','Création de société à Marrakech','Company formation in Marrakech','تأسيس شركة بمراكش')}</p><a class="felexia-action" href="${route('create')}">${t('Démarrer mon dossier','Start my project','ابدأ ملف مشروعي')}</a></div>`);
       const steps=$('main h2').filter((_,e)=>/étapes de création|formation steps|خطوات/i.test($(e).text())).first();
       if(steps.length)steps.text(t('Comment créer une entreprise au Maroc ?','How do you start a company in Morocco?','كيف تؤسّس شركة في المغرب؟'));
     }
@@ -99,8 +109,8 @@ export function optimizeSeo(pages){
       if(slug!=='tarifs')$('main').append(`<div class="seo-content">${section('comprendre-devis',['Que comprend le tarif publié ?','What does the published price include?','ماذا يشمل السعر المنشور؟'],p('La grille indique le prix TTC, frais officiels compris, du certificat négatif jusqu’au registre de commerce. Le capital social n’est pas un honoraire. La SA et la SAS partent du prix affiché, selon le capital et les actionnaires. L’auto-entrepreneur se traite sur demande.','The price list shows the tax-included price, with official fees included, from the negative certificate through the trade register. Share capital is not a fee. SA and SAS start from the price shown, according to the capital and the shareholders. Auto-entrepreneur status is handled on request.','تعرض الشبكة السعر مع الرسوم، والمصاريف الرسمية مشمولة، من الشهادة السلبية إلى السجل التجاري. رأس المال ليس أتعاباً. وتنطلق SA وSAS من السعر المعروض، حسب رأس المال والمساهمين. ويُعالج المقاول الذاتي عند الطلب.')+`<p>${a('tarifs','Voir la grille complète','See the full price list','اطلعوا على الشبكة كاملة')} · ${a('creation-entreprise','Voir l’accompagnement à la création','Explore company formation support','اطّلع على مواكبة التأسيس')}</p>`)}</div>`);
     }
     if(slug===''){
-      metadata(t('Création de société au Maroc | Felexia Conseils','Company formation in Morocco | Felexia Conseils','تأسيس شركة في المغرب | Felexia Conseils'),t('Création de société, domiciliation et modification au Maroc, depuis un cabinet à Marrakech. Entrepreneurs, MRE et investisseurs : présentez votre projet.','Company formation, domiciliation and company changes in Morocco, from a firm in Marrakech. Entrepreneurs, Moroccans abroad and investors: tell us about your project.','تأسيس الشركات والتوطين وتعديلها في المغرب، من مكتب بمراكش. رواد الأعمال ومغاربة العالم والمستثمرون: اعرضوا مشروعكم.'));
-      $('main h1').text(t('Felexia Conseils : créez et développez votre entreprise au Maroc','Felexia Conseils: start and grow your business in Morocco','Felexia Conseils: أسّس مقاولتك وطوّرها في المغرب'));
+      metadata(t('Création de société à Marrakech | Felexia Conseils','Company formation in Marrakech | Felexia Conseils','تأسيس شركة بمراكش | Felexia Conseils'),t('Création de société, domiciliation et modification au Maroc, depuis un cabinet à Marrakech. Entrepreneurs, MRE et investisseurs : présentez votre projet.','Company formation, domiciliation and company changes in Morocco, from a firm in Marrakech. Entrepreneurs, Moroccans abroad and investors: tell us about your project.','تأسيس الشركات والتوطين وتعديلها في المغرب، من مكتب بمراكش. رواد الأعمال ومغاربة العالم والمستثمرون: اعرضوا مشروعكم.'));
+      $('main h1').text(t('Créez et développez votre entreprise à Marrakech','Form and grow your company in Marrakech','أسّسوا وطوّروا شركتكم بمراكش'));
       $('main').append(`<div class="seo-content">${section('reperes-creation',['Votre projet de création, de la réflexion au dossier','Your formation project, from decisions to documents','مشروع تأسيسك، من الفكرة إلى الملف'],p('Entrepreneur au Maroc, MRE ou investisseur : préparez vos choix avec un cabinet et avancez avec des repères clairs. Retrouvez notre accompagnement et les guides utiles selon votre situation.','Entrepreneur in Morocco, Moroccan abroad or investor: prepare your decisions with an advisory firm and clear guidance. Explore our support and the guides relevant to your situation.','مقاول في المغرب أو مغربي بالخارج أو مستثمر: حضّر قراراتك مع مكتب استشاري ومعلومات واضحة. اكتشف مواكبتنا والأدلة المناسبة لوضعيتك.')+`<p>${a('creation-entreprise','Création d’entreprise au Maroc','Company formation in Morocco','تأسيس شركة في المغرب')} · ${a('tarifs','Tarifs de création et de domiciliation','Formation and domiciliation prices','أسعار التأسيس والتوطين')} · ${a('guides','Tous les guides','All guides','جميع الأدلة')} · ${a('guides/creer-une-sarl-maroc','Créer une SARL','Forming a SARL','تأسيس SARL')} · ${a('guides/mre-etranger','Entreprendre depuis l’étranger','Starting from abroad','التأسيس من الخارج')}</p>`)}</div>`);
     }
     if(slug==='contact'){
@@ -172,12 +182,22 @@ export function optimizeSeo(pages){
     for(const [name,value]of Object.entries({'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':absoluteImage})){$(`meta[name="${name}"]`).remove();$('head').append(`<meta name="${name}" content="${esc(value)}">`);}
     // Replace, never append to, the previous single ProfessionalService block.
     const org=company.origin+'/#organization',site=company.origin+'/#website';
-    const graph=[{'@type':['Organization','LegalService','LocalBusiness'],'@id':org,name:company.name,url:company.origin,logo:{'@type':'ImageObject','@id':company.origin+'/#logo',url:company.origin+'/assets/logo-original.png'},image:company.origin+'/assets/logo-original.png',telephone:company.mobileInternational,email:company.email,address:{'@type':'PostalAddress',streetAddress:'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka',addressLocality:'Marrakech',postalCode:company.postalCode,addressCountry:'MA'},areaServed:[{'@type':'City',name:'Marrakech'},{'@type':'Country',name:'Morocco'}],contactPoint:[{'@type':'ContactPoint',telephone:company.mobileInternational,contactType:'mobile',areaServed:'MA',availableLanguage:['French','English','Arabic']},{'@type':'ContactPoint',telephone:company.officeInternational,contactType:'office',areaServed:'MA',availableLanguage:['French','English','Arabic']},{'@type':'ContactPoint',telephone:company.mobileInternational,contactType:'whatsapp',areaServed:'MA',availableLanguage:['French','English','Arabic']}]},{'@type':'WebSite','@id':site,url:company.origin,name:company.name,inLanguage:['fr','en','ar'],publisher:{'@id':org}},{'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:l,isPartOf:{'@id':site},about:{'@id':org}}];
+    const graph=[{'@type':['Organization','LegalService','LocalBusiness'],'@id':org,name:company.name,url:company.origin,logo:{'@type':'ImageObject','@id':company.origin+'/#logo',url:company.origin+'/assets/logo-original.png'},image:company.origin+'/assets/logo-original.png',telephone:company.mobileInternational,email:company.email,sameAs:organizationSameAs,address:{'@type':'PostalAddress',streetAddress:'Résidence Al Ihssane, Immeuble 3, Appartement 4, Mabrouka',addressLocality:'Marrakech',postalCode:company.postalCode,addressCountry:'MA'},areaServed:[{'@type':'City',name:'Marrakech'},{'@type':'Country',name:'Morocco'}],contactPoint:[{'@type':'ContactPoint',telephone:company.mobileInternational,contactType:'mobile',areaServed:'MA',availableLanguage:['French','English','Arabic']},{'@type':'ContactPoint',telephone:company.officeInternational,contactType:'office',areaServed:'MA',availableLanguage:['French','English','Arabic']},{'@type':'ContactPoint',telephone:company.mobileInternational,contactType:'whatsapp',areaServed:'MA',availableLanguage:['French','English','Arabic']}]},{'@type':'WebSite','@id':site,url:company.origin,name:company.name,inLanguage:['fr','en','ar'],publisher:{'@id':org}},{'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:l,isPartOf:{'@id':site},about:{'@id':org}}];
     if(slug){graph.push({'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))});graph[2].breadcrumb={'@id':canonical+'#breadcrumb'};}
     if(guide){const article={'@type':'Article','@id':canonical+'#article',headline:$('main h1').first().text(),description,inLanguage:l,image:absoluteImage,mainEntityOfPage:{'@id':canonical+'#webpage'},publisher:{'@id':org}};if($('main').text().includes('Felexia Conseils'))article.author={'@id':org};if(key)article.dateModified=editorialDate;graph.push(article);}
     if(['tarifs','domiciliation','tarif/creation','tarif/domiciliation'].includes(slug))for(const offer of priceOffers(l,canonical))graph.push(offer);
-    if(slug==='faq'){const faqPairs=[];$('main details').each((_,element)=>{const question=$(element).find('summary').first().text().replace(/\s+/g,' ').trim();const clone=$(element).clone();clone.find('summary').remove();const answer=clone.text().replace(/\s+/g,' ').trim();if(question&&answer)faqPairs.push([question,answer]);});if(faqPairs.length)graph.push({'@type':'FAQPage','@id':canonical+'#faq',mainEntity:faqPairs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});}
+    if(slug==='faq'||slug==='creation-societe-marrakech'){const faqPairs=[];$('main details').each((_,element)=>{const question=$(element).find('summary').first().text().replace(/\s+/g,' ').trim();const clone=$(element).clone();clone.find('summary').remove();const answer=clone.text().replace(/\s+/g,' ').trim();if(question&&answer)faqPairs.push([question,answer]);});if(faqPairs.length)graph.push({'@type':'FAQPage','@id':canonical+'#faq',mainEntity:faqPairs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});}
     if(slug===''&&[].concat(graph[0]['@type']).includes('LegalService')&&[].concat(graph[0]['@type']).includes('LocalBusiness'))graph[0].aggregateRating=googleAggregateRating;
+    $('a[data-social]').each((_,el)=>{
+      const profile=socialProfiles.find(item=>item.id===$(el).attr('data-social'));
+      if(!profile)return;
+      $(el).attr({href:profile.href,target:'_blank',rel:'noopener','aria-label':profile.label[l]});
+    });
+    if((slug==='contact'||slug==='about')&&!$('main .felexia-social-row').length){
+      const row=$(`<nav class="felexia-social-row"></nav>`).attr('aria-label',t('Réseaux du cabinet','The firm’s profiles','حسابات المكتب'));
+      for(const profile of socialProfiles)row.append(`<a href="${esc(profile.href)}" target="_blank" rel="noopener">${esc(profile.label[l])}</a>`);
+      $('main').append(row);
+    }
     $('script[type="application/ld+json"]').remove();$('head').append(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/seo.css?v=${version}">`);
     // De-prioritise images lower on the page; never eagerly fetch every photo.
     $('main img').slice(1).removeAttr('fetchpriority').attr({loading:'lazy',decoding:'async'});

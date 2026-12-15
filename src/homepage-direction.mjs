@@ -12,7 +12,7 @@ const copy = {
     kicker: 'Marrakech · MRE · investisseurs étrangers',
     h1a: 'Felexia Conseils',
     h1b: 'Créez et développez',
-    h1c: 'votre entreprise au Maroc.',
+    h1c: 'votre entreprise à Marrakech.',
     lead: 'Un cabinet de conseil juridique, social et fiscal à Marrakech : création de société, domiciliation et modifications, même depuis l\'étranger. Votre devis avant tout engagement.',
     primary: 'Créer une société',
     quiet: 'Demander un devis',
@@ -42,13 +42,13 @@ const copy = {
     translation: 'traduction',
     more: 'Pour aller plus loin',
     software: 'Felexia, logiciel de gestion. Formules Essentiel et Pro.',
-    l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides', l7: 'Tarifs de création et de domiciliation'
+    l0: 'Création de société à Marrakech', l1: 'Création de société au Maroc', l2: 'Domiciliation à Marrakech', l3: 'Modifier une société', l4: 'Créer une SARL', l5: 'Créer depuis l’étranger', l6: 'Tous les guides', l7: 'Tarifs de création et de domiciliation'
   },
   en: {
     kicker: 'Marrakech · Moroccans abroad · foreign investors',
     h1a: 'Felexia Conseils',
     h1b: 'Form and grow',
-    h1c: 'your company in Morocco.',
+    h1c: 'your company in Marrakech.',
     lead: 'A legal, social and tax advisory firm in Marrakech: company formation, registered office and later changes, even from abroad. Your quote comes before any commitment.',
     primary: 'Form a company',
     quiet: 'Request a quote',
@@ -78,13 +78,13 @@ const copy = {
     translation: 'traduction',
     more: 'Read on',
     software: 'Felexia, management software. Plans Essentiel and Pro.',
-    l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Formation and domiciliation prices'
+    l0: 'Company formation in Marrakech', l1: 'Form a company in Morocco', l2: 'Domiciliation in Marrakech', l3: 'Amend a company', l4: 'Form an SARL', l5: 'Form a company from abroad', l6: 'All guides', l7: 'Formation and domiciliation prices'
   },
   ar: {
     kicker: 'مراكش · مغاربة العالم · مستثمرون أجانب',
     h1a: 'فيليكسيا كونساي',
     h1b: 'أسّسوا وطوّروا',
-    h1c: 'شركتكم في المغرب.',
+    h1c: 'شركتكم بمراكش.',
     lead: 'مكتب استشارة قانونية واجتماعية وضريبية بمراكش: تأسيس الشركات، والتوطين، والتعديلات، حتى من الخارج. عرض السعر يسبق كل التزام.',
     primary: 'تأسيس شركة',
     quiet: 'طلب عرض سعر',
@@ -114,7 +114,7 @@ const copy = {
     translation: 'traduction',
     more: 'للمتابعة',
     software: 'Felexia، برنامج التدبير. الصيغتان Essentiel وPro.',
-    l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'أسعار التأسيس والتوطين'
+    l0: 'تأسيس شركة بمراكش', l1: 'تأسيس شركة في المغرب', l2: 'التوطين بمراكش', l3: 'تعديل شركة', l4: 'تأسيس SARL', l5: 'التأسيس من الخارج', l6: 'جميع الأدلة', l7: 'أسعار التأسيس والتوطين'
   }
 };
 
@@ -240,6 +240,7 @@ function markup(lang) {
     <p class="d-actions"><a class="d-primary" href="${p('rendez-vous/')}">${c.book}</a><a class="d-quiet" href="${p('contact/')}">${c.quiet}</a>${diagnosticCallLink(lang, 'd-quiet diagnostic-call')}</p>
   </section>
   <nav class="d-more" aria-label="${c.more}">
+    <a href="${p('creation-societe-marrakech/')}">${c.l0}</a>
     <a href="${p('creation-entreprise/')}">${c.l1}</a>
     <a href="${p('domiciliation/')}">${c.l2}</a>
     <a href="${p('modify-company/')}">${c.l3}</a>

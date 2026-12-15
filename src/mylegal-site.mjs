@@ -9,6 +9,8 @@ import {localizeReferenceSite} from './localize-reference.mjs';
 import {optimizeSeo} from './seo.mjs';
 import {addPricingPages} from './formation-prices.mjs';
 import {addConversionPages} from './conversion-pages.mjs';
+import {addCreationSocietePage} from './creation-societe-marrakech.mjs';
+import {socialProfileFor} from './social-profiles.mjs';
 
 // Frozen public pages supplied by the owner. Remote scripts are never executed.
 const read = path => readFileSync(new URL('../'+path, import.meta.url), 'utf8');
@@ -85,8 +87,12 @@ export function renderReferenceSite(existing) {
     }});
     $('a[href]').each((_,el)=>{
       const href=$(el).attr('href');
-      // Accounts on the source site's social networks are not Felexia accounts.
-      if (/instagram\.com|linkedin\.com\/company|facebook\.com\/profile/.test(href)) {$(el).remove();return;}
+      const profile=socialProfileFor(href);
+      if(profile){
+        $(el).attr({href:profile.href,target:'_blank',rel:'noopener','data-social':profile.id}).removeAttr('aria-label');
+        $(el).find('.sr-only').remove();
+        return;
+      }
       $(el).attr('href',localLink(href,route));
       if($(el).attr('href').startsWith('/'))$(el).removeAttr('target rel');
       if($(el).attr('href')==='/fr/espace-client/')$(el).contents().filter((_,n)=>n.type==='text').each((_,n)=>n.data=n.data.replace(/Se connecter/g,'Mon dossier'));
@@ -224,6 +230,7 @@ export function renderReferenceSite(existing) {
   Object.assign(out,localizeReferenceSite(out,existing,version));
   addPricingPages(out);
   addConversionPages(out);
+  addCreationSocietePage(out);
   writeFileSync(new URL('../public/mylegal/site-inline.css',import.meta.url),[...inline].map(([style,cls])=>`.${cls}{${style}}`).join('\n'));
   return optimizeSeo(out);
 }

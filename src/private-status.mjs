@@ -11,7 +11,7 @@ export const privateAdvice = {
   ar: 'ننصحكم في التنظيم القانوني والاجتماعي والجبائي لمشروعكم، ونواكبكم في إعداد ملفكم، دون أن نحل محل الإدارة.'
 };
 
-export const privateNoticeSlugs = new Set(['', 'creation-entreprise', 'domiciliation', 'guides/creer-une-sarl-maroc', 'guides/mre-etranger', 'darija']);
+export const privateNoticeSlugs = new Set(['', 'creation-entreprise', 'creation-societe-marrakech', 'domiciliation', 'guides/creer-une-sarl-maroc', 'guides/mre-etranger', 'darija']);
 
 export const privateNoticeShort = {
   fr: "Cabinet privé de conseil, non affilié à l'administration.",

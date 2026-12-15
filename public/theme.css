@@ -113,6 +113,10 @@ html[data-theme="dark"] body > header:not(.header) .felexia-header-tools {
 }
 html[data-theme="dark"] :is(.felexia-contact-title, .felexia-extra-section) { color: var(--theme-text); }
 html[data-theme="dark"] :is(.felexia-extra-section > p, .felexia-contact-details) { color: var(--theme-muted); }
+html[data-theme="dark"] .felexia-local-page :is(ul, ol, li, details) { color: var(--theme-muted); }
+html[data-theme="dark"] .felexia-local-page summary { color: var(--theme-text); }
+html[data-theme="dark"] .felexia-local-page details { border-color: var(--theme-line); }
+html[data-theme="dark"] .felexia-social-row a { color: var(--theme-link); }
 html[data-theme="dark"] :is(.felexia-eyebrow, .felexia-languages a:hover, header nav a[aria-current="page"]) {
   color: var(--theme-link);
 }

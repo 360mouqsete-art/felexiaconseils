@@ -4,6 +4,7 @@ import {guidePageSize, guideThemes, themeOfCategory, themeLabel} from '../guide-
 import {headerTools} from '../header-tools.mjs';
 import {resolveCuratedCover} from './curated-covers.mjs';
 import {isRedirectedPath} from '../sitemap-redirects.mjs';
+import {organizationSameAs} from '../social-profiles.mjs';
 
 const languages = ['fr', 'en', 'ar'];
 const copy = {
@@ -149,7 +150,7 @@ export function renderIntelligenceGuide(topic, language, {baseHtml, origin:origi
     $(element).attr('href', url.href);
   });
   const organization = origin + '/#organization';
-  const graph = [{'@type':'Organization', '@id':organization, name:company.name, url:origin + '/', logo:origin + '/assets/logo-original.png'}, {'@type':'WebSite', '@id':origin + '/#website', url:origin + '/', name:company.name, publisher:{'@id':organization}}, {'@type':'WebPage', '@id':canonical + '#webpage', url:canonical, name:title, description, inLanguage:language, isPartOf:{'@id':origin + '/#website'}, breadcrumb:{'@id':canonical + '#breadcrumb'}}, {'@type':'BreadcrumbList', '@id':canonical + '#breadcrumb', itemListElement:crumbs.map((crumb, index) => ({'@type':'ListItem', position:index + 1, name:crumb.name, item:crumb.url}))}, {'@type':'Article', '@id':canonical + '#article', headline:translation.title, description, inLanguage:language, image:origin + cover.src, datePublished:topic.publishedAt, dateModified:modifiedAt, mainEntityOfPage:{'@id':canonical + '#webpage'}, publisher:{'@id':organization}, author:{'@id':organization}, articleSection:categoryFor(topic, language), citation:sourceLinks(topic, origin).map(source => source.url)}];
+  const graph = [{'@type':'Organization', '@id':organization, name:company.name, url:origin + '/', logo:origin + '/assets/logo-original.png', sameAs:organizationSameAs}, {'@type':'WebSite', '@id':origin + '/#website', url:origin + '/', name:company.name, publisher:{'@id':organization}}, {'@type':'WebPage', '@id':canonical + '#webpage', url:canonical, name:title, description, inLanguage:language, isPartOf:{'@id':origin + '/#website'}, breadcrumb:{'@id':canonical + '#breadcrumb'}}, {'@type':'BreadcrumbList', '@id':canonical + '#breadcrumb', itemListElement:crumbs.map((crumb, index) => ({'@type':'ListItem', position:index + 1, name:crumb.name, item:crumb.url}))}, {'@type':'Article', '@id':canonical + '#article', headline:translation.title, description, inLanguage:language, image:origin + cover.src, datePublished:topic.publishedAt, dateModified:modifiedAt, mainEntityOfPage:{'@id':canonical + '#webpage'}, publisher:{'@id':organization}, author:{'@id':organization}, articleSection:categoryFor(topic, language), citation:sourceLinks(topic, origin).map(source => source.url)}];
   if (content.faq.length) graph.push({'@type':'FAQPage', '@id':canonical + '#faq', mainEntity:content.faq.map(item => ({'@type':'Question', name:item.question, acceptedAnswer:{'@type':'Answer', text:item.answer}}))});
   $('script[type="application/ld+json"]').remove();
   $('head').append(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org', '@graph':graph}).replace(/</g, '\\u003c')}</script>`);
