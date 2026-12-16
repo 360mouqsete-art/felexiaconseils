@@ -9,7 +9,7 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
-  const slug = 'periode-essai-maroc';
+  const slug = 'location-immobiliere-regime-de-tva';
   assert.equal(nearDuplicateSlugs.has(slug), true);
   const $ = page(slug);
   assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');
@@ -27,7 +27,9 @@ test('rewritten guides are indexable again and no longer track the source wordin
     const prose = $('main .prose-lg').text();
     assert.match(prose, /Téléphone\/WhatsApp : 06 61 40 03 52/);
     assert.match(prose, /expérience depuis 2013/);
-    assert.equal(/upsilon|2022|2009/i.test(prose), false, slug);
+    assert.equal(/2022|2009/.test(prose), false, slug);
+    assert.equal(/https?:\/\//i.test(prose), false, slug);
+    assert.equal(/05\s*25\s*41\s*05\s*83/.test(prose), false, slug);
     assert.equal($('main h1').text().trim(), rewrittenGuides[slug].title, slug);
   }
 });

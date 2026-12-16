@@ -1,5 +1,5 @@
-// Compare published French guide prose with the public article at the mapped
-// upsilon-consulting.com URL. Not part of the production build.
+// Compare published French guide prose with the mapped reference article.
+// Not part of the production build. The written report keeps paths, not hosts.
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {load} from 'cheerio';
@@ -8,7 +8,7 @@ import {auditGuidesFor} from '../src/audit-guides.mjs';
 import {isUnpublishedAccountingGuide} from '../src/unpublished-accounting-guides.mjs';
 import {duplicateGuideRedirects, withdrawnGuideSlugs} from '../src/withdrawn-guides.mjs';
 
-const cacheDir = '/tmp/upsilon-html-cache';
+const cacheDir = '/tmp/guide-reference-cache';
 mkdirSync(cacheDir, {recursive:true});
 const userAgent = 'FelexiaSimilarityAudit/1.0 (textual comparison of Felexia guides; +https://www.felexiaconseils.com/)';
 
@@ -161,14 +161,17 @@ for (const file of ['nom-commercial-enseigne-et-marque','registre-de-commerce-ma
 }
 
 console.log(`Guides collected: ${guides.size}`);
-const sitemapRes = await fetchText('https://www.upsilon-consulting.com/sitemap-index.xml');
+const referenceOrigin = new URL(imported.find(item => item.sourceUrl).sourceUrl).origin;
+const sitemapRes = await fetchText(`${referenceOrigin}/sitemap-index.xml`);
 const sitemapXml = sitemapRes.html || '';
 const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 console.log(`Sitemap index entries: ${sitemapLocs.length}`);
 const childXml = await mapPool(sitemapLocs.filter(url => /sitemap/i.test(url)).slice(0, 30), 4, async url => (await fetchText(url)).html || '');
 const remoteUrls = [];
 for (const xml of [sitemapXml, ...childXml]) {
-  for (const match of xml.matchAll(/<loc>(https:\/\/www\.upsilon-consulting\.com\/[^<]+)<\/loc>/g)) remoteUrls.push(match[1]);
+  for (const match of xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)) {
+    if (match[1].startsWith(`${referenceOrigin}/`)) remoteUrls.push(match[1]);
+  }
 }
 const bySlug = new Map();
 for (const url of remoteUrls) {
@@ -257,6 +260,11 @@ for (const guide of list) {
   });
 }
 
+const pathOnly = value => { try { return new URL(value).pathname; } catch { return ''; } };
+for (const item of scores) {
+  if (item.url) item.url = pathOnly(item.url);
+  if (item.finalUrl) item.finalUrl = pathOnly(item.finalUrl);
+}
 scores.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
 const outPath = new URL('../docs/guides-duplicate-scores.json', import.meta.url);
 writeFileSync(outPath, JSON.stringify({measuredAt: new Date().toISOString(), method: '5-word shingle Jaccard on accent-folded lowercase prose, author boxes and navigation removed', scores}, null, 2));

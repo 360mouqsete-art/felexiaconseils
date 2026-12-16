@@ -1,4 +1,6 @@
-// First batch of French guides rewritten away from the imported wording.
+import {rewrittenBatch2} from './guides-rewritten-batch2.mjs';
+
+// French guides rewritten away from the imported wording.
 // Figures below are either taken from the Code du travail (articles cited) or
 // labelled as a method example. Rates that move with the finance law are not stated.
 const phone = 'Téléphone/WhatsApp : 06 61 40 03 52';
@@ -151,7 +153,7 @@ ${cabinet('Décrivez les fichiers réels, y compris le téléphone du gérant et
 <p>Vendre à un client français ne suffit pas. Il faut pouvoir montrer que la marchandise a quitté le territoire dans les conditions que l’administration reconnaît. Un virement venu de l’étranger, sans document de transport ni déclaration en douane quand elle est exigée, ne remplace pas cette preuve. Le cabinet demande les deux : le paiement et la sortie physique ou le régime douanier réellement utilisé.</p>
 <p>Un artisan qui remet le colis à un proche « qui part à Paris » n’est pas dans le même cas qu’une société qui dédouane. On ne rédige pas la facture du second pour le premier.</p>
 <h2 id="taux">Le taux n’est pas la question qui vient en premier</h2>
-<p>Tant que le régime n’est pas qualifié, discuter du pourcentage n’a pas de sens. Les taux en vigueur sont ceux que publie la <a href="https://www.tax.gov.ma/">Direction générale des impôts</a>. Ils ne sont pas recopiés ici, parce qu’un taux juste sur une mauvaise qualification reste une erreur. La déclaration reprend l’opération telle qu’elle a été qualifiée, pas telle qu’on aurait aimé qu’elle le soit.</p>
+<p>Tant que le régime n’est pas qualifié, discuter du pourcentage n’a pas de sens. Les taux en vigueur sont ceux que publie la Direction générale des impôts. Ils ne sont pas recopiés ici, parce qu’un taux juste sur une mauvaise qualification reste une erreur. La déclaration reprend l’opération telle qu’elle a été qualifiée, pas telle qu’on aurait aimé qu’elle le soit.</p>
 <h2 id="questions">Questions d’opérateurs</h2>
 <details><summary>Mon fournisseur a déjà enlevé la TVA. Suis-je couvert ?</summary><p>Non, pas par son seul geste. S’il n’avait pas le droit de suspendre, ou si votre pièce n’était pas valable, la taxe peut être rappelée. On reprend la facture et la pièce ensemble.</p></details>
 <details><summary>La suspension dispense-t-elle de déclarer ?</summary><p>Non. Reporter l’exigibilité n’enlève pas l’opération de la déclaration. L’absence de ligne est un autre problème, distinct du taux.</p></details>
@@ -181,7 +183,7 @@ ${cabinet('Apportez la facture contestée et la pièce que vous croyez suffisant
 <p>Le lieu de l’opération se règle avant le taux. L’article 88 répute l’opération faite au Maroc, pour ce qui n’est pas une vente de marchandise, lorsque le service est exploité ou utilisé au Maroc. Une étude consommée par une société marocaine reste marocaine même si une partie du travail a été rédigée dans un train en France.</p>
 <p>L’inverse n’est pas automatique non plus. Facturer un client français n’enlève la TVA marocaine que si la règle de territorialité applicable à cette prestation le dit, et si la preuve du cadre est gardée. Un MRE qui paie sa propre SARL marocaine pour « du conseil » n’est pas un client étranger : c’est souvent un associé ou un gérant. On qualifie la personne avant de qualifier la facture. La page sur la <a href="/fr/guides/territorialite-de-la-tva-ce-quil-faut-retenir/">territorialité</a> reprend trois scènes concrètes.</p>
 <h2 id="facture">Ce qu’on écrit sur la facture, et ce qu’on ne copie pas</h2>
-<p>La facture porte l’identité de la société, l’identifiant fiscal, l’ICE, la description du service réellement rendu, la date, et le régime de TVA qui a été choisi. Elle ne recopie pas un modèle français, dont les mentions et le taux ne sont pas ceux du Maroc. Le taux applicable est celui que la <a href="https://www.tax.gov.ma/">Direction générale des impôts</a> publie pour cette nature de prestation. Certains services ont un taux particulier. On ne le déduit pas d’une ancienne facture trouvée dans un tiroir.</p>
+<p>La facture porte l’identité de la société, l’identifiant fiscal, l’ICE, la description du service réellement rendu, la date, et le régime de TVA qui a été choisi. Elle ne recopie pas un modèle français, dont les mentions et le taux ne sont pas ceux du Maroc. Le taux applicable est celui que la Direction générale des impôts publie pour cette nature de prestation. Certains services ont un taux particulier. On ne le déduit pas d’une ancienne facture trouvée dans un tiroir.</p>
 <p>Le libellé « honoraires de conseil » tout seul est faible le jour d’un contrôle. On dit ce qui a été livré : l’étude, la période, le site concerné. Un libellé clair ne crée pas la taxe. Il empêche de discuter six mois plus tard de ce qui a été payé.</p>
 <h2 id="questions">Questions de prestataires</h2>
 <details><summary>Je suis payé en espèces. Quand la TVA est-elle due ?</summary><p>À l’encaissement, si vous êtes au régime de droit. L’espèce ne repousse pas la taxe et ne la supprime pas. Elle doit en plus respecter les règles sur les paiements en espèces, qui sont un autre sujet.</p></details>
@@ -201,7 +203,7 @@ ${cabinet('Indiquez si vous êtes payé avant ou après la facture, et qui est l
     'TVA des médicaments et des autres produits de santé',
     'TVA des produits de santé | Felexia Conseils',
     'Un médicament et un produit de parapharmacie ne prennent pas le taux du rayon d’à côté. Comment une officine à Marrakech sépare ses factures.',
-    `<p>Dans une officine de Guéliz, le même ticket mélange parfois un médicament, un complément et un cosmétique, avec un seul pourcentage recopié du mois précédent. Le Code général des impôts n’attribue pas le taux selon l’étagère. Il l’attribue selon la nature du produit, telle que les textes la définissent. Cette page ne publie pas de pourcentage : un taux réduit cité de mémoire, même s’il a été juste une année, devient faux dès que la loi de finances le déplace. On le lit chez la <a href="https://www.tax.gov.ma/">Direction générale des impôts</a>, produit par produit, au moment de facturer.</p>
+    `<p>Dans une officine de Guéliz, le même ticket mélange parfois un médicament, un complément et un cosmétique, avec un seul pourcentage recopié du mois précédent. Le Code général des impôts n’attribue pas le taux selon l’étagère. Il l’attribue selon la nature du produit, telle que les textes la définissent. Cette page ne publie pas de pourcentage : un taux réduit cité de mémoire, même s’il a été juste une année, devient faux dès que la loi de finances le déplace. On le lit chez la Direction générale des impôts, produit par produit, au moment de facturer.</p>
 <h2 id="separer">Séparer les lignes avant de chercher le taux</h2>
 <p>Le geste utile est matériel. La facture d’achat et la facture de vente doivent permettre de voir quelle ligne est un médicament, quelle ligne ne l’est pas, et quelle ligne est un service (une garde, une livraison, une location d’appareil). Coller un taux unique « parce que nous sommes une pharmacie » mélange des régimes que le contrôleur relira ligne à ligne.</p>
 <p>Le libellé compte autant que le code interne. « Divers » et « produit conseil » ne disent rien. Le nom du produit, tel qu’il figure sur l’achat, doit pouvoir être rapproché. Si le grossiste facture un lot, on garde le détail du lot avec la facture, pas dans un cahier qui restera au domicile du titulaire.</p>
@@ -251,7 +253,7 @@ ${cabinet('Apportez un échantillon d’achats et de ventes, pas le stock entier
 <li>Qui vend, qui achète, et où le service est utilisé ou la marchandise livrée.</li>
 <li>L’opération est-elle réputée faite au Maroc au sens de l’article 88.</li>
 <li>Si oui, quel régime d’exigibilité, en pratique l’encaissement sauf option pour les débits, comme pour les <a href="/fr/guides/tva-sur-les-prestations-de-service/">prestations de services</a>.</li>
-<li>Seulement alors, le taux publié par la <a href="https://www.tax.gov.ma/">Direction générale des impôts</a> pour cette nature d’opération.</li>
+<li>Seulement alors, le taux publié par la Direction générale des impôts pour cette nature d’opération.</li>
 </ul>
 <p>Sauter à la quatrième question produit des factures propres et fausses. C’est le cas le plus long à réparer, parce que les clients ont déjà payé.</p>
 <h2 id="questions">Questions de dirigeants</h2>
@@ -303,5 +305,6 @@ ${cabinet('Dites l’effectif habituel et la date d’ouverture. Le cabinet pré
       {question: 'Peut-on interdire le téléphone par une ligne unique ?', answer: 'Une règle de sécurité, dans une cuisine ou sur un chantier, se justifie et se proportionne. Une interdiction générale, sans lien avec le travail, sanctionnée par une retenue sur salaire, sort du cadre. On écrit le cas, pas un slogan.'},
       {question: 'L’inspection a refusé le projet. Que fait-on ?', answer: 'On lit le motif, on corrige, on resoumet. On n’affiche pas la version refusée « en attendant ». Le cabinet aide à répondre au motif. Il n’obtient pas l’approbation à la place de l’autorité.'}
     ]
-  )
+  ),
+  ...rewrittenBatch2
 };
