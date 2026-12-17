@@ -9,7 +9,7 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
-  const slug = 'reforme-tva-maroc-2024-2026';
+  const slug = 'tahfiz';
   assert.equal(nearDuplicateSlugs.has(slug), true);
   const $ = page(slug);
   assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');
