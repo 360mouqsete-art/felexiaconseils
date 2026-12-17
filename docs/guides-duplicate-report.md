@@ -1,6 +1,6 @@
 # Guides français et similarité textuelle
 
-Mesure du 2026-12-15, mise à jour après le quatrième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
+Mesure du 2026-12-15, mise à jour après le cinquième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
 
 ## Méthode
 
@@ -24,14 +24,14 @@ Une réécriture n’est retirée du noindex que si son score repasse **sous 0,1
 | Guides publiés avec un score fiable | 249 |
 | Guides publiés à 0,20 ou plus, avant réécriture | 229 |
 | Dont score d’au moins 0,80 avant réécriture | 49 |
-| Réécrits, score sous 0,10, noindex retiré | 48 |
-| Encore en noindex, follow, hors sitemap | 181 |
+| Réécrits, score sous 0,10, noindex retiré | 68 |
+| Encore en noindex, follow, hors sitemap | 161 |
 
 Les pages non publiées ne reçoivent pas de balise nouvelle : elles ne sont déjà plus servies. Les lignes marquées `arabic-page-not-scored-as-french` ou `thin-french-extract` ne prouvent pas qu’un guide est original.
 
 ## Réécritures
 
-Quarante-huit guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme, la majorité des trois quarts des parts pour modifier les statuts d’une SARL, le délai de six mois pour l’assemblée annuelle d’une société anonyme et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société à responsabilité limitée, de la loi sur la société anonyme, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot et les vingt guides du quatrième lot n’ont pas de page anglaise ni arabe.
+Soixante-huit guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme, la majorité des trois quarts des parts pour modifier les statuts d’une SARL, le délai de six mois pour l’assemblée annuelle d’une société anonyme, le seuil de 183 jours de présence pour une personne sans foyer permanent, et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société à responsabilité limitée, de la loi sur la société anonyme, du code des impôts, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot, les vingt du quatrième et les vingt du cinquième n’ont pas de page anglaise ni arabe.
 
 | Guide | Avant | Après |
 |---|---:|---:|
@@ -83,10 +83,30 @@ Quarante-huit guides ont été réécrits en français : autre plan, cas à Marr
 | `audit-fiscal-au-maroc` | 0.8117 | 0.0000 |
 | `etat-explicatif-de-lorigine-du-deficit` | 0.8115 | 0.0000 |
 | `detaxe-taxe-free-au-maroc` | 0.8043 | 0.0000 |
+| `controleur-gestion-maroc` | 0.8011 | 0.0000 |
+| `fonds-commerce-maroc` | 0.7963 | 0.0000 |
+| `teletravail-au-maroc` | 0.7927 | 0.0000 |
+| `representation-fiscale-au-maroc` | 0.7913 | 0.0000 |
+| `automatisation-vba` | 0.7879 | 0.0000 |
+| `impot-au-maroc` | 0.7844 | 0.0000 |
+| `tva-au-maroc-champ-dapplication` | 0.7829 | 0.0013 |
+| `succursale-au-maroc` | 0.7828 | 0.0000 |
+| `documentation-des-prix-de-transfert` | 0.7785 | 0.0000 |
+| `declarations-fiscales-de-fin-d-annee` | 0.7769 | 0.0004 |
+| `augmentation-de-capital-sarl` | 0.7737 | 0.0004 |
+| `cotisation-minimale-is-2026` | 0.7704 | 0.0000 |
+| `provisions-deductibles-is-maroc` | 0.7607 | 0.0000 |
+| `etablissements-stables-au-maroc` | 0.7519 | 0.0000 |
+| `residence-fiscale-en-droit-marocain` | 0.7481 | 0.0009 |
+| `commissariat-apports-fusion-maroc` | 0.7447 | 0.0005 |
+| `prorata-de-deduction-de-la-tva` | 0.7440 | 0.0000 |
+| `le-remboursement-de-credit-de-tva-au-maroc` | 0.7419 | 0.0000 |
+| `introduction-en-bourse-maroc-avantages-fiscaux` | 0.7383 | 0.0000 |
+| `autoliquidation-tva-maroc` | 0.7295 | 0.0004 |
 
 ## Encore au-dessus du seuil
 
-**181 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
+**161 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
 
 Guides publiés entre 0,10 et 0,20, laissés indexables :
 
