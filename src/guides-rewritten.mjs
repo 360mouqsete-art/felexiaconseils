@@ -1,4 +1,5 @@
 import {rewrittenBatch2} from './guides-rewritten-batch2.mjs';
+import {rewrittenBatch3} from './guides-rewritten-batch3.mjs';
 
 // French guides rewritten away from the imported wording.
 // Figures below are either taken from the Code du travail (articles cited) or
@@ -306,5 +307,6 @@ ${cabinet('Dites l’effectif habituel et la date d’ouverture. Le cabinet pré
       {question: 'L’inspection a refusé le projet. Que fait-on ?', answer: 'On lit le motif, on corrige, on resoumet. On n’affiche pas la version refusée « en attendant ». Le cabinet aide à répondre au motif. Il n’obtient pas l’approbation à la place de l’autorité.'}
     ]
   ),
-  ...rewrittenBatch2
+  ...rewrittenBatch2,
+  ...rewrittenBatch3
 };
