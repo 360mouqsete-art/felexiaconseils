@@ -2138,7 +2138,8 @@
       "guideShingles5": 1659,
       "sourceShingles5": 1889,
       "referencePath": "/reforme-tva-maroc-2024-2026/",
-      "finalPath": "/reforme-tva-maroc-2024-2026/"
+      "finalPath": "/reforme-tva-maroc-2024-2026/",
+      "jaccard5After": 0
     },
     {
       "slug": "quitus-fiscal-pour-depart-definitif-procedure",
@@ -2161,7 +2162,8 @@
       "guideShingles5": 1676,
       "sourceShingles5": 1785,
       "referencePath": "/quitus-fiscal-pour-depart-definitif-procedure/",
-      "finalPath": "/quitus-fiscal-pour-depart-definitif-procedure/"
+      "finalPath": "/quitus-fiscal-pour-depart-definitif-procedure/",
+      "jaccard5After": 0.0004
     },
     {
       "slug": "licenciement-disciplinaire-au-maroc",
@@ -2184,7 +2186,8 @@
       "guideShingles5": 1549,
       "sourceShingles5": 1715,
       "referencePath": "/licenciement-disciplinaire-au-maroc/",
-      "finalPath": "/licenciement-disciplinaire-au-maroc/"
+      "finalPath": "/licenciement-disciplinaire-au-maroc/",
+      "jaccard5After": 0.0021
     },
     {
       "slug": "pieces-justificatives-des-achats-article-146-du-cgi",
@@ -2207,7 +2210,8 @@
       "guideShingles5": 1854,
       "sourceShingles5": 1947,
       "referencePath": "/pieces-justificatives-des-achats-article-146-du-cgi/",
-      "finalPath": "/pieces-justificatives-des-achats-article-146-du-cgi/"
+      "finalPath": "/pieces-justificatives-des-achats-article-146-du-cgi/",
+      "jaccard5After": 0
     },
     {
       "slug": "expert-comptable-au-maroc",
@@ -2253,7 +2257,8 @@
       "guideShingles5": 1989,
       "sourceShingles5": 1892,
       "referencePath": "/operations-de-lotissement-de-terrain-tva/",
-      "finalPath": "/operations-de-lotissement-de-terrain-tva/"
+      "finalPath": "/operations-de-lotissement-de-terrain-tva/",
+      "jaccard5After": 0
     },
     {
       "slug": "expert-comptable-devenir",
@@ -2299,7 +2304,8 @@
       "guideShingles5": 1807,
       "sourceShingles5": 1889,
       "referencePath": "/cartographie-des-risques/",
-      "finalPath": "/cartographie-des-risques/"
+      "finalPath": "/cartographie-des-risques/",
+      "jaccard5After": 0
     },
     {
       "slug": "tva-sur-les-operations-de-banque-et-de-credit",
@@ -2322,7 +2328,8 @@
       "guideShingles5": 2051,
       "sourceShingles5": 2217,
       "referencePath": "/tva-sur-les-operations-de-banque-et-de-credit/",
-      "finalPath": "/tva-sur-les-operations-de-banque-et-de-credit/"
+      "finalPath": "/tva-sur-les-operations-de-banque-et-de-credit/",
+      "jaccard5After": 0
     },
     {
       "slug": "directeur-financier",
@@ -2345,7 +2352,8 @@
       "guideShingles5": 2221,
       "sourceShingles5": 2308,
       "referencePath": "/directeur-financier/",
-      "finalPath": "/directeur-financier/"
+      "finalPath": "/directeur-financier/",
+      "jaccard5After": 0
     },
     {
       "slug": "retenue-a-la-source-sur-dividendes-au-maroc",
@@ -2368,7 +2376,8 @@
       "guideShingles5": 1563,
       "sourceShingles5": 1685,
       "referencePath": "/retenue-a-la-source-sur-dividendes-au-maroc/",
-      "finalPath": "/retenue-a-la-source-sur-dividendes-au-maroc/"
+      "finalPath": "/retenue-a-la-source-sur-dividendes-au-maroc/",
+      "jaccard5After": 0.0023
     },
     {
       "slug": "plus-values-cession-is-maroc",
@@ -2391,7 +2400,8 @@
       "guideShingles5": 1008,
       "sourceShingles5": 1116,
       "referencePath": "/plus-values-cession-is-maroc/",
-      "finalPath": "/plus-values-cession-is-maroc/"
+      "finalPath": "/plus-values-cession-is-maroc/",
+      "jaccard5After": 0.0006
     },
     {
       "slug": "gerant-dune-sarl-au-maroc",
@@ -2414,7 +2424,8 @@
       "guideShingles5": 1843,
       "sourceShingles5": 1964,
       "referencePath": "/gerant-dune-sarl-au-maroc/",
-      "finalPath": "/gerant-dune-sarl-au-maroc/"
+      "finalPath": "/gerant-dune-sarl-au-maroc/",
+      "jaccard5After": 0
     },
     {
       "slug": "declaration-is-maroc",
@@ -2437,7 +2448,8 @@
       "guideShingles5": 1182,
       "sourceShingles5": 1434,
       "referencePath": "/declaration-is-maroc/",
-      "finalPath": "/declaration-is-maroc/"
+      "finalPath": "/declaration-is-maroc/",
+      "jaccard5After": 0
     },
     {
       "slug": "comptabilite-quest-ce-que-cest",
@@ -2483,7 +2495,8 @@
       "guideShingles5": 5516,
       "sourceShingles5": 6113,
       "referencePath": "/charges-deductibles-i-s-au-maroc/",
-      "finalPath": "/charges-deductibles-i-s-au-maroc/"
+      "finalPath": "/charges-deductibles-i-s-au-maroc/",
+      "jaccard5After": 0.0002
     },
     {
       "slug": "smig-smag-salaire-minimum-au-maroc",
@@ -2506,7 +2519,8 @@
       "guideShingles5": 1986,
       "sourceShingles5": 2092,
       "referencePath": "/smig-smag-salaire-minimum-au-maroc/",
-      "finalPath": "/smig-smag-salaire-minimum-au-maroc/"
+      "finalPath": "/smig-smag-salaire-minimum-au-maroc/",
+      "jaccard5After": 0.0004
     },
     {
       "slug": "notes-de-frais",
@@ -2529,7 +2543,8 @@
       "guideShingles5": 1925,
       "sourceShingles5": 2331,
       "referencePath": "/notes-de-frais/",
-      "finalPath": "/notes-de-frais/"
+      "finalPath": "/notes-de-frais/",
+      "jaccard5After": 0.0007
     },
     {
       "slug": "audit-des-comptes-au-maroc",
@@ -2575,7 +2590,8 @@
       "guideShingles5": 1698,
       "sourceShingles5": 1865,
       "referencePath": "/tva-auto-entrepreneur-maroc/",
-      "finalPath": "/tva-auto-entrepreneur-maroc/"
+      "finalPath": "/tva-auto-entrepreneur-maroc/",
+      "jaccard5After": 0.0004
     },
     {
       "slug": "formes-juridiques-societes-maroc",
@@ -2598,7 +2614,8 @@
       "guideShingles5": 974,
       "sourceShingles5": 1117,
       "referencePath": "/formes-juridiques-societes-maroc/",
-      "finalPath": "/formes-juridiques-societes-maroc/"
+      "finalPath": "/formes-juridiques-societes-maroc/",
+      "jaccard5After": 0.0011
     },
     {
       "slug": "retenue-a-la-source-quels-sont-les-produits-soumis",
@@ -2621,7 +2638,8 @@
       "guideShingles5": 1683,
       "sourceShingles5": 1959,
       "referencePath": "/retenue-a-la-source-quels-sont-les-produits-soumis/",
-      "finalPath": "/retenue-a-la-source-quels-sont-les-produits-soumis/"
+      "finalPath": "/retenue-a-la-source-quels-sont-les-produits-soumis/",
+      "jaccard5After": 0.0008
     },
     {
       "slug": "loi-de-finance-2024",
@@ -2644,7 +2662,8 @@
       "guideShingles5": 2038,
       "sourceShingles5": 2167,
       "referencePath": "/loi-de-finance-2024/",
-      "finalPath": "/loi-de-finance-2024/"
+      "finalPath": "/loi-de-finance-2024/",
+      "jaccard5After": 0.0004
     },
     {
       "slug": "embaucher-premier-salarie-maroc",
@@ -2667,7 +2686,8 @@
       "guideShingles5": 860,
       "sourceShingles5": 1064,
       "referencePath": "/embaucher-premier-salarie-maroc/",
-      "finalPath": "/embaucher-premier-salarie-maroc/"
+      "finalPath": "/embaucher-premier-salarie-maroc/",
+      "jaccard5After": 0.0006
     },
     {
       "slug": "tahfiz",
