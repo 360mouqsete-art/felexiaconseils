@@ -1,5 +1,6 @@
 import {rewrittenBatch2} from './guides-rewritten-batch2.mjs';
 import {rewrittenBatch3} from './guides-rewritten-batch3.mjs';
+import {rewrittenBatch4} from './guides-rewritten-batch4.mjs';
 
 // French guides rewritten away from the imported wording.
 // Figures below are either taken from the Code du travail (articles cited) or
@@ -308,5 +309,6 @@ ${cabinet('Dites l’effectif habituel et la date d’ouverture. Le cabinet pré
     ]
   ),
   ...rewrittenBatch2,
-  ...rewrittenBatch3
+  ...rewrittenBatch3,
+  ...rewrittenBatch4
 };

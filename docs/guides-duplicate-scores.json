@@ -24,7 +24,7 @@
       "sourceShingles5": 1677,
       "referencePath": "/indemnite-de-licenciement-au-maroc/",
       "finalPath": "/indemnite-de-licenciement-au-maroc/",
-      "jaccard5After": 0.0026
+      "jaccard5After": 0.0.0026
     },
     {
       "slug": "comptabilite-analytique-mise-en-place",
@@ -71,7 +71,7 @@
       "sourceShingles5": 3759,
       "referencePath": "/responsabilite-penale-des-dirigeants-maroc/",
       "finalPath": "/responsabilite-penale-des-dirigeants-maroc/",
-      "jaccard5After": 0.0002
+      "jaccard5After": 0.0.0002
     },
     {
       "slug": "sanctions-cndp-risques-penaux-amendes",
@@ -95,7 +95,7 @@
       "sourceShingles5": 1165,
       "referencePath": "/sanctions-cndp-risques-penaux-amendes/",
       "finalPath": "/sanctions-cndp-risques-penaux-amendes/",
-      "jaccard5After": 0.0004
+      "jaccard5After": 0.0.0004
     },
     {
       "slug": "regime-suspensif-tva-maroc",
@@ -119,7 +119,7 @@
       "sourceShingles5": 1888,
       "referencePath": "/regime-suspensif-tva-maroc/",
       "finalPath": "/regime-suspensif-tva-maroc/",
-      "jaccard5After": 0.0003
+      "jaccard5After": 0.0.0003
     },
     {
       "slug": "tva-sur-les-prestations-de-service",
@@ -143,7 +143,7 @@
       "sourceShingles5": 1476,
       "referencePath": "/tva-sur-les-prestations-de-service/",
       "finalPath": "/tva-sur-les-prestations-de-service/",
-      "jaccard5After": 0
+      "jaccard5After": 0.0
     },
     {
       "slug": "tva-produits-pharmaceutiques-maroc",
@@ -167,7 +167,7 @@
       "sourceShingles5": 1017,
       "referencePath": "/tva-produits-pharmaceutiques-maroc/",
       "finalPath": "/tva-produits-pharmaceutiques-maroc/",
-      "jaccard5After": 0
+      "jaccard5After": 0.0
     },
     {
       "slug": "territorialite-de-la-tva-ce-quil-faut-retenir",
@@ -191,7 +191,7 @@
       "sourceShingles5": 2302,
       "referencePath": "/territorialite-de-la-tva-ce-quil-faut-retenir/",
       "finalPath": "/territorialite-de-la-tva-ce-quil-faut-retenir/",
-      "jaccard5After": 0.0053
+      "jaccard5After": 0.0.0053
     },
     {
       "slug": "reglement-interieur-entreprise-maroc",
@@ -215,7 +215,7 @@
       "sourceShingles5": 1060,
       "referencePath": "/reglement-interieur-entreprise-maroc/",
       "finalPath": "/reglement-interieur-entreprise-maroc/",
-      "jaccard5After": 0.0017
+      "jaccard5After": 0.0.0017
     },
     {
       "slug": "periode-essai-maroc",
@@ -239,7 +239,7 @@
       "sourceShingles5": 818,
       "referencePath": "/periode-essai-maroc/",
       "finalPath": "/periode-essai-maroc/",
-      "jaccard5After": 0.0027
+      "jaccard5After": 0.0.0027
     },
     {
       "slug": "tva-sur-les-operations-immobilieres-au-maroc",
@@ -263,7 +263,7 @@
       "sourceShingles5": 2344,
       "referencePath": "/tva-sur-les-operations-immobilieres-au-maroc/",
       "finalPath": "/tva-sur-les-operations-immobilieres-au-maroc/",
-      "jaccard5After": 0.0003
+      "jaccard5After": 0.0.0003
     },
     {
       "slug": "societe-par-actions-simplifiee-s-a-s",
@@ -287,7 +287,7 @@
       "sourceShingles5": 2846,
       "referencePath": "/societe-par-actions-simplifiee-s-a-s/",
       "finalPath": "/societe-par-actions-simplifiee-s-a-s/",
-      "jaccard5After": 0.0005
+      "jaccard5After": 0.0.0005
     },
     {
       "slug": "tva-services-numeriques-maroc",
@@ -311,7 +311,7 @@
       "sourceShingles5": 2408,
       "referencePath": "/tva-services-numeriques-maroc/",
       "finalPath": "/tva-services-numeriques-maroc/",
-      "jaccard5After": 0.0018
+      "jaccard5After": 0.0.0018
     },
     {
       "slug": "investissement-au-maroc",
@@ -335,7 +335,7 @@
       "sourceShingles5": 2406,
       "referencePath": "/investissement-au-maroc/",
       "finalPath": "/investissement-au-maroc/",
-      "jaccard5After": 0
+      "jaccard5After": 0.0
     },
     {
       "slug": "fait-generateur-exigibilite-tva-maroc",
@@ -359,7 +359,7 @@
       "sourceShingles5": 1569,
       "referencePath": "/fait-generateur-exigibilite-tva-maroc/",
       "finalPath": "/fait-generateur-exigibilite-tva-maroc/",
-      "jaccard5After": 0.0051
+      "jaccard5After": 0.0.0051
     },
     {
       "slug": "tva-agriculture-maroc",
@@ -383,7 +383,7 @@
       "sourceShingles5": 2094,
       "referencePath": "/tva-agriculture-maroc/",
       "finalPath": "/tva-agriculture-maroc/",
-      "jaccard5After": 0
+      "jaccard5After": 0.0
     },
     {
       "slug": "quelle-fiscalite-des-hotels",
@@ -407,7 +407,7 @@
       "sourceShingles5": 1532,
       "referencePath": "/quelle-fiscalite-des-hotels/",
       "finalPath": "/quelle-fiscalite-des-hotels/",
-      "jaccard5After": 0.0004
+      "jaccard5After": 0.0.0004
     },
     {
       "slug": "obligations-declaratives-tva-maroc",
@@ -431,7 +431,7 @@
       "sourceShingles5": 1678,
       "referencePath": "/obligations-declaratives-tva-maroc/",
       "finalPath": "/obligations-declaratives-tva-maroc/",
-      "jaccard5After": 0
+      "jaccard5After": 0.0
     },
     {
       "slug": "reevaluation-libre",
@@ -478,7 +478,7 @@
       "sourceShingles5": 3101,
       "referencePath": "/calcul-de-limpot-sur-les-societes/",
       "finalPath": "/calcul-de-limpot-sur-les-societes/",
-      "jaccard5After": 0.0031
+      "jaccard5After": 0.0.0031
     },
     {
       "slug": "location-immobiliere-regime-de-tva",
@@ -549,7 +549,7 @@
       "sourceShingles5": 1630,
       "referencePath": "/nantissement-fonds-commerce-maroc/",
       "finalPath": "/nantissement-fonds-commerce-maroc/",
-      "jaccard5After": 0.0008
+      "jaccard5After": 0.0.0008
     },
     {
       "slug": "calcul-impot-societes-bareme-progressif",
@@ -668,7 +668,7 @@
       "sourceShingles5": 1945,
       "referencePath": "/tva-promoteurs-immobiliers-lotisseurs-maroc/",
       "finalPath": "/tva-promoteurs-immobiliers-lotisseurs-maroc/",
-      "jaccard5After": 0.0004
+      "jaccard5After": 0.0.0004
     },
     {
       "slug": "separation-des-exercices",
@@ -809,7 +809,7 @@
       "sourceShingles5": 1448,
       "referencePath": "/fiscalite-au-maroc/",
       "finalPath": "/fiscalite-au-maroc/",
-      "jaccard5After": 0.0009
+      "jaccard5After": 0.0.0009
     },
     {
       "slug": "amortissements-comptables-maroc",
@@ -902,7 +902,8 @@
       "guideShingles5": 1788,
       "sourceShingles5": 1802,
       "referencePath": "/livraison-a-soi-meme-tva/",
-      "finalPath": "/livraison-a-soi-meme-tva/"
+      "finalPath": "/livraison-a-soi-meme-tva/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "exonerations-tva-avec-droit-deduction-article-92",
@@ -925,7 +926,8 @@
       "guideShingles5": 2793,
       "sourceShingles5": 2983,
       "referencePath": "/exonerations-tva-avec-droit-deduction-article-92/",
-      "finalPath": "/exonerations-tva-avec-droit-deduction-article-92/"
+      "finalPath": "/exonerations-tva-avec-droit-deduction-article-92/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "transfert-de-siege-social-au-maroc",
@@ -948,7 +950,8 @@
       "guideShingles5": 1959,
       "sourceShingles5": 2057,
       "referencePath": "/transfert-de-siege-social-au-maroc/",
-      "finalPath": "/transfert-de-siege-social-au-maroc/"
+      "finalPath": "/transfert-de-siege-social-au-maroc/",
+      "jaccard5After": 0.0.0019
     },
     {
       "slug": "dissolution-de-societe-sarl-au-maroc",
@@ -971,7 +974,8 @@
       "guideShingles5": 2707,
       "sourceShingles5": 2867,
       "referencePath": "/dissolution-de-societe-sarl-au-maroc/",
-      "finalPath": "/dissolution-de-societe-sarl-au-maroc/"
+      "finalPath": "/dissolution-de-societe-sarl-au-maroc/",
+      "jaccard5After": 0.0.0006
     },
     {
       "slug": "acomptes-provisionnels-dis-au-maroc",
@@ -994,7 +998,8 @@
       "guideShingles5": 1894,
       "sourceShingles5": 2033,
       "referencePath": "/acomptes-provisionnels-dis-au-maroc/",
-      "finalPath": "/acomptes-provisionnels-dis-au-maroc/"
+      "finalPath": "/acomptes-provisionnels-dis-au-maroc/",
+      "jaccard5After": 0.0.0019
     },
     {
       "slug": "audit-paie-checklist-cnss",
@@ -1017,7 +1022,8 @@
       "guideShingles5": 961,
       "sourceShingles5": 980,
       "referencePath": "/audit-paie-checklist-cnss/",
-      "finalPath": "/audit-paie-checklist-cnss/"
+      "finalPath": "/audit-paie-checklist-cnss/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "option-assujettissement-tva-article-90",
@@ -1040,7 +1046,8 @@
       "guideShingles5": 1768,
       "sourceShingles5": 1857,
       "referencePath": "/option-assujettissement-tva-article-90/",
-      "finalPath": "/option-assujettissement-tva-article-90/"
+      "finalPath": "/option-assujettissement-tva-article-90/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "rapprochement-bancaire-au-maroc-erb",
@@ -1086,7 +1093,8 @@
       "guideShingles5": 1409,
       "sourceShingles5": 1348,
       "referencePath": "/societes-civiles-au-maroc/",
-      "finalPath": "/societes-civiles-au-maroc/"
+      "finalPath": "/societes-civiles-au-maroc/",
+      "jaccard5After": 0.0.001
     },
     {
       "slug": "fiscaliste-dentreprise",
@@ -1109,7 +1117,8 @@
       "guideShingles5": 1972,
       "sourceShingles5": 1961,
       "referencePath": "/fiscaliste-dentreprise/",
-      "finalPath": "/fiscaliste-dentreprise/"
+      "finalPath": "/fiscaliste-dentreprise/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "7-principes-comptables-au-maroc",
@@ -1155,7 +1164,8 @@
       "guideShingles5": 1965,
       "sourceShingles5": 2032,
       "referencePath": "/elaborer-1-budget-au-maroc/",
-      "finalPath": "/elaborer-1-budget-au-maroc/"
+      "finalPath": "/elaborer-1-budget-au-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "tva-export-services-maroc",
@@ -1178,7 +1188,8 @@
       "guideShingles5": 1875,
       "sourceShingles5": 1804,
       "referencePath": "/tva-export-services-maroc/",
-      "finalPath": "/tva-export-services-maroc/"
+      "finalPath": "/tva-export-services-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "recruter-un-salarie-etranger",
@@ -1201,7 +1212,8 @@
       "guideShingles5": 2121,
       "sourceShingles5": 2317,
       "referencePath": "/recruter-un-salarie-etranger/",
-      "finalPath": "/recruter-un-salarie-etranger/"
+      "finalPath": "/recruter-un-salarie-etranger/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "audit-social",
@@ -1224,7 +1236,8 @@
       "guideShingles5": 1497,
       "sourceShingles5": 1483,
       "referencePath": "/audit-social/",
-      "finalPath": "/audit-social/"
+      "finalPath": "/audit-social/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "cloture-comptable-annuelle-maroc",
@@ -1270,7 +1283,8 @@
       "guideShingles5": 1194,
       "sourceShingles5": 1277,
       "referencePath": "/regime-fiscal-startups-pme-maroc/",
-      "finalPath": "/regime-fiscal-startups-pme-maroc/"
+      "finalPath": "/regime-fiscal-startups-pme-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "assemblee-generale-ordinaire-annuelle-sa",
@@ -1293,7 +1307,8 @@
       "guideShingles5": 2386,
       "sourceShingles5": 2469,
       "referencePath": "/assemblee-generale-ordinaire-annuelle-sa/",
-      "finalPath": "/assemblee-generale-ordinaire-annuelle-sa/"
+      "finalPath": "/assemblee-generale-ordinaire-annuelle-sa/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "nearshoring-strategies-externalisation",
@@ -1316,7 +1331,8 @@
       "guideShingles5": 1703,
       "sourceShingles5": 1818,
       "referencePath": "/nearshoring-strategies-externalisation/",
-      "finalPath": "/nearshoring-strategies-externalisation/"
+      "finalPath": "/nearshoring-strategies-externalisation/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "sanctions-penalites-tva-maroc",
@@ -1339,7 +1355,8 @@
       "guideShingles5": 2021,
       "sourceShingles5": 2158,
       "referencePath": "/sanctions-penalites-tva-maroc/",
-      "finalPath": "/sanctions-penalites-tva-maroc/"
+      "finalPath": "/sanctions-penalites-tva-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "audit-fiscal-au-maroc",
@@ -1362,7 +1379,8 @@
       "guideShingles5": 1346,
       "sourceShingles5": 1377,
       "referencePath": "/audit-fiscal-au-maroc/",
-      "finalPath": "/audit-fiscal-au-maroc/"
+      "finalPath": "/audit-fiscal-au-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "etat-explicatif-de-lorigine-du-deficit",
@@ -1385,7 +1403,8 @@
       "guideShingles5": 1394,
       "sourceShingles5": 1383,
       "referencePath": "/etat-explicatif-de-lorigine-du-deficit/",
-      "finalPath": "/etat-explicatif-de-lorigine-du-deficit/"
+      "finalPath": "/etat-explicatif-de-lorigine-du-deficit/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "etats-synthese-maroc",
@@ -1431,7 +1450,8 @@
       "guideShingles5": 1883,
       "sourceShingles5": 2027,
       "referencePath": "/detaxe-taxe-free-au-maroc/",
-      "finalPath": "/detaxe-taxe-free-au-maroc/"
+      "finalPath": "/detaxe-taxe-free-au-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "controleur-gestion-maroc",
