@@ -1,6 +1,6 @@
 # Guides français et similarité textuelle
 
-Mesure du 2026-12-15, mise à jour après le second lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
+Mesure du 2026-12-15, mise à jour après le troisième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
 
 ## Méthode
 
@@ -24,14 +24,14 @@ Une réécriture n’est retirée du noindex que si son score repasse **sous 0,1
 | Guides publiés avec un score fiable | 249 |
 | Guides publiés à 0,20 ou plus, avant réécriture | 229 |
 | Dont score d’au moins 0,80 avant réécriture | 49 |
-| Réécrits, score sous 0,10, noindex retiré | 18 |
-| Encore en noindex, follow, hors sitemap | 211 |
+| Réécrits, score sous 0,10, noindex retiré | 28 |
+| Encore en noindex, follow, hors sitemap | 201 |
 
 Les pages non publiées ne reçoivent pas de balise nouvelle : elles ne sont déjà plus servies. Les lignes marquées `arabic-page-not-scored-as-french` ou `thin-french-extract` ne prouvent pas qu’un guide est original.
 
 ## Réécritures
 
-Dix-huit guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ».
+Vingt-huit guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société anonyme, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot n’ont pas de page anglaise ni arabe.
 
 | Guide | Avant | Après |
 |---|---:|---:|
@@ -53,10 +53,20 @@ Dix-huit guides ont été réécrits en français : autre plan, cas à Marrakech
 | `quelle-fiscalite-des-hotels` | 0.8950 | 0.0004 |
 | `obligations-declaratives-tva-maroc` | 0.8947 | 0.0000 |
 | `calcul-de-limpot-sur-les-societes` | 0.8879 | 0.0031 |
+| `location-immobiliere-regime-de-tva` | 0.8839 | 0.0000 |
+| `nantissement-fonds-commerce-maroc` | 0.8818 | 0.0008 |
+| `tva-finance-participative-maroc` | 0.8798 | 0.0000 |
+| `creation-entreprise-maroc` | 0.8792 | 0.0000 |
+| `consultant-fiscal` | 0.8749 | 0.0000 |
+| `tva-promoteurs-immobiliers-lotisseurs-maroc` | 0.8741 | 0.0004 |
+| `transformation-sarl-en-sa` | 0.8675 | 0.0000 |
+| `franchise-au-maroc` | 0.8653 | 0.0000 |
+| `fiscalite-au-maroc` | 0.8613 | 0.0009 |
+| `charte-investissement-maroc-2023` | 0.8508 | 0.0000 |
 
 ## Encore au-dessus du seuil
 
-**211 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
+**201 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
 
 Guides publiés entre 0,10 et 0,20, laissés indexables :
 

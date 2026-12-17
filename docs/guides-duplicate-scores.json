@@ -501,7 +501,8 @@
       "guideShingles5": 2260,
       "sourceShingles5": 2365,
       "referencePath": "/location-immobiliere-regime-de-tva/",
-      "finalPath": "/location-immobiliere-regime-de-tva/"
+      "finalPath": "/location-immobiliere-regime-de-tva/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "logiciel-de-comptabilite-que-choisir",
@@ -547,7 +548,8 @@
       "guideShingles5": 1601,
       "sourceShingles5": 1630,
       "referencePath": "/nantissement-fonds-commerce-maroc/",
-      "finalPath": "/nantissement-fonds-commerce-maroc/"
+      "finalPath": "/nantissement-fonds-commerce-maroc/",
+      "jaccard5After": 0.0008
     },
     {
       "slug": "calcul-impot-societes-bareme-progressif",
@@ -593,7 +595,8 @@
       "guideShingles5": 1798,
       "sourceShingles5": 1845,
       "referencePath": "/tva-finance-participative-maroc/",
-      "finalPath": "/tva-finance-participative-maroc/"
+      "finalPath": "/tva-finance-participative-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "creation-entreprise-maroc",
@@ -616,7 +619,8 @@
       "guideShingles5": 4256,
       "sourceShingles5": 4345,
       "referencePath": "/creation-entreprise-maroc/",
-      "finalPath": "/creation-entreprise-maroc/"
+      "finalPath": "/creation-entreprise-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "consultant-fiscal",
@@ -639,7 +643,8 @@
       "guideShingles5": 1605,
       "sourceShingles5": 1586,
       "referencePath": "/consultant-fiscal/",
-      "finalPath": "/consultant-fiscal/"
+      "finalPath": "/consultant-fiscal/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "tva-promoteurs-immobiliers-lotisseurs-maroc",
@@ -662,7 +667,8 @@
       "guideShingles5": 1865,
       "sourceShingles5": 1945,
       "referencePath": "/tva-promoteurs-immobiliers-lotisseurs-maroc/",
-      "finalPath": "/tva-promoteurs-immobiliers-lotisseurs-maroc/"
+      "finalPath": "/tva-promoteurs-immobiliers-lotisseurs-maroc/",
+      "jaccard5After": 0.0004
     },
     {
       "slug": "separation-des-exercices",
@@ -731,7 +737,8 @@
       "guideShingles5": 1185,
       "sourceShingles5": 1239,
       "referencePath": "/transformation-sarl-en-sa/",
-      "finalPath": "/transformation-sarl-en-sa/"
+      "finalPath": "/transformation-sarl-en-sa/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "franchise-au-maroc",
@@ -754,7 +761,8 @@
       "guideShingles5": 1587,
       "sourceShingles5": 1612,
       "referencePath": "/franchise-au-maroc/",
-      "finalPath": "/franchise-au-maroc/"
+      "finalPath": "/franchise-au-maroc/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "plan-comptable-maroc-pdf",
@@ -800,7 +808,8 @@
       "guideShingles5": 1396,
       "sourceShingles5": 1448,
       "referencePath": "/fiscalite-au-maroc/",
-      "finalPath": "/fiscalite-au-maroc/"
+      "finalPath": "/fiscalite-au-maroc/",
+      "jaccard5After": 0.0009
     },
     {
       "slug": "amortissements-comptables-maroc",
@@ -869,7 +878,8 @@
       "guideShingles5": 2149,
       "sourceShingles5": 2328,
       "referencePath": "/charte-investissement-maroc-2023/",
-      "finalPath": "/charte-investissement-maroc-2023/"
+      "finalPath": "/charte-investissement-maroc-2023/",
+      "jaccard5After": 0.0
     },
     {
       "slug": "livraison-a-soi-meme-tva",
