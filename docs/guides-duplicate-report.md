@@ -1,6 +1,6 @@
 # Guides français et similarité textuelle
 
-Mesure du 2026-12-15, mise à jour après le sixième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
+Mesure du 2026-12-15, mise à jour après le septième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
 
 ## Méthode
 
@@ -24,14 +24,14 @@ Une réécriture n’est retirée du noindex que si son score repasse **sous 0,1
 | Guides publiés avec un score fiable | 249 |
 | Guides publiés à 0,20 ou plus, avant réécriture | 229 |
 | Dont score d’au moins 0,80 avant réécriture | 49 |
-| Réécrits, score sous 0,10, noindex retiré | 88 |
-| Encore en noindex, follow, hors sitemap | 141 |
+| Réécrits, score sous 0,10, noindex retiré | 108 |
+| Encore en noindex, follow, hors sitemap | 121 |
 
 Les pages non publiées ne reçoivent pas de balise nouvelle : elles ne sont déjà plus servies. Les lignes marquées `arabic-page-not-scored-as-french` ou `thin-french-extract` ne prouvent pas qu’un guide est original.
 
 ## Réécritures
 
-Quatre-vingt-huit guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme, la majorité des trois quarts des parts pour modifier les statuts d’une SARL, le délai de six mois pour l’assemblée annuelle d’une société anonyme, le seuil de 183 jours de présence pour une personne sans foyer permanent, le délai de huit jours pour entendre le salarié et les quarante-huit heures pour notifier une rupture pour faute grave, le délai ordinaire de trois mois après la clôture pour déposer le résultat d’une société, et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société à responsabilité limitée, de la loi sur la société anonyme, du code des impôts, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot et les vingt guides des quatrième, cinquième et sixième lots n’ont pas de page anglaise ni arabe.
+Cent huit guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme, l’absence de plancher chiffré pour le capital d’une SARL, la majorité des trois quarts des parts pour modifier les statuts d’une SARL, le délai de six mois pour l’assemblée annuelle d’une société anonyme, le seuil de 183 jours de présence pour une personne sans foyer permanent, le délai de huit jours pour entendre le salarié et les quarante-huit heures pour notifier une rupture pour faute grave, le délai ordinaire de trois mois après la clôture pour déposer le résultat d’une société, et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société à responsabilité limitée, de la loi sur la société anonyme, du code des impôts, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot et les vingt guides des quatrième, cinquième, sixième et septième lots n’ont pas de page anglaise ni arabe.
 
 | Guide | Avant | Après |
 |---|---:|---:|
@@ -123,10 +123,30 @@ Quatre-vingt-huit guides ont été réécrits en français : autre plan, cas à 
 | `retenue-a-la-source-quels-sont-les-produits-soumis` | 0.6753 | 0.0008 |
 | `loi-de-finance-2024` | 0.6746 | 0.0004 |
 | `embaucher-premier-salarie-maroc` | 0.6687 | 0.0006 |
+| `tahfiz` | 0.6684 | 0.0000 |
+| `fusion-et-acquisition-maroc` | 0.6661 | 0.0000 |
+| `comment-determiner-valeur-entreprise` | 0.6659 | 0.0000 |
+| `tva-au-maroc` | 0.6637 | 0.0000 |
+| `deductions-tva-maroc` | 0.6623 | 0.0000 |
+| `territorialite-de-l-is` | 0.6548 | 0.0000 |
+| `revenus-capitaux-mobiliers-maroc` | 0.6548 | 0.0000 |
+| `is-societes-etrangeres-maroc` | 0.6531 | 0.0000 |
+| `regime-fiscal-des-cooperatives` | 0.6530 | 0.0000 |
+| `credit-impot-double-imposition` | 0.6459 | 0.0000 |
+| `professions-liberales-ir-is-maroc` | 0.6420 | 0.0000 |
+| `comment-rediger-un-business-plan` | 0.6410 | 0.0000 |
+| `auto-entrepreneur-vers-sarl` | 0.6388 | 0.0000 |
+| `reduction-capital-maroc` | 0.6380 | 0.0000 |
+| `sanctions-penalites-cnss-maroc` | 0.6310 | 0.0000 |
+| `externalisation-paie-maroc-guide-2026` | 0.6310 | 0.0000 |
+| `prix-de-transfert-au-maroc` | 0.6256 | 0.0000 |
+| `charges-dexploitation` | 0.6247 | 0.0000 |
+| `fiscalite-redevances-international` | 0.6228 | 0.0000 |
+| `associations-fiscalite-is` | 0.6159 | 0.0000 |
 
 ## Encore au-dessus du seuil
 
-**141 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
+**121 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
 
 Guides publiés entre 0,10 et 0,20, laissés indexables :
 
