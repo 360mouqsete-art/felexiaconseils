@@ -13,6 +13,8 @@ import {scrubAccountingText} from './accounting-language.mjs';
 import {authorPerson, guideAuthorBox} from './guide-author.mjs';
 import {diagnosticCallLink} from './diagnostic-call.mjs';
 import {guidePriceBlock, guidePriceEnd} from './formation-prices.mjs';
+import {nearDuplicateSlugs} from './near-duplicate-guides.mjs';
+import {rewrittenGuides} from './guides-rewritten.mjs';
 
 // Extend the existing, already localised Guides templates at build time. Only
 // catalogue summaries reach the browser; article bodies remain static HTML.
@@ -165,6 +167,8 @@ function updateMetadata($, guide, lang, pages, knownPaths, {imported = false} = 
   if (faq.length) graph.push({'@type':'FAQPage','@id':canonical + '#faq',mainEntity:faq.map(item => ({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))});
   $('script[type="application/ld+json"]').remove();
   $('head').append(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g, '\\u003c')}</script>`);
+  $('meta[name="robots"]').remove();
+  if (lang === 'fr' && !guide.rewritten && nearDuplicateSlugs.has(guide.slug)) $('head').append('<meta name="robots" content="noindex,follow">');
   $('a[data-share-guide]').each((_, e) => {
     const network = $(e).attr('data-share-guide');
     const share = new URL(network === 'linkedin' ? 'https://www.linkedin.com/sharing/share-offsite/' : network === 'x' ? 'https://x.com/intent/tweet' : 'https://www.facebook.com/sharer/sharer.php');
@@ -322,6 +326,12 @@ function renderThemePages(pages) {
   }
 }
 
+function applyRewrite(guide) {
+  const rewrite = rewrittenGuides[guide.slug];
+  if (!rewrite) return guide;
+  return {...guide, title:rewrite.title, excerpt:rewrite.excerpt, metaTitle:rewrite.metaTitle, metaDescription:rewrite.metaDescription, seoTitle:rewrite.seoTitle, html:rewrite.html, faq:rewrite.faq, authors:[], sourceUrl:'', sourceArticles:[], rewritten:true, modifiedDate:'2026-12-15'};
+}
+
 export function renderGuidesSite(pages) {
   const retiredGuideSlugs = [...withdrawnGuideSlugs, ...Object.keys(duplicateGuideRedirects), ...commercialGuideSlugs];
   for (const lang of ['fr','en','ar']) for (const slug of [...unpublishedAccountingSlugs, ...retiredGuideSlugs]) delete pages[articleFile(slug, lang)];
@@ -342,14 +352,18 @@ export function renderGuidesSite(pages) {
     const slug = publishedSlugFor(item.slug);
     const previous = catalogues.fr.find(guide => guide.slug === slug);
     if (previous) {
-      previous.html = [previous.html,`<div data-imported-editorial data-source-url="${esc(item.sourceUrl)}">${scrubAccountingText(item.html)}</div>`].filter(Boolean).join('\n');
-      previous.faq = [...previous.faq || [],...(item.faq || []).map(entry => ({...entry, question:scrubAccountingText(entry.question), answer:scrubAccountingText(entry.answer)}))];
-      previous.sourceArticles = [...previous.sourceArticles || [],...item.sourceArticles || [item.sourceUrl]];
+      if (rewrittenGuides[slug]) {
+        Object.assign(previous, applyRewrite({...previous, slug}));
+      } else {
+        previous.html = [previous.html,`<div data-imported-editorial data-source-url="${esc(item.sourceUrl)}">${scrubAccountingText(item.html)}</div>`].filter(Boolean).join('\n');
+        previous.faq = [...previous.faq || [],...(item.faq || []).map(entry => ({...entry, question:scrubAccountingText(entry.question), answer:scrubAccountingText(entry.answer)}))];
+        previous.sourceArticles = [...previous.sourceArticles || [],...item.sourceArticles || [item.sourceUrl]];
+      }
     } else {
       const sourceCategory = Array.isArray(item.category) ? item.category[0] : item.category;
       const baseCover = coverFor(item.slug, item.title, covers);
       const cover = slug === item.slug ? baseCover : {...baseCover, src:`/images/guides/${slug}.webp`, smallSrc:`/images/guides/${slug}-640.webp`, alt:scrubAccountingText(baseCover.alt)};
-      const guide = {...item, slug, title:scrubAccountingText(item.title), excerpt:scrubAccountingText(item.excerpt), metaTitle:scrubAccountingText(item.metaTitle || item.title), metaDescription:scrubAccountingText(item.metaDescription || item.excerpt), html:scrubAccountingText(item.html), category:categoryNames[sourceCategory] || sourceCategory, cover};
+      const guide = applyRewrite({...item, slug, title:scrubAccountingText(item.title), excerpt:scrubAccountingText(item.excerpt), metaTitle:scrubAccountingText(item.metaTitle || item.title), metaDescription:scrubAccountingText(item.metaDescription || item.excerpt), html:scrubAccountingText(item.html), category:categoryNames[sourceCategory] || sourceCategory, cover});
       catalogues.fr.push(guide);
       // Reserve all routes before generating hreflang and language controls.
       pages[articleFile(slug)] = template;

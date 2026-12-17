@@ -1,0 +1,35 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {load} from 'cheerio';
+import {nearDuplicateSlugs} from '../src/near-duplicate-guides.mjs';
+import {rewrittenGuides} from '../src/guides-rewritten.mjs';
+
+const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
+const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
+
+test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
+  const slug = 'location-immobiliere-regime-de-tva';
+  assert.equal(nearDuplicateSlugs.has(slug), true);
+  const $ = page(slug);
+  assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');
+  assert.equal($('main h1').text().trim().length > 0, true);
+  assert.equal(sitemap().includes(`/fr/guides/${slug}/`), false);
+});
+
+test('rewritten guides are indexable again and no longer track the source wording', () => {
+  const sitemapXml = sitemap();
+  for (const slug of Object.keys(rewrittenGuides)) {
+    assert.equal(nearDuplicateSlugs.has(slug), false, slug);
+    const $ = page(slug);
+    assert.equal($('meta[name="robots"]').length, 0, slug);
+    assert.equal(sitemapXml.includes(`/fr/guides/${slug}/`), true, slug);
+    const prose = $('main .prose-lg').text();
+    assert.match(prose, /Téléphone\/WhatsApp : 06 61 40 03 52/);
+    assert.match(prose, /expérience depuis 2013/);
+    assert.equal(/2022|2009/.test(prose), false, slug);
+    assert.equal(/https?:\/\//i.test(prose), false, slug);
+    assert.equal(/05\s*25\s*41\s*05\s*83/.test(prose), false, slug);
+    assert.equal($('main h1').text().trim(), rewrittenGuides[slug].title, slug);
+  }
+});
