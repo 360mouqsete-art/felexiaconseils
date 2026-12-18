@@ -3329,7 +3329,8 @@
       "guideShingles5": 2085,
       "sourceShingles5": 2419,
       "referencePath": "/operations-en-monnaies-etrangeres/",
-      "finalPath": "/operations-en-monnaies-etrangeres/"
+      "finalPath": "/operations-en-monnaies-etrangeres/",
+      "jaccard5After": 0
     },
     {
       "slug": "reporting-financier-au-maroc",
