@@ -110,7 +110,6 @@ export const nearDuplicateSlugs = new Set([
   'retenue-a-la-source-sur-prestation-de-service-etrangers-au-maroc',
   'retenue-source-tva-maroc',
   'sasu-maroc',
-  'simpl-is-ir-tva',
   'simulateur-salaire-net-et-brut',
   'societe-anonyme-au-maroc',
   'societes-transparentes-immobilieres',

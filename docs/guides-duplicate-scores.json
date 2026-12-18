@@ -3305,7 +3305,8 @@
       "guideShingles5": 1688,
       "sourceShingles5": 1802,
       "referencePath": "/simpl-is-ir-tva/",
-      "finalPath": "/simpl-is-ir-tva/"
+      "finalPath": "/simpl-is-ir-tva/",
+      "jaccard5After": 0
     },
     {
       "slug": "operations-en-monnaies-etrangeres",
