@@ -8,7 +8,6 @@ export const nearDuplicateSlugs = new Set([
   'auto-entrepreneur-ir-regime-fiscal-maroc',
   'avoirs-etrangers-comprendre-les-dispositions-de-ligoc',
   'base-imposable-tva-maroc',
-  'brevet-dinvention-propriete-intellectuelle',
   'calendrier-fiscal-maroc-2026',
   'casablanca-finance-city-cfc',
   'cessation-temporaire-dactivite-cadre-legal',
