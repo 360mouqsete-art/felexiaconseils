@@ -3400,7 +3400,8 @@
       "guideShingles5": 1500,
       "sourceShingles5": 1651,
       "referencePath": "/sasu-maroc/",
-      "finalPath": "/sasu-maroc/"
+      "finalPath": "/sasu-maroc/",
+      "jaccard5After": 0
     },
     {
       "slug": "ompic-au-maroc",
