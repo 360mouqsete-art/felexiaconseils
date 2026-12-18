@@ -3376,7 +3376,8 @@
       "guideShingles5": 1266,
       "sourceShingles5": 1418,
       "referencePath": "/brevet-dinvention-propriete-intellectuelle/",
-      "finalPath": "/brevet-dinvention-propriete-intellectuelle/"
+      "finalPath": "/brevet-dinvention-propriete-intellectuelle/",
+      "jaccard5After": 0
     },
     {
       "slug": "sasu-maroc",
