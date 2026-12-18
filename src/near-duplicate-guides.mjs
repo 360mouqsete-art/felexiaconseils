@@ -92,7 +92,6 @@ export const nearDuplicateSlugs = new Set([
   'offshoring-de-services-au-maroc',
   'ompic-au-maroc',
   'operateur-categorise-office-changes-maroc',
-  'operations-en-monnaies-etrangeres',
   'pacte-associes-maroc',
   'periode-dessai',
   'plus-values-internationales',

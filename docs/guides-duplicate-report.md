@@ -1,6 +1,6 @@
 # Guides français et similarité textuelle
 
-Mesure du 2026-12-15, mise à jour après le huitième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
+Mesure du 2026-12-15, mise à jour après le neuvième lot de réécritures. Chaque guide français a été rapproché, quand un article de référence existait, du texte déjà apparié. Le corps comparé exclut le menu, le pied de page et l’encadré d’auteur.
 
 ## Méthode
 
@@ -24,14 +24,14 @@ Une réécriture n’est retirée du noindex que si son score repasse **sous 0,1
 | Guides publiés avec un score fiable | 249 |
 | Guides publiés à 0,20 ou plus, avant réécriture | 229 |
 | Dont score d’au moins 0,80 avant réécriture | 49 |
-| Réécrits, score sous 0,10, noindex retiré | 109 |
-| Encore en noindex, follow, hors sitemap | 120 |
+| Réécrits, score sous 0,10, noindex retiré | 110 |
+| Encore en noindex, follow, hors sitemap | 119 |
 
 Les pages non publiées ne reçoivent pas de balise nouvelle : elles ne sont déjà plus servies. Les lignes marquées `arabic-page-not-scored-as-french` ou `thin-french-extract` ne prouvent pas qu’un guide est original.
 
 ## Réécritures
 
-Cent neuf guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme, l’absence de plancher chiffré pour le capital d’une SARL, la majorité des trois quarts des parts pour modifier les statuts d’une SARL, le délai de six mois pour l’assemblée annuelle d’une société anonyme, le seuil de 183 jours de présence pour une personne sans foyer permanent, le délai de huit jours pour entendre le salarié et les quarante-huit heures pour notifier une rupture pour faute grave, le délai ordinaire de trois mois après la clôture pour déposer le résultat d’une société, et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société à responsabilité limitée, de la loi sur la société anonyme, du code des impôts, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot et les vingt guides des quatrième, cinquième, sixième et septième lots n’ont pas de page anglaise ni arabe. Le guide du huitième lot, `simpl-is-ir-tva`, n’en a pas non plus.
+Cent dix guides ont été réécrits en français : autre plan, cas à Marrakech, SARL ou SARL AU, auto-entrepreneur, investisseurs MRE, fiscalité, CNSS ou domiciliation selon le sujet, étapes et questions. Les taux qui bougent ne sont pas recopiés. Les durées de la période d’essai, le plancher de capital de la société anonyme, l’absence de plancher chiffré pour le capital d’une SARL, la majorité des trois quarts des parts pour modifier les statuts d’une SARL, le délai de six mois pour l’assemblée annuelle d’une société anonyme, le seuil de 183 jours de présence pour une personne sans foyer permanent, le délai de huit jours pour entendre le salarié et les quarante-huit heures pour notifier une rupture pour faute grave, le délai ordinaire de trois mois après la clôture pour déposer le résultat d’une société, et les taux d’impôt sur les sociétés repris ici sont ceux du Code du travail, de la loi sur la société à responsabilité limitée, de la loi sur la société anonyme, du code des impôts, ou ceux déjà indiqués par l’administration fiscale dans le site. Aucun autre cabinet n’est nommé. Le contact dans le corps est « Téléphone/WhatsApp : 06 61 40 03 52 ». L’ancienneté est « expérience depuis 2013 ». Les dix guides du troisième lot et les vingt guides des quatrième, cinquième, sixième et septième lots n’ont pas de page anglaise ni arabe. Le guide du huitième lot, `simpl-is-ir-tva`, n’en a pas non plus. Le guide du neuvième lot, `operations-en-monnaies-etrangeres`, non plus.
 
 | Guide | Avant | Après |
 |---|---:|---:|
@@ -144,10 +144,11 @@ Cent neuf guides ont été réécrits en français : autre plan, cas à Marrakec
 | `fiscalite-redevances-international` | 0.6228 | 0.0000 |
 | `associations-fiscalite-is` | 0.6159 | 0.0000 |
 | `simpl-is-ir-tva` | 0.6076 | 0.0000 |
+| `operations-en-monnaies-etrangeres` | 0.6068 | 0.0000 |
 
 ## Encore au-dessus du seuil
 
-**120 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
+**119 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
 
 Guides publiés entre 0,10 et 0,20, laissés indexables :
 
