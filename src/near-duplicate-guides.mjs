@@ -89,7 +89,6 @@ export const nearDuplicateSlugs = new Set([
   'modele-j-au-maroc',
   'mre-impots-double-imposition',
   'offshoring-de-services-au-maroc',
-  'ompic-au-maroc',
   'operateur-categorise-office-changes-maroc',
   'pacte-associes-maroc',
   'periode-dessai',

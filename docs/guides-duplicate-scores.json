@@ -3424,7 +3424,8 @@
       "guideShingles5": 1202,
       "sourceShingles5": 1296,
       "referencePath": "/ompic-au-maroc/",
-      "finalPath": "/ompic-au-maroc/"
+      "finalPath": "/ompic-au-maroc/",
+      "jaccard5After": 0
     },
     {
       "slug": "convention-fiscale-maroc-france",
