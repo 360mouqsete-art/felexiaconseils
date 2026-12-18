@@ -29,7 +29,6 @@ export const nearDuplicateSlugs = new Set([
   'controle-fiscal-maroc-checklist-preparation',
   'convention-fiscale-maroc-eau',
   'convention-fiscale-maroc-espagne-double-imposition',
-  'convention-fiscale-maroc-france',
   'conventions-collectives-maroc',
   'conventions-fiscales-maroc-afrique',
   'conventions-reglementees-ce-quil-faut-savoir',
