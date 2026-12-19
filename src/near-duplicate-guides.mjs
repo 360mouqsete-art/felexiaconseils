@@ -99,7 +99,6 @@ export const nearDuplicateSlugs = new Set([
   'retenue-source-tva-maroc',
   'simulateur-salaire-net-et-brut',
   'societe-anonyme-au-maroc',
-  'societes-transparentes-immobilieres',
   'statut-commercant-maroc',
   'stock-options-actions-gratuites-maroc',
   'succursale-dune-societe-etrangere',
