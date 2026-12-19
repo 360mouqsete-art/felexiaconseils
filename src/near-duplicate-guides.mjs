@@ -107,7 +107,6 @@ export const nearDuplicateSlugs = new Set([
   'stock-options-actions-gratuites-maroc',
   'succursale-dune-societe-etrangere',
   'taxe-de-services-communaux-tsc',
-  'taxe-habitation-maroc',
   'taxe-professionnelle-au-maroc',
   'transferts-courants-change-maroc',
   'tva-maroc-arbre-decision-cas-pratiques',
