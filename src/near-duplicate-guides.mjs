@@ -17,7 +17,6 @@ export const nearDuplicateSlugs = new Set([
   'cheque-maroc',
   'cndp-loi-09-08-protection-donnees-personnelles-maroc',
   'commerce-electronique-change-maroc',
-  'commissariat-a-la-transformation',
   'comparatif-logiciels-paie-maroc',
   'comptes-devises-maroc',
   'conge-maternite-maroc',
