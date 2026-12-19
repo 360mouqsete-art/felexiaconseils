@@ -112,7 +112,6 @@ export const nearDuplicateSlugs = new Set([
   'taxe-de-services-communaux-tsc',
   'taxe-habitation-maroc',
   'taxe-professionnelle-au-maroc',
-  'taxe-sur-la-valeur-ajoutee-tva-au-maroc',
   'transferts-courants-change-maroc',
   'tva-maroc-arbre-decision-cas-pratiques',
 ]);
