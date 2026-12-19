@@ -11,6 +11,7 @@ import {rewrittenBatch11} from './guides-rewritten-batch11.mjs';
 import {rewrittenBatch12} from './guides-rewritten-batch12.mjs';
 import {rewrittenBatch13} from './guides-rewritten-batch13.mjs';
 import {rewrittenBatch14} from './guides-rewritten-batch14.mjs';
+import {rewrittenBatch15} from './guides-rewritten-batch15.mjs';
 
 // French guides rewritten away from the imported wording.
 // Figures below are either taken from the Code du travail (articles cited) or
@@ -330,5 +331,6 @@ ${cabinet('Dites l’effectif habituel et la date d’ouverture. Le cabinet pré
   ...rewrittenBatch11,
   ...rewrittenBatch12,
   ...rewrittenBatch13,
-  ...rewrittenBatch14
+  ...rewrittenBatch14,
+  ...rewrittenBatch15
 };

@@ -79,7 +79,6 @@ export const nearDuplicateSlugs = new Set([
   'ir-mre-maroc',
   'ir-professionnel-maroc',
   'ir-salarial-bareme-2026-maroc',
-  'is-deficits-reportables',
   'licenciement-pour-faute-grave',
   'loi-09-08-entreprises-etrangeres-maroc',
   'loi-de-finances-2025-au-maroc',
