@@ -54,7 +54,6 @@ export const nearDuplicateSlugs = new Set([
   'expertise-judiciaire-au-maroc',
   'export-au-maroc',
   'financements-exterieurs-change-maroc',
-  'fiscalite-de-lindemnite-de-licenciement-au-maroc',
   'fiscalite-dividendes-international',
   'fiscalite-interets-international',
   'fiscalite-salaires-expatries',
