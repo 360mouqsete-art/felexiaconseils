@@ -63,7 +63,6 @@ export const nearDuplicateSlugs = new Set([
   'gie-au-maroc-groupements-dinterets-economiques',
   'guide-damancom-cnss-maroc',
   'holding-au-maroc',
-  'holding-maroc-fiscalite-complete',
   'identifiant-fiscal-au-maroc',
   'igoc-statuts-change',
   'igoc-transfert-dividendes',
