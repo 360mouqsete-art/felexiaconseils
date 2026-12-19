@@ -84,7 +84,6 @@ export const nearDuplicateSlugs = new Set([
   'offshoring-de-services-au-maroc',
   'operateur-categorise-office-changes-maroc',
   'pacte-associes-maroc',
-  'periode-dessai',
   'plus-values-internationales',
   'preavis-rupture-contrat-maroc',
   'profit-cession-valeurs-mobilieres-maroc',
