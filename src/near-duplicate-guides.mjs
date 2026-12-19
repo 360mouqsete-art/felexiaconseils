@@ -64,7 +64,6 @@ export const nearDuplicateSlugs = new Set([
   'gerance-libre-location-gerance-maroc',
   'gie-au-maroc-groupements-dinterets-economiques',
   'guide-damancom-cnss-maroc',
-  'heures-supplementaires-maroc',
   'holding-au-maroc',
   'holding-maroc-fiscalite-complete',
   'identifiant-fiscal-au-maroc',
