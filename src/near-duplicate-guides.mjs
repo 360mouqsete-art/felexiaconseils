@@ -28,7 +28,6 @@ export const nearDuplicateSlugs = new Set([
   'convention-fiscale-maroc-eau',
   'convention-fiscale-maroc-espagne-double-imposition',
   'conventions-collectives-maroc',
-  'conventions-fiscales-maroc-afrique',
   'conventions-reglementees-ce-quil-faut-savoir',
   'cotisations-cnss-maroc-2026',
   'cout-creation-sarl-maroc-2026',
