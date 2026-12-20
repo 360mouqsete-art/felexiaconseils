@@ -9,7 +9,7 @@ export const commercialPageSlug = 'creation-societe-marrakech';
 
 // Guides that competed for the same Marrakech formation queries.
 // They are removed from the site and redirected to the commercial page.
-export const commercialGuideSlugs = ['creer-une-societe-a-marrakech', 'creation-sarl-marrakech'];
+export const commercialGuideSlugs = ['creation-sarl-marrakech'];
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
