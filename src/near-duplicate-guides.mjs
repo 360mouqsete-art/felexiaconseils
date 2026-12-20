@@ -73,7 +73,6 @@ export const nearDuplicateSlugs = new Set([
   'ir-salarial-bareme-2026-maroc',
   'licenciement-pour-faute-grave',
   'loi-09-08-entreprises-etrangeres-maroc',
-  'loi-de-finances-2025-au-maroc',
   'loi-de-finances-2026-au-maroc',
   'modele-j-au-maroc',
   'mre-impots-double-imposition',
