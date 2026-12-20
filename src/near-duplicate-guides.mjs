@@ -83,7 +83,6 @@ export const nearDuplicateSlugs = new Set([
   'preavis-rupture-contrat-maroc',
   'profit-cession-valeurs-mobilieres-maroc',
   'profit-foncier-cession-immobiliere-maroc',
-  'programme-intilaka',
   'reformes-fiscales-maroc-2020-2026-chronologie',
   'reglementation-changes-maroc',
   'representants-personnel-maroc',
