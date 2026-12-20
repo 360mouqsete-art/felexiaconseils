@@ -48,7 +48,6 @@ export const nearDuplicateSlugs = new Set([
   'exonerations-tva-sans-droit-deduction-article-91',
   'export-au-maroc',
   'financements-exterieurs-change-maroc',
-  'fiscalite-dividendes-international',
   'fiscalite-interets-international',
   'fiscalite-salaires-expatries',
   'formalites-juridiques-au-maroc',
