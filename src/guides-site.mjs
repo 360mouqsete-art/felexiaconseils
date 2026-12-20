@@ -329,7 +329,7 @@ function renderThemePages(pages) {
 function applyRewrite(guide) {
   const rewrite = rewrittenGuides[guide.slug];
   if (!rewrite) return guide;
-  return {...guide, title:rewrite.title, excerpt:rewrite.excerpt, metaTitle:rewrite.metaTitle, metaDescription:rewrite.metaDescription, seoTitle:rewrite.seoTitle, html:rewrite.html, faq:rewrite.faq, authors:[], sourceUrl:'', sourceArticles:[], rewritten:true, modifiedDate:rewrite.modifiedDate || '2026-12-15'};
+  return {...guide, title:rewrite.title, excerpt:rewrite.excerpt, metaTitle:rewrite.metaTitle, metaDescription:rewrite.metaDescription, seoTitle:rewrite.seoTitle, html:rewrite.html, faq:rewrite.faq, authors:[], sourceUrl:'', sourceArticles:[], rewritten:true, modifiedDate:rewrite.modifiedDate || '2026-12-15', publicationDate:rewrite.publicationDate || guide.publicationDate};
 }
 
 export function renderGuidesSite(pages) {

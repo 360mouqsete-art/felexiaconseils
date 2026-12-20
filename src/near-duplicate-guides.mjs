@@ -51,7 +51,6 @@ export const nearDuplicateSlugs = new Set([
   'examen-de-situation-densemble-du-contribuable',
   'exonerations-is-maroc',
   'exonerations-tva-sans-droit-deduction-article-91',
-  'expertise-judiciaire-au-maroc',
   'export-au-maroc',
   'financements-exterieurs-change-maroc',
   'fiscalite-dividendes-international',
