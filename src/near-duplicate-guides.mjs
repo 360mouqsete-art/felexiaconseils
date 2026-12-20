@@ -43,7 +43,6 @@ export const nearDuplicateSlugs = new Set([
   'droit-preferentiel-de-souscription-dps-maroc',
   'droits-enregistrement-maroc-2026',
   'effets-commerce-maroc',
-  'examen-de-situation-densemble-du-contribuable',
   'exonerations-is-maroc',
   'exonerations-tva-sans-droit-deduction-article-91',
   'export-au-maroc',
