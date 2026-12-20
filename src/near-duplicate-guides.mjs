@@ -33,7 +33,6 @@ export const nearDuplicateSlugs = new Set([
   'creation-entreprise',
   'creation-entreprise-rabat',
   'creer-une-sarl-maroc',
-  'creer-une-societe-a-tanger',
   'debours-et-frais-en-fiscalite-marocaine',
   'declaration-9421',
   'declaration-cnss-maroc',
