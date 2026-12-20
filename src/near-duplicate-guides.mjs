@@ -26,7 +26,6 @@ export const nearDuplicateSlugs = new Set([
   'controle-fiscal-au-maroc-ce-quil-faut-savoir',
   'controle-fiscal-maroc-checklist-preparation',
   'convention-fiscale-maroc-eau',
-  'convention-fiscale-maroc-espagne-double-imposition',
   'conventions-collectives-maroc',
   'conventions-reglementees-ce-quil-faut-savoir',
   'cotisations-cnss-maroc-2026',
