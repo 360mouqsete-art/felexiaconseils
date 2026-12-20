@@ -29,11 +29,6 @@
   },
   "redirects": [
     {
-      "source": "/fr/guides/creer-une-societe-a-marrakech/",
-      "destination": "/fr/creation-societe-marrakech/",
-      "statusCode": 301
-    },
-    {
       "source": "/en/guides/creer-une-societe-a-marrakech/",
       "destination": "/en/creation-societe-marrakech/",
       "statusCode": 301
@@ -60,12 +55,12 @@
     },
     {
       "source": "/guides/creer-une-societe-a-marrakech",
-      "destination": "/fr/creation-societe-marrakech/",
+      "destination": "/fr/guides/creer-une-societe-a-marrakech/",
       "statusCode": 301
     },
     {
       "source": "/guides/creer-une-societe-a-marrakech/",
-      "destination": "/fr/creation-societe-marrakech/",
+      "destination": "/fr/guides/creer-une-societe-a-marrakech/",
       "statusCode": 301
     },
     {
