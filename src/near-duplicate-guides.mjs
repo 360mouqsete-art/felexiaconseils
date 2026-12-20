@@ -37,7 +37,6 @@ export const nearDuplicateSlugs = new Set([
   'declaration-cnss-maroc',
   'deductions-ir-maroc',
   'delais-de-paiement-au-maroc',
-  'difficultes-dentreprises',
   'difficultes-entreprise-sauvegarde-redressement-maroc',
   'domiciliation-de-societe',
   'dotations-office-des-changes-maroc-2026',
