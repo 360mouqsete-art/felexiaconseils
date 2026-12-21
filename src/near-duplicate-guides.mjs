@@ -82,7 +82,6 @@ export const nearDuplicateSlugs = new Set([
   'retenue-a-la-source-maroc-services-2026',
   'retenue-a-la-source-sur-interets-au-maroc',
   'retenue-a-la-source-sur-prestation-de-service-etrangers-au-maroc',
-  'retenue-source-tva-maroc',
   'simulateur-salaire-net-et-brut',
   'societe-anonyme-au-maroc',
   'statut-commercant-maroc',
