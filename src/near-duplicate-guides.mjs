@@ -74,7 +74,6 @@ export const nearDuplicateSlugs = new Set([
   'reformes-fiscales-maroc-2020-2026-chronologie',
   'reglementation-changes-maroc',
   'representants-personnel-maroc',
-  'reserve-legale',
   'resultat-comptable-resultat-fiscal-is-maroc',
   'retenue-a-la-source-maroc-services-2026',
   'retenue-a-la-source-sur-interets-au-maroc',
