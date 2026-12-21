@@ -14,7 +14,7 @@ import {authorPerson, guideAuthorBox} from './guide-author.mjs';
 import {diagnosticCallLink} from './diagnostic-call.mjs';
 import {guidePriceBlock, guidePriceEnd} from './formation-prices.mjs';
 import {nearDuplicateSlugs} from './near-duplicate-guides.mjs';
-import {rewrittenGuides} from './guides-rewritten.mjs';
+import {rewrittenGuides, rewrittenGuideLocales} from './guides-rewritten.mjs';
 
 // Extend the existing, already localised Guides templates at build time. Only
 // catalogue summaries reach the browser; article bodies remain static HTML.
@@ -194,6 +194,11 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
     prose.append(credit);
     const metadata = $('main h1').parent().children('div').last();
     metadata.html(`<span class="font-medium text-brand-midnight dark:text-white/80">Felexia Conseils</span><span aria-hidden="true">·</span>${guide.publicationDate ? `<time datetime="${esc(guide.publicationDate)}">${dateLabel(guide.publicationDate, lang)}</time><span aria-hidden="true">·</span>` : ''}<span>${Math.max(1, Math.ceil(words(guide.html) / 220))} ${labels[lang].reading}</span>`);
+  } else if (guide.rewritten) {
+    // A merged historical page already has a body. The rewrite replaces it.
+    $('main h1').text(guide.title);
+    $('main h1').first().nextAll('p').first().text(guide.excerpt);
+    prose.html(guide.html || '');
   } else if (guide.html && lang === 'fr') {
     prose.append(`<section class="guide-source-supplement" aria-label="${labels[lang].supplement}">${guide.html}</section>`);
   }
@@ -260,7 +265,7 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   prose.find('table').each((_, e) => { if (!$(e).parent().hasClass('guide-table-scroll')) $(e).wrap('<div class="guide-table-scroll" tabindex="0" role="region" aria-label="Tableau"></div>'); });
   prose.find('img').attr({loading:'lazy',decoding:'async'}).removeAttr('fetchpriority');
   if (!$('link[href^="/guides.css"]').length) $('head').append(`<link rel="stylesheet" href="/guides.css?v=${version}">`);
-  updateMetadata($, guide, lang, pages, knownPaths, {imported:isNew});
+  updateMetadata($, guide, lang, pages, knownPaths, {imported:isNew || Boolean(guide.rewritten)});
   const author = guideAuthorBox(lang);
   if (author) prose.after(author);
   if (!$('a.diagnostic-call').length) (author ? $('aside.guide-author').first() : prose).after(`<p class="diagnostic-call-row">${diagnosticCallLink(lang)}</p>`);
@@ -326,8 +331,7 @@ function renderThemePages(pages) {
   }
 }
 
-function applyRewrite(guide) {
-  const rewrite = rewrittenGuides[guide.slug];
+function applyRewrite(guide, rewrite = rewrittenGuides[guide.slug]) {
   if (!rewrite) return guide;
   return {...guide, title:rewrite.title, excerpt:rewrite.excerpt, metaTitle:rewrite.metaTitle, metaDescription:rewrite.metaDescription, seoTitle:rewrite.seoTitle, html:rewrite.html, faq:rewrite.faq, authors:[], sourceUrl:'', sourceArticles:[], rewritten:true, modifiedDate:rewrite.modifiedDate || '2026-12-15', publicationDate:rewrite.publicationDate || guide.publicationDate};
 }
@@ -402,6 +406,13 @@ export function renderGuidesSite(pages) {
       if (pages[file]) throw new TypeError(`Audit guide route is already used: ${file}`);
       catalogues[lang].push(item);
       pages[file] = ministryTemplates[lang];
+    }
+  }
+  for (const lang of ['en', 'ar']) {
+    const locales = rewrittenGuideLocales?.[lang] || {};
+    for (const [slug, rewrite] of Object.entries(locales)) {
+      const previous = catalogues[lang].find(guide => guide.slug === slug);
+      if (previous) Object.assign(previous, applyRewrite(previous, rewrite));
     }
   }
   const knownPaths = new Set(Object.keys(pages).map(file => '/' + file.replace(/index\.html$/, '')));
