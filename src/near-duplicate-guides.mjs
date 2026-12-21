@@ -48,7 +48,6 @@ export const nearDuplicateSlugs = new Set([
   'financements-exterieurs-change-maroc',
   'fiscalite-interets-international',
   'fiscalite-salaires-expatries',
-  'formalites-juridiques-au-maroc',
   'formule-2-office-des-changes-maroc',
   'gerance-libre-location-gerance-maroc',
   'gie-au-maroc-groupements-dinterets-economiques',
