@@ -7,7 +7,6 @@ export const nearDuplicateSlugs = new Set([
   'avoirs-etrangers-comprendre-les-dispositions-de-ligoc',
   'base-imposable-tva-maroc',
   'calendrier-fiscal-maroc-2026',
-  'casablanca-finance-city-cfc',
   'cessation-temporaire-dactivite-cadre-legal',
   'cession-de-parts-actions-comparaison-sa-et-sarl',
   'charges-non-deductibles-is-maroc',
