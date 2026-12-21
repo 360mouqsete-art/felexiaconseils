@@ -3,7 +3,6 @@
 export const nearDuplicateThreshold = 0.2;
 export const nearDuplicateSlugs = new Set([
   'assemblee-generale-sarl-maroc',
-  'auto-entrepreneur',
   'auto-entrepreneur-ir-regime-fiscal-maroc',
   'avoirs-etrangers-comprendre-les-dispositions-de-ligoc',
   'base-imposable-tva-maroc',
