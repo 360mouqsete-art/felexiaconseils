@@ -208,7 +208,8 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
     const minutes = Math.max(1, Math.ceil(words(prose.html()) / 220));
     metadata.find('span').filter((_, e) => /\d+\s*min(?:utes)?(?:\s|$)|\d+\s*دقائق/.test($(e).text())).remove();
     metadata.find('[aria-hidden="true"]').remove();
-    if (!metadata.find('time').length && guide.publicationDate) metadata.append(`<time datetime="${esc(guide.publicationDate)}">${dateLabel(guide.publicationDate, lang)}</time>`);
+    if (guide.rewritten && guide.modifiedDate && metadata.find('time').length) metadata.find('time').first().attr('datetime', guide.modifiedDate).text(dateLabel(guide.modifiedDate, lang));
+    else if (!metadata.find('time').length && guide.publicationDate) metadata.append(`<time datetime="${esc(guide.publicationDate)}">${dateLabel(guide.publicationDate, lang)}</time>`);
     metadata.append(`<span>${minutes} ${labels[lang].reading}</span>`);
     metadata.children().slice(1).before('<span aria-hidden="true">·</span>');
   }
