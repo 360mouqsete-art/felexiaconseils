@@ -14,7 +14,6 @@ export const nearDuplicateSlugs = new Set([
   'commerce-electronique-change-maroc',
   'comptes-devises-maroc',
   'conge-maternite-maroc',
-  'conges-annuels-maroc',
   'contrat-de-travail-au-maroc',
   'contribution-sociale-de-solidarite-2021',
   'controle-fiscal-au-maroc-ce-quil-faut-savoir',
