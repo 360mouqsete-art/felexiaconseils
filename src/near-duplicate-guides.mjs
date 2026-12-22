@@ -36,7 +36,6 @@ export const nearDuplicateSlugs = new Set([
   'domiciliation-de-societe',
   'dotations-office-des-changes-maroc-2026',
   'droits-enregistrement-maroc-2026',
-  'effets-commerce-maroc',
   'exonerations-is-maroc',
   'export-au-maroc',
   'financements-exterieurs-change-maroc',
