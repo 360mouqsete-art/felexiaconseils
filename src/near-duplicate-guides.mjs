@@ -27,7 +27,6 @@ export const nearDuplicateSlugs = new Set([
   'cotisations-cnss-maroc-2026',
   'cout-creation-sarl-maroc-2026',
   'creation-entreprise',
-  'creer-une-sarl-maroc',
   'declaration-cnss-maroc',
   'deductions-ir-maroc',
   'delais-de-paiement-au-maroc',
