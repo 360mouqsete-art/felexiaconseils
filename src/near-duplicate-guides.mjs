@@ -5,7 +5,6 @@ export const nearDuplicateSlugs = new Set([
   'assemblee-generale-sarl-maroc',
   'auto-entrepreneur-ir-regime-fiscal-maroc',
   'avoirs-etrangers-comprendre-les-dispositions-de-ligoc',
-  'base-imposable-tva-maroc',
   'calendrier-fiscal-maroc-2026',
   'cession-de-parts-actions-comparaison-sa-et-sarl',
   'charges-non-deductibles-is-maroc',
