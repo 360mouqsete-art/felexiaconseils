@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 149);
-  assert.equal(nearDuplicateSlugs.size, 80);
+  assert.equal(Object.keys(rewrittenGuides).length, 150);
+  assert.equal(nearDuplicateSlugs.size, 79);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -52,6 +52,7 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('loi-de-finances-2026-au-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('cessation-temporaire-dactivite-cadre-legal'), false);
   assert.equal(nearDuplicateSlugs.has('creation-entreprise-rabat'), false);
+  assert.equal(nearDuplicateSlugs.has('exonerations-tva-sans-droit-deduction-article-91'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {

@@ -38,7 +38,6 @@ export const nearDuplicateSlugs = new Set([
   'droits-enregistrement-maroc-2026',
   'effets-commerce-maroc',
   'exonerations-is-maroc',
-  'exonerations-tva-sans-droit-deduction-article-91',
   'export-au-maroc',
   'financements-exterieurs-change-maroc',
   'fiscalite-salaires-expatries',
