@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 154);
-  assert.equal(nearDuplicateSlugs.size, 75);
+  assert.equal(Object.keys(rewrittenGuides).length, 155);
+  assert.equal(nearDuplicateSlugs.size, 74);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -57,6 +57,7 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('declaration-9421'), false);
   assert.equal(nearDuplicateSlugs.has('licenciement-pour-faute-grave'), false);
   assert.equal(nearDuplicateSlugs.has('creer-une-sarl-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('ir-salarial-bareme-2026-maroc'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
