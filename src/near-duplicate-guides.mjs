@@ -53,7 +53,6 @@ export const nearDuplicateSlugs = new Set([
   'loi-09-08-entreprises-etrangeres-maroc',
   'modele-j-au-maroc',
   'mre-impots-double-imposition',
-  'offshoring-de-services-au-maroc',
   'operateur-categorise-office-changes-maroc',
   'pacte-associes-maroc',
   'plus-values-internationales',
