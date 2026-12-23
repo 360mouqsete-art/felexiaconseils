@@ -16,7 +16,6 @@ export const nearDuplicateSlugs = new Set([
   'contribution-sociale-de-solidarite-2021',
   'controle-fiscal-au-maroc-ce-quil-faut-savoir',
   'controle-fiscal-maroc-checklist-preparation',
-  'convention-fiscale-maroc-eau',
   'conventions-collectives-maroc',
   'conventions-reglementees-ce-quil-faut-savoir',
   'cotisations-cnss-maroc-2026',
