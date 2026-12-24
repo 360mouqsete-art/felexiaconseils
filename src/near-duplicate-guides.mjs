@@ -34,7 +34,6 @@ export const nearDuplicateSlugs = new Set([
   'fiscalite-salaires-expatries',
   'formule-2-office-des-changes-maroc',
   'gerance-libre-location-gerance-maroc',
-  'gie-au-maroc-groupements-dinterets-economiques',
   'guide-damancom-cnss-maroc',
   'holding-au-maroc',
   'igoc-statuts-change',
