@@ -10,7 +10,6 @@ export const nearDuplicateSlugs = new Set([
   'charges-sociales-patronales-maroc',
   'cheque-maroc',
   'commerce-electronique-change-maroc',
-  'comptes-devises-maroc',
   'contrat-de-travail-au-maroc',
   'contribution-sociale-de-solidarite-2021',
   'controle-fiscal-au-maroc-ce-quil-faut-savoir',
