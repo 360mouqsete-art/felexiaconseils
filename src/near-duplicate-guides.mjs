@@ -20,7 +20,6 @@ export const nearDuplicateSlugs = new Set([
   'conventions-reglementees-ce-quil-faut-savoir',
   'cotisations-cnss-maroc-2026',
   'cout-creation-sarl-maroc-2026',
-  'declaration-cnss-maroc',
   'deductions-ir-maroc',
   'delais-de-paiement-au-maroc',
   'difficultes-entreprise-sauvegarde-redressement-maroc',
