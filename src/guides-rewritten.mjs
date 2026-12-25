@@ -59,6 +59,7 @@ import {rewrittenBatch59} from './guides-rewritten-batch59.mjs';
 import {rewrittenBatch60} from './guides-rewritten-batch60.mjs';
 import {rewrittenBatch61} from './guides-rewritten-batch61.mjs';
 import {rewrittenBatch62} from './guides-rewritten-batch62.mjs';
+import {rewrittenBatch63, rewrittenBatch63Locales} from './guides-rewritten-batch63.mjs';
 
 // French guides rewritten away from the imported wording.
 // Figures below are either taken from the Code du travail (articles cited) or
@@ -426,11 +427,12 @@ ${cabinet('Dites l’effectif habituel et la date d’ouverture. Le cabinet pré
   ...rewrittenBatch59,
   ...rewrittenBatch60,
   ...rewrittenBatch61,
-  ...rewrittenBatch62
+  ...rewrittenBatch62,
+  ...rewrittenBatch63
 };
 
 // English and Arabic pages that already exist for a rewritten French slug.
 export const rewrittenGuideLocales = {
-  en: {...rewrittenBatch48Locales.en, ...rewrittenBatch53Locales.en},
-  ar: {...rewrittenBatch48Locales.ar, ...rewrittenBatch53Locales.ar}
+  en: {...rewrittenBatch48Locales.en, ...rewrittenBatch53Locales.en, ...rewrittenBatch63Locales.en},
+  ar: {...rewrittenBatch48Locales.ar, ...rewrittenBatch53Locales.ar, ...rewrittenBatch63Locales.ar}
 };
