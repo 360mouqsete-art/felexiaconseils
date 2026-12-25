@@ -9,7 +9,6 @@ export const nearDuplicateSlugs = new Set([
   'charges-non-deductibles-is-maroc',
   'charges-sociales-patronales-maroc',
   'cheque-maroc',
-  'cndp-loi-09-08-protection-donnees-personnelles-maroc',
   'commerce-electronique-change-maroc',
   'comptes-devises-maroc',
   'contrat-de-travail-au-maroc',
