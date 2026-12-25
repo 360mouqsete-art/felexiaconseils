@@ -48,7 +48,6 @@ export const nearDuplicateSlugs = new Set([
   'modele-j-au-maroc',
   'mre-impots-double-imposition',
   'operateur-categorise-office-changes-maroc',
-  'pacte-associes-maroc',
   'plus-values-internationales',
   'preavis-rupture-contrat-maroc',
   'profit-cession-valeurs-mobilieres-maroc',
