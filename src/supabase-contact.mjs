@@ -108,7 +108,13 @@ export async function persistContactToSupabase(payload, {env=process.env, fetche
       report(context, inserted.status, 'response_not_array', 'delivery_failed');
       return failure(502, 'delivery_failed');
     }
-    if (rows.length) return confirmed(rows, record, inserted.status, context);
+    if (rows.length) {
+      const result = confirmed(rows, record, inserted.status, context);
+      // Tells the caller this request was stored now (not a retry), so the
+      // firm is alerted exactly once.
+      if (result.status === 200) result.created = true;
+      return result;
+    }
 
     // ON CONFLICT DO NOTHING preserves the original submission even after a
     // serverless cold start, a concurrent request, or a lost POST response.

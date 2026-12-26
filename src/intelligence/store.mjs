@@ -167,6 +167,11 @@ export function createFileStore({path, lockTimeoutMs = 30_000, staleLockMs = 120
   const base = {
     kind:'file',
     async read() { return structuredClone((await load()).state); },
+    async readRevision() { return (await load()).revision; },
+    async readPublic() {
+      const saved = await load();
+      return {revision:saved.revision, topics:structuredClone(saved.state.topics)};
+    },
     async transaction(fn) {
       const token = await acquire();
       let temporary;
@@ -232,9 +237,36 @@ export function createSupabaseStore({env = process.env, fetcher = fetch, maxRetr
     serialize(rows[0].state);
     return rows[0];
   }
+  function stateRow() {
+    const url = endpoint('/rest/v1/felexia_intelligence_state');
+    url.searchParams.set('id', 'eq.1');
+    return url;
+  }
   const base = {
     kind:'supabase',
     async read() { return structuredClone((await load()).state); },
+    // Public pages only need the revision number (a few bytes) to know whether
+    // their cached copy is still current, and the topics array to render. They
+    // never download jobs, events, sources, metrics or reports.
+    async readRevision() {
+      const url = stateRow();
+      url.searchParams.set('select', 'revision');
+      const rows = await request(url, {method:'GET'});
+      if (!Array.isArray(rows) || rows.length !== 1 || !Number.isSafeInteger(rows[0].revision) || rows[0].revision < 0) {
+        throw error('STORE_NOT_INITIALIZED');
+      }
+      return rows[0].revision;
+    },
+    async readPublic() {
+      const url = stateRow();
+      url.searchParams.set('select', 'revision,topics:state->topics');
+      const rows = await request(url, {method:'GET'});
+      if (!Array.isArray(rows) || rows.length !== 1 || !Number.isSafeInteger(rows[0].revision) || rows[0].revision < 0 ||
+          !Array.isArray(rows[0].topics)) {
+        throw error('STORE_NOT_INITIALIZED');
+      }
+      return {revision:rows[0].revision, topics:rows[0].topics};
+    },
     async transaction(fn) {
       for (let attempt = 0; attempt < maxRetries; attempt++) {
         const current = await load();
