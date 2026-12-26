@@ -39,7 +39,6 @@ export const nearDuplicateSlugs = new Set([
   'ir-professionnel-maroc',
   'loi-09-08-entreprises-etrangeres-maroc',
   'modele-j-au-maroc',
-  'mre-impots-double-imposition',
   'operateur-categorise-office-changes-maroc',
   'plus-values-internationales',
   'preavis-rupture-contrat-maroc',
