@@ -12,7 +12,6 @@ export const nearDuplicateSlugs = new Set([
   'commerce-electronique-change-maroc',
   'contrat-de-travail-au-maroc',
   'contribution-sociale-de-solidarite-2021',
-  'controle-fiscal-au-maroc-ce-quil-faut-savoir',
   'controle-fiscal-maroc-checklist-preparation',
   'conventions-collectives-maroc',
   'conventions-reglementees-ce-quil-faut-savoir',
