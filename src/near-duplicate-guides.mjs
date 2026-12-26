@@ -34,7 +34,6 @@ export const nearDuplicateSlugs = new Set([
   'igoc-statuts-change',
   'igoc-transfert-dividendes',
   'indemnites-exonerees-ir-maroc',
-  'investir-au-maroc-cadre-juridique-et-fiscal',
   'investissements-etrangers-au-maroc',
   'investissements-etrangers-change-maroc',
   'ir-mre-maroc',
