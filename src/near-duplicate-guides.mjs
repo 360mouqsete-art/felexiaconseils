@@ -14,7 +14,6 @@ export const nearDuplicateSlugs = new Set([
   'contribution-sociale-de-solidarite-2021',
   'controle-fiscal-maroc-checklist-preparation',
   'conventions-collectives-maroc',
-  'conventions-reglementees-ce-quil-faut-savoir',
   'cotisations-cnss-maroc-2026',
   'cout-creation-sarl-maroc-2026',
   'deductions-ir-maroc',
@@ -54,5 +53,4 @@ export const nearDuplicateSlugs = new Set([
   'stock-options-actions-gratuites-maroc',
   'succursale-dune-societe-etrangere',
   'transferts-courants-change-maroc',
-  'tva-maroc-arbre-decision-cas-pratiques',
 ]);
