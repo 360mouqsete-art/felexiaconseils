@@ -20,7 +20,6 @@ export const nearDuplicateSlugs = new Set([
   'deductions-ir-maroc',
   'delais-de-paiement-au-maroc',
   'difficultes-entreprise-sauvegarde-redressement-maroc',
-  'domiciliation-de-societe',
   'dotations-office-des-changes-maroc-2026',
   'droits-enregistrement-maroc-2026',
   'exonerations-is-maroc',
