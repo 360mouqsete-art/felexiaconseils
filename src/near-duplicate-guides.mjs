@@ -4,7 +4,6 @@ export const nearDuplicateThreshold = 0.2;
 export const nearDuplicateSlugs = new Set([
   'assemblee-generale-sarl-maroc',
   'auto-entrepreneur-ir-regime-fiscal-maroc',
-  'avoirs-etrangers-comprendre-les-dispositions-de-ligoc',
   'charges-non-deductibles-is-maroc',
   'charges-sociales-patronales-maroc',
   'cheque-maroc',
@@ -43,6 +42,5 @@ export const nearDuplicateSlugs = new Set([
   'retenue-a-la-source-sur-prestation-de-service-etrangers-au-maroc',
   'statut-commercant-maroc',
   'stock-options-actions-gratuites-maroc',
-  'succursale-dune-societe-etrangere',
   'transferts-courants-change-maroc',
 ]);
