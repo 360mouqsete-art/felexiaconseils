@@ -38,7 +38,6 @@ export const nearDuplicateSlugs = new Set([
   'investir-au-maroc-cadre-juridique-et-fiscal',
   'investissements-etrangers-au-maroc',
   'investissements-etrangers-change-maroc',
-  'ir-indemnite-depart-maroc',
   'ir-mre-maroc',
   'ir-professionnel-maroc',
   'loi-09-08-entreprises-etrangeres-maroc',
