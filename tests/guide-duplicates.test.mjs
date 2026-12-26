@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 180);
-  assert.equal(nearDuplicateSlugs.size, 49);
+  assert.equal(Object.keys(rewrittenGuides).length, 182);
+  assert.equal(nearDuplicateSlugs.size, 47);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -83,6 +83,8 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('conventions-reglementees-ce-quil-faut-savoir'), false);
   assert.equal(nearDuplicateSlugs.has('contribution-sociale-de-solidarite-2021'), false);
   assert.equal(nearDuplicateSlugs.has('export-au-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('cession-de-parts-actions-comparaison-sa-et-sarl'), false);
+  assert.equal(nearDuplicateSlugs.has('simulateur-salaire-net-et-brut'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
