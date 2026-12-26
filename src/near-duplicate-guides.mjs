@@ -22,7 +22,6 @@ export const nearDuplicateSlugs = new Set([
   'difficultes-entreprise-sauvegarde-redressement-maroc',
   'dotations-office-des-changes-maroc-2026',
   'droits-enregistrement-maroc-2026',
-  'exonerations-is-maroc',
   'export-au-maroc',
   'financements-exterieurs-change-maroc',
   'fiscalite-salaires-expatries',
