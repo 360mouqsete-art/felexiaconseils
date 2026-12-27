@@ -4,7 +4,6 @@ export const nearDuplicateThreshold = 0.2;
 export const nearDuplicateSlugs = new Set([
   'auto-entrepreneur-ir-regime-fiscal-maroc',
   'charges-non-deductibles-is-maroc',
-  'cheque-maroc',
   'commerce-electronique-change-maroc',
   'cotisations-cnss-maroc-2026',
   'dotations-office-des-changes-maroc-2026',
@@ -17,6 +16,5 @@ export const nearDuplicateSlugs = new Set([
   'reformes-fiscales-maroc-2020-2026-chronologie',
   'reglementation-changes-maroc',
   'retenue-a-la-source-maroc-services-2026',
-  'statut-commercant-maroc',
   'transferts-courants-change-maroc',
 ]);
