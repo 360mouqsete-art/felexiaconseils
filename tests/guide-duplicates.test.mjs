@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 196);
-  assert.equal(nearDuplicateSlugs.size, 33);
+  assert.equal(Object.keys(rewrittenGuides).length, 198);
+  assert.equal(nearDuplicateSlugs.size, 31);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -99,6 +99,8 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('formule-2-office-des-changes-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('droits-enregistrement-maroc-2026'), false);
   assert.equal(nearDuplicateSlugs.has('controle-fiscal-maroc-checklist-preparation'), false);
+  assert.equal(nearDuplicateSlugs.has('retenue-a-la-source-sur-interets-au-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('indemnites-exonerees-ir-maroc'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
