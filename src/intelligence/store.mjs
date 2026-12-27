@@ -188,7 +188,20 @@ export function createFileStore({path, lockTimeoutMs = 30_000, staleLockMs = 120
         return result;
       } finally {
         if (temporary) await rm(temporary, {force:true}).catch(() => {});
-        if (await owns(token)) await rm(lock, {recursive:true, force:true});
+        if (await owns(token)) {
+          // Concurrent releasers can refill the lock directory between unlink
+          // and rmdir. Retry only while this token still owns the directory.
+          for (let attempt = 0; attempt < 8; attempt++) {
+            try {
+              await rm(lock, {recursive:true, force:true});
+              break;
+            } catch (cause) {
+              if (!['ENOTEMPTY', 'EBUSY', 'EPERM'].includes(cause.code) || attempt === 7) throw cause;
+              if (!await owns(token)) break;
+              await pause(5 + attempt * 5);
+            }
+          }
+        }
       }
     },
   };
