@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 204);
-  assert.equal(nearDuplicateSlugs.size, 25);
+  assert.equal(Object.keys(rewrittenGuides).length, 206);
+  assert.equal(nearDuplicateSlugs.size, 23);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -107,10 +107,12 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('retenue-a-la-source-sur-prestation-de-service-etrangers-au-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('holding-au-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('delais-de-paiement-au-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('stock-options-actions-gratuites-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('assemblee-generale-sarl-maroc'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
-  const slug = 'assemblee-generale-sarl-maroc';
+  const slug = 'preavis-rupture-contrat-maroc';
   assert.equal(nearDuplicateSlugs.has(slug), true);
   const $ = page(slug);
   assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');
