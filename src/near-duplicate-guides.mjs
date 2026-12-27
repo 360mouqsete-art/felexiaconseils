@@ -2,12 +2,10 @@
 // public article is at least 0.20. Rewritten guides are left out of this set.
 export const nearDuplicateThreshold = 0.2;
 export const nearDuplicateSlugs = new Set([
-  'auto-entrepreneur-ir-regime-fiscal-maroc',
   'charges-non-deductibles-is-maroc',
   'commerce-electronique-change-maroc',
   'cotisations-cnss-maroc-2026',
   'dotations-office-des-changes-maroc-2026',
-  'financements-exterieurs-change-maroc',
   'gerance-libre-location-gerance-maroc',
   'investissements-etrangers-change-maroc',
   'ir-professionnel-maroc',
