@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 214);
-  assert.equal(nearDuplicateSlugs.size, 15);
+  assert.equal(Object.keys(rewrittenGuides).length, 216);
+  assert.equal(nearDuplicateSlugs.size, 13);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -118,10 +118,12 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('loi-09-08-entreprises-etrangeres-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('cheque-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('statut-commercant-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('retenue-a-la-source-maroc-services-2026'), false);
+  assert.equal(nearDuplicateSlugs.has('igoc-transfert-dividendes'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
-  const slug = 'retenue-a-la-source-maroc-services-2026';
+  const slug = 'financements-exterieurs-change-maroc';
   assert.equal(nearDuplicateSlugs.has(slug), true);
   const $ = page(slug);
   assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');

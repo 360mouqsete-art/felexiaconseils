@@ -9,12 +9,10 @@ export const nearDuplicateSlugs = new Set([
   'dotations-office-des-changes-maroc-2026',
   'financements-exterieurs-change-maroc',
   'gerance-libre-location-gerance-maroc',
-  'igoc-transfert-dividendes',
   'investissements-etrangers-change-maroc',
   'ir-professionnel-maroc',
   'profit-foncier-cession-immobiliere-maroc',
   'reformes-fiscales-maroc-2020-2026-chronologie',
   'reglementation-changes-maroc',
-  'retenue-a-la-source-maroc-services-2026',
   'transferts-courants-change-maroc',
 ]);
