@@ -24,8 +24,8 @@ Une réécriture n’est retirée du noindex que si son score repasse **sous 0,1
 | Guides publiés avec un score fiable | 249 |
 | Guides publiés à 0,20 ou plus, avant réécriture | 229 |
 | Dont score d’au moins 0,80 avant réécriture | 49 |
-| Réécrits, score sous 0,10, noindex retiré | 210 |
-| Encore en noindex, follow, hors sitemap | 19 |
+| Réécrits, score sous 0,10, noindex retiré | 212 |
+| Encore en noindex, follow, hors sitemap | 17 |
 
 Les pages non publiées ne reçoivent pas de balise nouvelle : elles ne sont déjà plus servies. Les lignes marquées `arabic-page-not-scored-as-french` ou `thin-french-extract` ne prouvent pas qu’un guide est original.
 
@@ -245,10 +245,12 @@ Deux cent dix guides ont été réécrits en français : autre plan, cas à Marr
 | `representants-personnel-maroc` | 0.2789 | 0.0123 |
 | `contrat-de-travail-au-maroc` | 0.2761 | 0.0090 |
 | `profit-cession-valeurs-mobilieres-maroc` | 0.2685 | 0.0156 |
+| `resultat-comptable-resultat-fiscal-is-maroc` | 0.2668 | 0.0086 |
+| `loi-09-08-entreprises-etrangeres-maroc` | 0.2609 | 0.0073 |
 
 ## Encore au-dessus du seuil
 
-**19 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
+**17 guides publiés** restent en quasi-doublon. Chacun a `noindex, follow` et n’est plus dans le sitemap. L’adresse reste en ligne.
 
 Guides publiés entre 0,10 et 0,20, laissés indexables :
 
