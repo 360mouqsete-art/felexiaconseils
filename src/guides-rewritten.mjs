@@ -84,6 +84,7 @@ import {rewrittenBatch84} from './guides-rewritten-batch84.mjs';
 import {rewrittenBatch85} from './guides-rewritten-batch85.mjs';
 import {rewrittenBatch86} from './guides-rewritten-batch86.mjs';
 import {rewrittenBatch87} from './guides-rewritten-batch87.mjs';
+import {rewrittenBatch88} from './guides-rewritten-batch88.mjs';
 
 // French guides rewritten away from the imported wording.
 // Figures below are either taken from the Code du travail (articles cited) or
@@ -476,7 +477,8 @@ ${cabinet('Dites l’effectif habituel et la date d’ouverture. Le cabinet pré
   ...rewrittenBatch84,
   ...rewrittenBatch85,
   ...rewrittenBatch86,
-  ...rewrittenBatch87
+  ...rewrittenBatch87,
+  ...rewrittenBatch88
 };
 
 // English and Arabic pages that already exist for a rewritten French slug.
