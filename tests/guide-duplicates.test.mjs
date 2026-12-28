@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 226);
-  assert.equal(nearDuplicateSlugs.size, 3);
+  assert.equal(Object.keys(rewrittenGuides).length, 228);
+  assert.equal(nearDuplicateSlugs.size, 1);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -130,10 +130,12 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('reformes-fiscales-maroc-2020-2026-chronologie'), false);
   assert.equal(nearDuplicateSlugs.has('investissements-etrangers-change-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('dotations-office-des-changes-maroc-2026'), false);
+  assert.equal(nearDuplicateSlugs.has('reglementation-changes-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('charges-non-deductibles-is-maroc'), false);
 });
 
 test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
-  const slug = 'reglementation-changes-maroc';
+  const slug = 'profit-foncier-cession-immobiliere-maroc';
   assert.equal(nearDuplicateSlugs.has(slug), true);
   const $ = page(slug);
   assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');
