@@ -6,6 +6,28 @@ import {runtimeEngine,runtimeStore,readStatic} from './runtime.mjs';
 import {addEvent,enqueue} from './engine.mjs';
 import {findPublishedTopic,renderIntelligenceGuide,mergeIntelligenceSitemap,mergeHistoricalAlternates,presentCatalogue} from './render.mjs';
 import {guideThemes} from '../guide-themes.mjs';
+import {createPublicStateCache,publicTopicsLoader} from './public-cache.mjs';
+
+// Vercel CDN cache for public guide responses (browsers keep Cache-Control:
+// no-store). Crawler bursts are answered by the CDN instead of the function.
+// A new guide is visible within about 7 minutes: up to 2 minutes of function
+// memory cache plus up to 5 minutes of CDN cache (one stale hit may follow
+// while the CDN revalidates in the background).
+export const CDN_FRESH='max-age=300, stale-while-revalidate=600';
+export const CDN_SHORT='max-age=60';
+const cdn=(res,value)=>res.setHeader('Vercel-CDN-Cache-Control',value);
+function publicSnapshots({env,store,publicCache}) {
+  let cache=publicCache||null;
+  return async()=>{
+    if(!cache){
+      const storage=store||runtimeStore(env),load=publicTopicsLoader(storage);
+      // The file store (local server and tests) is read directly; only the
+      // remote Supabase store is cached in memory.
+      cache=storage.kind==='supabase'?createPublicStateCache({load}):{get:async()=>({...await load(null),stale:false})};
+    }
+    return cache.get();
+  };
+}
 
 function permitted(req,secret) {
   if(!secret||secret.length<24)return false;
@@ -122,7 +144,8 @@ export function createCronHandler({env=process.env,engine,store}={}) {
     }catch(error){console.error('Intelligence cron failed:',error.code||error.name);return send(req,res,503,{ok:false,code:String(error.code||'worker_unavailable')});}
   };
 }
-export function createPublicGuidesHandler({env=process.env,store,staticReader=readStatic}={}) {
+export function createPublicGuidesHandler({env=process.env,store,staticReader=readStatic,publicCache}={}) {
+  const snapshots=publicSnapshots({env,store,publicCache});
   return async(req,res)=>{
     if(!['GET','HEAD'].includes(req.method))return send(req,res,405,{ok:false,code:'method_not_allowed'});
     const url=new URL(req.url,'http://localhost');let pathname;
@@ -147,29 +170,37 @@ export function createPublicGuidesHandler({env=process.env,store,staticReader=re
     const catalogueRequest=!slug||Boolean(pathPage)||Boolean(pathTheme);
     const relative=`${lang}/guides/${!catalogueRequest&&slug?slug+'/':''}index.html`;
     let base;try{base=await staticReader(relative);}catch{}
-    let state;
-    try{state=await(store||runtimeStore(env)).read();}catch{
-      res.setHeader('X-Felexia-Intelligence','degraded');
+    let snapshot;
+    try{snapshot=await snapshots();}catch{
+      res.setHeader('X-Felexia-Intelligence','degraded');cdn(res,CDN_SHORT);
       if(catalogueRequest&&base){try{const presented=presentCatalogue(base,[],lang,{origin:env.SITE_URL||'https://www.felexiaconseils.com',page:pageNumber||1,theme});if(!presented.missing)return send(req,res,200,presented.html,'text/html; charset=utf-8');}catch{}}
-      return base?send(req,res,200,base,'text/html; charset=utf-8'):send(req,res,503,'Service temporairement indisponible','text/plain; charset=utf-8');
+      // No static page and no editorial data: the address is unknown, so it
+      // is a 404 (a 503 makes crawlers retry it and hurts SEO).
+      return base?send(req,res,200,base,'text/html; charset=utf-8'):send(req,res,404,'Page introuvable','text/plain; charset=utf-8');
     }
-    const topics=state.topics.filter(t=>t.status==='published');
+    const topics=snapshot.topics;
     const origin=env.SITE_URL||'https://www.felexiaconseils.com';
     let knownPaths=new Set();try{knownPaths=new Set(JSON.parse(await staticReader('route-manifest.json')));}catch{}
     try{
       let html;
-      if(catalogueRequest&&base){const presented=presentCatalogue(base,topics,lang,{origin,page:pageNumber||1,theme});if(presented.missing)return send(req,res,404,'Page introuvable','text/plain; charset=utf-8');html=presented.html;}
+      if(catalogueRequest&&base){const presented=presentCatalogue(base,topics,lang,{origin,page:pageNumber||1,theme});if(presented.missing){cdn(res,CDN_SHORT);return send(req,res,404,'Page introuvable','text/plain; charset=utf-8');}html=presented.html;}
       else if(base)html=mergeHistoricalAlternates(base,topics,lang,{origin,path:`/${lang}/guides/${slug}/`,knownPaths});
-      else {const topic=findPublishedTopic(state,lang,slug);if(topic){const template=await staticReader(`${lang}/guides/creation-entreprise-rabat/index.html`);html=renderIntelligenceGuide(topic,lang,{baseHtml:template,origin,knownPaths});}}
-      if(!html)return send(req,res,404,'Page introuvable','text/plain; charset=utf-8');
-      res.setHeader('X-Felexia-Intelligence','active');send(req,res,200,html,'text/html; charset=utf-8');
+      else {const topic=findPublishedTopic(topics,lang,slug);if(topic){const template=await staticReader(`${lang}/guides/creation-entreprise-rabat/index.html`);html=renderIntelligenceGuide(topic,lang,{baseHtml:template,origin,knownPaths});}}
+      if(!html){cdn(res,CDN_SHORT);return send(req,res,404,'Page introuvable','text/plain; charset=utf-8');}
+      res.setHeader('X-Felexia-Intelligence',snapshot.stale?'stale':'active');cdn(res,snapshot.stale?CDN_SHORT:CDN_FRESH);send(req,res,200,html,'text/html; charset=utf-8');
     }catch(error){console.error('Guides rendering failed:',error.name);return send(req,res,503,'Service temporairement indisponible','text/plain; charset=utf-8');}
   };
 }
-export function createSitemapHandler({env=process.env,store,staticReader=readStatic}={}) {
+export function createSitemapHandler({env=process.env,store,staticReader=readStatic,publicCache}={}) {
+  const snapshots=publicSnapshots({env,store,publicCache});
   return async(req,res)=>{
     if(!['GET','HEAD'].includes(req.method))return send(req,res,405,'Method not allowed','text/plain');
-    try{const xml=await staticReader('sitemap.xml');let topics=[];try{topics=(await(store||runtimeStore(env)).read()).topics;}catch{res.setHeader('X-Felexia-Intelligence','degraded');}return send(req,res,200,mergeIntelligenceSitemap(xml,topics,{origin:env.SITE_URL||'https://www.felexiaconseils.com'}),'application/xml; charset=utf-8');}catch{return send(req,res,503,'Sitemap unavailable','text/plain');}
+    try{
+      const xml=await staticReader('sitemap.xml');let topics=[],fresh=false;
+      try{const snapshot=await snapshots();topics=snapshot.topics;fresh=!snapshot.stale;}catch{res.setHeader('X-Felexia-Intelligence','degraded');}
+      const body=mergeIntelligenceSitemap(xml,topics,{origin:env.SITE_URL||'https://www.felexiaconseils.com'});
+      cdn(res,fresh?CDN_FRESH:CDN_SHORT);return send(req,res,200,body,'application/xml; charset=utf-8');
+    }catch{return send(req,res,503,'Sitemap unavailable','text/plain');}
   };
 }
 export function createMediaHandler({env=process.env,fetcher=fetch}={}) {
@@ -186,7 +217,7 @@ export function createMediaHandler({env=process.env,fetcher=fetch}={}) {
       const chunks=[];let size=0;const reader=response.body?.getReader();
       try{if(reader)for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>3000000){await reader.cancel();throw new Error('Image too large');}chunks.push(Buffer.from(value));}}finally{reader?.releaseLock();}
       const bytes=Buffer.concat(chunks,size);
-      res.setHeader('Content-Type','image/webp');res.setHeader('Cache-Control','public, max-age=86400');res.setHeader('X-Content-Type-Options','nosniff');res.end(req.method==='HEAD'?undefined:bytes);
+      res.setHeader('Content-Type','image/webp');res.setHeader('Cache-Control','public, max-age=86400');cdn(res,'max-age=86400');res.setHeader('X-Content-Type-Options','nosniff');res.end(req.method==='HEAD'?undefined:bytes);
     }catch{return send(req,res,503,'Image unavailable','text/plain');}
   };
 }
