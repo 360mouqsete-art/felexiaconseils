@@ -3,8 +3,6 @@
 export const nearDuplicateThreshold = 0.2;
 export const nearDuplicateSlugs = new Set([
   'charges-non-deductibles-is-maroc',
-  'dotations-office-des-changes-maroc-2026',
-  'investissements-etrangers-change-maroc',
   'profit-foncier-cession-immobiliere-maroc',
   'reglementation-changes-maroc',
 ]);
