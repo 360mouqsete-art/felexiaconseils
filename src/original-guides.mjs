@@ -25,6 +25,7 @@ import {lot17} from './guides-lot-17.mjs';
 import {lot18} from './guides-lot-18.mjs';
 import {lot19} from './guides-lot-19.mjs';
 import {lot20} from './guides-lot-20.mjs';
+import {lot21} from './guides-lot-21.mjs';
 
 // dateModified stays 19 November 2026. The catalogue date and datePublished
 // are the day the lot goes online.
@@ -49,6 +50,7 @@ const lot17Published = '2026-12-10';
 const lot18Published = '2026-12-11';
 const lot19Published = '2026-12-11';
 const lot20Published = '2026-12-12';
+const lot21Published = '2026-12-15';
 const cover = {
   src:'/assets/corporate/documents.jpg',
   smallSrc:'/assets/corporate/documents-small.jpg',
@@ -107,9 +109,10 @@ function article(language, guide) {
   const faqs = guide.faqs.map(item => `<details class="seo-faq"><summary>${esc(t(item.q))}</summary><p>${inline(language, t(item.a))}</p></details>`).join('');
   const links = guide.links.map(item => `<li><a href="${esc(sitePath(language, item.path))}">${esc(t(item.label))}</a></li>`).join('');
   const sources = guide.sources.map(item => `<li><a href="${esc(item.href)}">${esc(t(item.name))}</a></li>`).join('');
+  const sourcesHeading = guide.sourcesHeading?.[language] || copy.sources[language];
   const fiscal = guide.fiscal ? `<p>${esc(copy.fiscal[language])}</p>` : '';
   const updated = guide.updated ? guide.updated[language] : copy.updated[language];
-  return `${sections}<h2 id="questions">${esc(copy.questions[language])}</h2>${faqs}<h2 id="liens">${esc(copy.links[language])}</h2><ul>${links}</ul><h2 id="sources">${esc(copy.sources[language])}</h2><p>${esc(updated)}</p>${fiscal}<p>${esc(copy.caution[language])}</p><ul>${sources}</ul>`;
+  return `${sections}<h2 id="questions">${esc(copy.questions[language])}</h2>${faqs}<h2 id="liens">${esc(copy.links[language])}</h2><ul>${links}</ul><h2 id="sources">${esc(sourcesHeading)}</h2><p>${esc(updated)}</p>${fiscal}<p>${esc(copy.caution[language])}</p><ul>${sources}</ul>`;
 }
 
 function publish(guide, language) {
@@ -120,14 +123,16 @@ function publish(guide, language) {
     excerpt:guide.description[language],
     metaTitle:`${guide.title[language]} | Felexia Conseils`,
     seoTitle:guide.seoTitle?.[language],
-    metaDescription:guide.description[language],
+    metaDescription:guide.metaDescription?.[language] || guide.description[language],
     html:article(language, guide),
     faq:guide.faqs.map(item => ({question:item.q[language], answer:item.a[language]})),
     publicationDate:guide.publishedOn,
     modifiedDate:guide.modifiedOn || modified,
     authors:[],
     audit:true,
-    cover:{...cover, alt:guide.title[language]}
+    cover:guide.cover
+      ? {...guide.cover, alt:guide.cover.alt?.[language] || guide.title[language]}
+      : {...cover, alt:guide.title[language]}
   };
 }
 
@@ -156,6 +161,7 @@ export function originalGuidesFor(language) {
     ...dated(lot17, lot17Published),
     ...dated(lot18, lot18Published),
     ...dated(lot19, lot19Published),
-    ...dated(lot20, lot20Published)
+    ...dated(lot20, lot20Published),
+    ...dated(lot21, lot21Published)
   ].map(guide => publish(guide, language));
 }

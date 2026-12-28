@@ -1,5 +1,7 @@
 /* Guides retain the existing card, grid and article typography. */
 .guide-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guide-cover-frame-square{aspect-ratio:1/1 !important;background:#071433}
+.guide-cover-frame-square .guide-cover-image{object-fit:contain;background:#071433}
 .guide-image-caption{margin:.65rem 0 0;font-size:.75rem;line-height:1.5;color:#64748b}.dark .guide-image-caption{color:#cbd5e1}
 .guide-themes,.guide-pagination{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
 .guide-themes a,.guide-pagination a{display:inline-block;padding:.45rem .8rem;border:1px solid #dce5ee;border-radius:999px;text-decoration:none;font-weight:600}

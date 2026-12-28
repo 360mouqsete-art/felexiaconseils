@@ -48,13 +48,19 @@ function coverFor(slug, title, covers) {
 }
 
 function imageAttributes(cover, eager = false, sizes = imageSizes) {
-  return {src:cover.src, srcset:`${cover.smallSrc} 640w, ${cover.src} 1280w`, sizes, alt:cover.alt, width:String(cover.width), height:String(cover.height), loading:eager ? 'eager' : 'lazy', decoding:'async'};
+  const square = Number(cover.width) > 0 && Number(cover.width) === Number(cover.height);
+  const large = square ? cover.width : 1280;
+  return {src:cover.src, srcset:`${cover.smallSrc} 640w, ${cover.src} ${large}w`, sizes, alt:cover.alt, width:String(cover.width), height:String(cover.height), loading:eager ? 'eager' : 'lazy', decoding:'async'};
 }
 
 export function guideCard(guide, {lang = 'fr', catalogue = false, eager = false} = {}) {
   const cover = guide.cover;
+  const square = Number(cover.width) > 0 && Number(cover.width) === Number(cover.height);
+  const large = square ? cover.width : 1280;
+  const frame = square ? 'guide-cover-frame-square relative overflow-hidden' : 'relative aspect-[16/10] overflow-hidden bg-brand-cloud dark:bg-white/5';
+  const imageClass = square ? 'guide-cover-image guide-cover-square' : 'object-cover transition group-hover:scale-105 guide-cover-image';
   const search = catalogue ? ` data-guide-card data-category="${esc(guide.category)}" data-published="${esc(guide.publicationDate || '')}"` : '';
-  return `<a class="${cardClass}" href="${route(guide.slug, lang)}"${search}><div class="relative aspect-[16/10] overflow-hidden bg-brand-cloud dark:bg-white/5"><img class="object-cover transition group-hover:scale-105 guide-cover-image" src="${esc(cover.src)}" srcset="${esc(cover.smallSrc)} 640w, ${esc(cover.src)} 1280w" sizes="${imageSizes}" width="${cover.width}" height="${cover.height}" alt="${esc(cover.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></div><div class="flex flex-1 flex-col gap-3 p-6"><span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-ocean">${esc(guide.category)}</span><h2 class="text-lg font-semibold leading-snug text-brand-midnight dark:text-white">${esc(guide.title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-brand-steel dark:text-white/70">${esc(guide.excerpt)}</p>${guide.publicationDate ? `<time class="mt-auto text-xs text-brand-steel/80 dark:text-white/50" datetime="${esc(guide.publicationDate)}">${dateLabel(guide.publicationDate, lang)}</time>` : `<span class="mt-auto text-xs text-brand-steel/80 dark:text-white/50">${labels[lang].practical}</span>`}</div></a>`;
+  return `<a class="${cardClass}" href="${route(guide.slug, lang)}"${search}><div class="${frame}"><img class="${imageClass}" src="${esc(cover.src)}" srcset="${esc(cover.smallSrc)} 640w, ${esc(cover.src)} ${large}w" sizes="${imageSizes}" width="${cover.width}" height="${cover.height}" alt="${esc(cover.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></div><div class="flex flex-1 flex-col gap-3 p-6"><span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-ocean">${esc(guide.category)}</span><h2 class="text-lg font-semibold leading-snug text-brand-midnight dark:text-white">${esc(guide.title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-brand-steel dark:text-white/70">${esc(guide.excerpt)}</p>${guide.publicationDate ? `<time class="mt-auto text-xs text-brand-steel/80 dark:text-white/50" datetime="${esc(guide.publicationDate)}">${dateLabel(guide.publicationDate, lang)}</time>` : `<span class="mt-auto text-xs text-brand-steel/80 dark:text-white/50">${labels[lang].practical}</span>`}</div></a>`;
 }
 
 function existingGuides(pages, lang, covers) {
@@ -219,6 +225,10 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   const hero = $('main>article>div').filter((_, e) => $(e).children('div').first().attr('class')?.includes('aspect-[21/9]')).find('img').first();
   const image = hero.length ? hero : $('main img.guide-cover-image').first();
   if (image.length) image.attr(imageAttributes(guide.cover, true, '(min-width: 1280px) 1152px, (min-width: 1024px) 90vw, 100vw')).attr('fetchpriority','high').addClass('guide-cover-image');
+  if (image.length && Number(guide.cover?.width) > 0 && Number(guide.cover.width) === Number(guide.cover.height)) {
+    image.addClass('guide-cover-square');
+    image.parent().addClass('guide-cover-frame-square');
+  }
   $('main [data-guide-image-caption]').remove();
   if (image.attr('aria-describedby') === 'guide-cover-illustration-caption') image.removeAttr('aria-describedby');
   if (guide.ministry && guide.cover.method === 'ai-generated-imagegen' && image.length) {
@@ -251,6 +261,15 @@ function enrichArticle(pages, guide, lang, template, knownPaths, version) {
   }
   if (guide.slug === 'loi-de-finances-2026-au-maroc' && lang === 'fr' && !prose.find('a[href*="loi-de-finances-2027-maroc-reformes-majeures"]').length) {
     prose.append('<p>La <a href="/fr/guides/loi-de-finances-2027-maroc-reformes-majeures/">loi de finances 2027</a> a été adoptée en deuxième lecture le 7 décembre 2026. Elle est en attente de publication au Bulletin officiel.</p>');
+  }
+  const financeReliefSlugs = new Set(['loi-de-finances-2027-maroc-reformes-majeures','loi-de-finances-2026-au-maroc','cheque-maroc','revenus-fonciers-ir-maroc','profit-foncier-cession-immobiliere-maroc','ir-salarial-bareme-2026-maroc','taxe-professionnelle-au-maroc','delai-prescription-fiscale-maroc-2026','declaration-annuelle-ir-maroc']);
+  if (financeReliefSlugs.has(guide.slug) && !prose.find('a[href*="loi-de-finances-2027-allegements-regularisations"]').length) {
+    const financeRelief = {
+      fr:'<p data-lf2027-allegements>Les <a href="/fr/guides/loi-de-finances-2027-allegements-regularisations/">allègements et régularisations de la loi de finances 2027</a> (n° 60-26) sont votés le 7 décembre 2026. La publication au Bulletin officiel est attendue. Chaque mesure reste sous conditions.</p>',
+      en:'<p data-lf2027-allegements>The <a href="/en/guides/loi-de-finances-2027-allegements-regularisations/">reliefs and regularizations in the 2027 Finance Law</a> (No. 60-26) were voted on 7 December 2026. Publication in the Official Gazette is expected. Each measure stays subject to its conditions.</p>',
+      ar:'<p data-lf2027-allegements><a href="/ar/guides/loi-de-finances-2027-allegements-regularisations/">تخفيفات وتسويات قانون المالية 2027</a> (رقم 60.26) صُوّت عليها في 7 ديسمبر 2026. النشر في الجريدة الرسمية منتظر. وكل تدبير يبقى رهين شروطه.</p>'
+    };
+    if (financeRelief[lang]) prose.append(financeRelief[lang]);
   }
   if (guide.slug === 'calcul-de-limpot-sur-les-societes' && lang === 'fr' && !prose.find('[data-is-rate]').length) {
     prose.prepend('<p data-is-rate>La <a href="https://tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Impots-sur-les-societes">Direction générale des impôts</a> indique un taux de 20 %, un taux de 35 % lorsque le bénéfice net est égal ou supérieur à 100 000 000 de dirhams, avec les exclusions qu’elle énumère, et un taux de 40 % pour les établissements de crédit et organismes assimilés, Bank Al-Maghrib, la Caisse de dépôt et de gestion et les entreprises d’assurances et de réassurance. Les autres adresses qui décrivaient un barème différent renvoient à cette page.</p>');
