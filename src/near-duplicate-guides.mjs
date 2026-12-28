@@ -2,5 +2,4 @@
 // public article is at least 0.20. Rewritten guides are left out of this set.
 export const nearDuplicateThreshold = 0.2;
 export const nearDuplicateSlugs = new Set([
-  'profit-foncier-cession-immobiliere-maroc',
 ]);

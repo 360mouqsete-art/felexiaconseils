@@ -9,8 +9,8 @@ const page = slug => load(readFileSync(`dist/fr/guides/${slug}/index.html`));
 const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8');
 
 test('rewritten and still-noindex counts match the duplicate report', () => {
-  assert.equal(Object.keys(rewrittenGuides).length, 228);
-  assert.equal(nearDuplicateSlugs.size, 1);
+  assert.equal(Object.keys(rewrittenGuides).length, 229);
+  assert.equal(nearDuplicateSlugs.size, 0);
   assert.equal(nearDuplicateSlugs.has('simpl-is-ir-tva'), false);
   assert.equal(nearDuplicateSlugs.has('operations-en-monnaies-etrangeres'), false);
   assert.equal(nearDuplicateSlugs.has('brevet-dinvention-propriete-intellectuelle'), false);
@@ -132,15 +132,16 @@ test('rewritten and still-noindex counts match the duplicate report', () => {
   assert.equal(nearDuplicateSlugs.has('dotations-office-des-changes-maroc-2026'), false);
   assert.equal(nearDuplicateSlugs.has('reglementation-changes-maroc'), false);
   assert.equal(nearDuplicateSlugs.has('charges-non-deductibles-is-maroc'), false);
+  assert.equal(nearDuplicateSlugs.has('profit-foncier-cession-immobiliere-maroc'), false);
 });
 
-test('near-duplicate guides stay reachable, with noindex follow, and drop out of the sitemap', () => {
+test('no published French guide remains in the near-duplicate noindex set', () => {
+  assert.equal(nearDuplicateSlugs.size, 0);
   const slug = 'profit-foncier-cession-immobiliere-maroc';
-  assert.equal(nearDuplicateSlugs.has(slug), true);
   const $ = page(slug);
-  assert.equal($('meta[name="robots"]').attr('content'), 'noindex,follow');
+  assert.equal($('meta[name="robots"]').length, 0);
   assert.equal($('main h1').text().trim().length > 0, true);
-  assert.equal(sitemap().includes(`/fr/guides/${slug}/`), false);
+  assert.equal(sitemap().includes(`/fr/guides/${slug}/`), true);
 });
 
 test('rewritten guides are indexable again and no longer track the source wording', () => {
