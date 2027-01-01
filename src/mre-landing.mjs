@@ -203,6 +203,9 @@ export function addMreLandingPage(pages) {
     $('.felexia-header-tools').replaceWith(headerTools(lang, mreLandingSlug, known));
     $('footer .felexia-languages').html(languageSwitch(lang, mreLandingSlug, known));
     stripOfficePhone($);
+    $('footer li').each((_, element) => {
+      if (!$(element).text().trim() && !$(element).find('a,img,svg').length) $(element).remove();
+    });
     pages[`${lang}/${mreLandingSlug}/index.html`] = $.html();
   }
   return pages;
