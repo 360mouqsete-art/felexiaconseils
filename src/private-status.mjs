@@ -51,6 +51,47 @@ export const officialPortals = [
   {href: 'https://www.ompic.ma/', fr: 'OMPIC', en: 'OMPIC', ar: 'المكتب المغربي للملكية الصناعية والتجارية'}
 ];
 
+// Google Ads: Government documents and official services.
+// Visible near the top of the official-procedure pages, and in every footer.
+export const adsIndependenceSlugs = new Set([
+  'creation-entreprise',
+  'domiciliation',
+  'tarifs',
+  'tarif/creation',
+  'modify-company',
+  'create',
+  'creation-societe-marrakech',
+  'guides/mre-etranger',
+  'guides/creer-sarl-maroc-distance-mre',
+  'guides/mre-creer-societe-sans-vivre-au-maroc',
+  'guides/creer-societe-maroc-etranger'
+]);
+
+export const adsIndependenceNotice = {
+  fr: {
+    before: "FELEXIA Conseils est un cabinet de conseil juridique, social et fiscal privé, indépendant. Nous ne sommes affiliés à aucune administration ni organisme public (CRI, OMPIC, DGI, Tribunal de commerce, CNSS). Nos honoraires de conseil et d'accompagnement s'ajoutent aux frais officiels, détaillés sur notre ",
+    link: 'page Tarifs',
+    after: '. Vous pouvez aussi effectuer ces démarches vous-même auprès des administrations concernées.'
+  },
+  en: {
+    before: 'FELEXIA Conseils is an independent private legal, social and tax advisory firm. We are not affiliated with any administration or public body (CRI, OMPIC, DGI, Commercial Court, CNSS). Our advisory and support fees are charged in addition to the official fees, detailed on our ',
+    link: 'Pricing page',
+    after: '. You can also complete these procedures yourself with the relevant administrations.'
+  },
+  ar: {
+    before: 'FELEXIA Conseils مكتب خاص ومستقل للاستشارة القانونية والاجتماعية والجبائية. لسنا تابعين لأي إدارة أو هيئة عمومية (CRI، OMPIC، DGI، المحكمة التجارية، CNSS). تُضاف أتعاب الاستشارة والمواكبة إلى الرسوم الرسمية، وهي مفصّلة في ',
+    link: 'صفحة الأسعار',
+    after: '. ويمكنكم أيضاً إنجاز هذه الإجراءات بأنفسكم لدى الإدارات المعنية.'
+  }
+};
+
+export function adsIndependenceHtml(lang, {footer = false} = {}) {
+  const copy = adsIndependenceNotice[lang] || adsIndependenceNotice.fr;
+  const href = `/${lang}/tarifs/`;
+  const cls = footer ? 'felexia-ads-notice felexia-ads-notice-footer' : 'felexia-ads-notice';
+  return `<aside class="${cls}" role="note"><p>${copy.before}<a href="${href}">${copy.link}</a>${copy.after}</p></aside>`;
+}
+
 export const officialDeliverables = new Set([
   'Certificat négatif',
   'Registre de commerce',
