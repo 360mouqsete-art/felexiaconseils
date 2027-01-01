@@ -234,7 +234,7 @@ export function optimizeSeo(pages){
     const quickLabel={fr:'Devis gratuit',en:'Free quote',ar:'عرض مجاني'}[l];
     const quick=$(`<nav class="fx-mobile-actions" aria-label="WhatsApp"><a class="fx-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="fx-quote"></a></nav>`);
     quick.find('.fx-wa').attr('href','https://wa.me/'+company.whatsapp);
-    quick.find('.fx-quote').attr('href',`/${l}/contact/`).text(quickLabel);
+    quick.find('.fx-quote').attr('href', slug==='creation-societe-maroc-mre' ? '#demande' : `/${l}/contact/`).text(quickLabel);
     $('body').append(quick);
     pages[file]=$.html();
   }
