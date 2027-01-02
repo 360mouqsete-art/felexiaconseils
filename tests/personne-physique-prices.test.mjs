@@ -37,6 +37,7 @@ test('personne physique shows only the 2 000 DH HT price without domiciliation',
     const note = $('main .felexia-price-note').text();
     assert.match(note, /HT|excluding tax|دون احتساب الضريبة/);
     assert.match(note, /TVA 20 %|20% VAT|20٪/);
+    assert.equal(note.includes('10 décembre 2026') && lang !== 'fr', false, path);
     assert.match(note, /Frais officiels inclus|Official fees are included|المصاريف الرسمية مشمولة/);
     assert.equal(/\bTTC\b|tax included|مع الرسوم/.test($('main').text()), false, path);
   }
