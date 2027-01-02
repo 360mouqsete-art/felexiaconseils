@@ -33,7 +33,7 @@ const forms = [
     id: 'physique',
     from: false,
     name: {fr: 'Personne physique (entreprise individuelle)', en: 'Sole trader (individual business)', ar: 'شخص ذاتي (مقاولة فردية)'},
-    prices: [2000, null, null],
+    prices: [1990, null, null],
     message: {
       fr: 'Bonjour, je souhaite créer une entreprise individuelle à Marrakech',
       en: 'Hello, I would like to form a sole-trader business in Marrakech',
@@ -148,15 +148,19 @@ function quoteButton(lang, message, end) {
 function table(lang) {
   const heads = columns[lang];
   const recommended = pick(lang, 'Recommandé', 'Recommended', 'موصى به');
-  const body = forms.map(form => `<tr>
+  const body = forms.map(form => {
+    const sole = form.id === 'physique';
+    const cells = sole
+      ? `<td colspan="3">${pricedHtml(lang, form.prices[0], false)}</td>`
+      : form.prices.map((amount, index) => {
+        const recommended = index === 2 ? ' class="recommended"' : '';
+        return `<td${recommended}>${pricedHtml(lang, amount, form.from)}</td>`;
+      }).join('');
+    return `<tr>
     <th scope="row">${esc(form.name[lang])}<br>${button(lang, form.message[lang])}</th>
-    ${form.prices.map((amount, index) => {
-      const unavailable = amount == null;
-      const label = unavailable ? pick(lang, 'Non proposé', 'Not offered', 'غير مقترح') : priced(lang, amount, form.from);
-      const recommended = index === 2 && !unavailable ? ' class="recommended"' : '';
-      return `<td${recommended}>${unavailable ? `<span class="felexia-price-unavailable">${esc(label)}</span>` : pricedHtml(lang, amount, form.from)}</td>`;
-    }).join('')}
-  </tr>`).join('');
+    ${cells}
+  </tr>`;
+  }).join('');
   return `<div class="felexia-price-scroll"><table>
     <caption>${esc(pick(lang, 'Création de société à Marrakech, frais officiels compris', 'Company formation in Marrakech, official fees included', 'تأسيس شركة بمراكش، والمصاريف الرسمية مشمولة'))}</caption>
     <thead><tr>
@@ -191,9 +195,9 @@ function includedList(lang) {
 
 function mentions(lang, withTime) {
   const text = pick(lang,
-    'Prix HT en dirhams. Prix hors taxes, TVA 20 % en sus. Frais officiels inclus, du certificat négatif jusqu’au registre de commerce. Démarches selon la forme juridique. SA et SAS : prix de départ, devis selon le capital et les actionnaires. Personne physique / auto-entrepreneur : 2 000 DH HT, sans domiciliation. Tarifs valables au 10 décembre 2026. Felexia Conseils, cabinet privé à Marrakech.',
-    'Prices in dirhams, excluding tax. 20% VAT extra. Official fees are included, from the negative certificate through the trade register. The steps depend on the legal form. SA and SAS: starting prices, with a quote according to the capital and the shareholders. Sole trader / auto-entrepreneur: 2,000 DH HT, without domiciliation. Prices valid as of 10 December 2026. Felexia Conseils, a private firm in Marrakech.',
-    'الأسعار بالدرهم دون احتساب الضريبة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪. المصاريف الرسمية مشمولة، من الشهادة السلبية إلى السجل التجاري. الإجراءات حسب الشكل القانوني. SA وSAS: سعر انطلاق، والعرض حسب رأس المال والمساهمين. الشخص الذاتي / المقاول الذاتي: 2 000 درهم دون احتساب الضريبة، بدون توطين. الأسعار سارية في 10 ديسمبر 2026. Felexia Conseils مكتب خاص بمراكش.'
+    'Prix HT en dirhams. Prix hors taxes, TVA 20 % en sus. Frais officiels inclus, du certificat négatif jusqu’au registre de commerce. Démarches selon la forme juridique. SA et SAS : prix de départ, devis selon le capital et les actionnaires. Personne physique / auto-entrepreneur : 1 990 DH HT. Tarifs valables au 10 décembre 2026. Felexia Conseils, cabinet privé à Marrakech.',
+    'Prices in dirhams, excluding tax. 20% VAT extra. Official fees are included, from the negative certificate through the trade register. The steps depend on the legal form. SA and SAS: starting prices, with a quote according to the capital and the shareholders. Sole trader / auto-entrepreneur: 1,990 DH HT. Prices valid as of 10 December 2026. Felexia Conseils, a private firm in Marrakech.',
+    'الأسعار بالدرهم دون احتساب الضريبة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪. المصاريف الرسمية مشمولة، من الشهادة السلبية إلى السجل التجاري. الإجراءات حسب الشكل القانوني. SA وSAS: سعر انطلاق، والعرض حسب رأس المال والمساهمين. الشخص الذاتي / المقاول الذاتي: 1 990 درهم دون احتساب الضريبة. الأسعار سارية في 10 ديسمبر 2026. Felexia Conseils مكتب خاص بمراكش.'
   );
   const date = withTime ? `<time datetime="${priceValidatedOn}">${esc(pick(lang, '10 décembre 2026', '10 December 2026', '10 ديسمبر 2026'))}</time> ` : '';
   return `<p class="felexia-price-note">${date}${esc(text)}</p>`;
@@ -291,8 +295,7 @@ export function priceOffers(lang, canonical) {
   for (const form of forms) {
     form.prices.forEach((price, index) => {
       if (price == null) return;
-      const suffix = columns[lang][index];
-      const name = `${form.name[lang]} — ${suffix}`;
+      const name = form.id === 'physique' ? form.name[lang] : `${form.name[lang]} — ${columns[lang][index]}`;
       offers.push(offerNode(canonical, `${form.id}-${index}`, name, price, form.from ? `${note} ${pick(lang, 'Prix de départ.', 'Starting price.', 'سعر انطلاق.')}` : note));
     });
   }

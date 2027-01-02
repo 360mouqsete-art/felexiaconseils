@@ -58,6 +58,7 @@ html[data-theme="dark"] .audience-consent a{color:#aabaff}
 .felexia-prices th.recommended,.felexia-prices td.recommended{background:#e8edff}
 .felexia-price-unavailable{color:#59638a;font-weight:600}
 .felexia-price-amount{unicode-bidi:isolate;direction:ltr}
+.felexia-prices td[colspan="3"]{text-align:center}
 .felexia-prices th.recommended span{display:inline-block;margin-inline-start:.35rem;padding:.1rem .45rem;border-radius:999px;background:#2446d8;color:#fff;font-size:.75rem}
 .felexia-prices a.felexia-price-wa,.felexia-price-cta a.felexia-price-wa,a.felexia-price-download{display:inline-block;margin-top:.45rem;padding:.45rem .75rem;border-radius:999px;background:#2446d8 !important;color:#fff !important;text-decoration:none}
 .felexia-price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
