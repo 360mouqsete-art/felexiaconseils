@@ -10,6 +10,7 @@ import {optimizeSeo} from './seo.mjs';
 import {addPricingPages} from './formation-prices.mjs';
 import {addConversionPages} from './conversion-pages.mjs';
 import {addCreationSocietePage} from './creation-societe-marrakech.mjs';
+import {addMreLandingPage} from './mre-landing.mjs';
 import {socialProfileFor} from './social-profiles.mjs';
 
 // Frozen public pages supplied by the owner. Remote scripts are never executed.
@@ -240,6 +241,7 @@ export function renderReferenceSite(existing) {
   addPricingPages(out);
   addConversionPages(out);
   addCreationSocietePage(out);
+  addMreLandingPage(out);
   writeFileSync(new URL('../public/mylegal/site-inline.css',import.meta.url),[...inline].map(([style,cls])=>`.${cls}{${style}}`).join('\n'));
   return optimizeSeo(out);
 }

@@ -51,9 +51,25 @@ export function createContactHandler({env=process.env,fetcher=fetch,logger=conso
     throw error;
    }
   }
+  const mailFrom=env.CONTACT_FROM_EMAIL||env.ALERT_EMAIL_FROM;
+  const mailTo=env.CONTACT_TO_EMAIL||env.ALERT_EMAIL_TO;
+  const mailReady=Boolean(env.RESEND_API_KEY&&mailFrom&&mailTo);
+  const mailText=(stored)=>Object.entries(payload).filter(([k,v])=>v&&!['requestId','receivedAt'].includes(k)).map(([k,v])=>`${k}: ${v}`).join('\n\n')+(stored?'':'\n\nCette demande n’a pas pu être enregistrée dans la base. Merci de la traiter depuis cet e-mail.');
+  async function sendMail(stored){
+   await send('resend',()=>fetcher('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.RESEND_API_KEY}`,'Idempotency-Key':stored?requestId:`fallback-${requestId}`},body:JSON.stringify({from:mailFrom,to:[mailTo],...(data.email?{reply_to:data.email}:{}),subject:`Felexia — ${data.kind} — ${reference}`,text:mailText(stored)}),signal:AbortSignal.timeout(12000)}));
+  }
   if(env.SUPABASE_URL||env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY){
-   try{return await persistContactToSupabase(payload,{env,fetcher,logger});}
-   catch(error){if(!wasDeliveryLogged(error)){report('supabase',null,formatThrown(error));markDeliveryLogged(error);}throw error;}
+   let stored;
+   try{stored=await persistContactToSupabase(payload,{env,fetcher,logger});}
+   catch(error){
+    if(!wasDeliveryLogged(error)){report('supabase',null,formatThrown(error));markDeliveryLogged(error);}
+    if(!mailReady)throw error;
+    stored={status:502,body:{ok:false,code:'delivery_failed'}};
+   }
+   if(stored.status===200||stored.status===409||stored.status===400)return stored;
+   if(!mailReady)return stored;
+   try{await sendMail(false);return {status:200,body:{ok:true,reference}};}
+   catch{return stored;}
   }
   if(env.CONTACT_WEBHOOK_URL){
    let target;
@@ -61,9 +77,8 @@ export function createContactHandler({env=process.env,fetcher=fetch,logger=conso
    catch(error){report('webhook',null,formatThrown(error));throw giveUp(new Error('delivery_failed'));}
    if(target.protocol!=='https:'&&!(env.NODE_ENV==='test'&&target.hostname==='127.0.0.1')){report('webhook',null,'insecure_webhook');throw giveUp(new Error('insecure_webhook'));}
    await send('webhook',()=>fetcher(target,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':requestId,...(env.CONTACT_WEBHOOK_TOKEN?{'Authorization':`Bearer ${env.CONTACT_WEBHOOK_TOKEN}`}:{})},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000),redirect:'error'}));
-  }else if(env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL&&env.CONTACT_TO_EMAIL){
-   const text=Object.entries(payload).filter(([k,v])=>v&&!['requestId','receivedAt'].includes(k)).map(([k,v])=>`${k}: ${v}`).join('\n\n');
-   await send('resend',()=>fetcher('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.RESEND_API_KEY}`,'Idempotency-Key':requestId},body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[env.CONTACT_TO_EMAIL],...(data.email?{reply_to:data.email}:{}),subject:`Felexia — ${data.kind} — ${reference}`,text}),signal:AbortSignal.timeout(12000)}));
+  }else if(mailReady){
+   await sendMail(true);
   }else return {status:503,body:{ok:false,code:'not_configured'}};
   return {status:200,body:{ok:true,reference}};
  }

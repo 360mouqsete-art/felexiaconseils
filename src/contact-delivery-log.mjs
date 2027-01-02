@@ -11,6 +11,8 @@ const CONFIG_KEYS = [
   'RESEND_API_KEY',
   'CONTACT_FROM_EMAIL',
   'CONTACT_TO_EMAIL',
+  'ALERT_EMAIL_FROM',
+  'ALERT_EMAIL_TO',
 ];
 const SECRET_KEYS = [
   'SUPABASE_SECRET_KEY',
@@ -20,6 +22,8 @@ const SECRET_KEYS = [
   'CONTACT_WEBHOOK_URL',
   'CONTACT_FROM_EMAIL',
   'CONTACT_TO_EMAIL',
+  'ALERT_EMAIL_FROM',
+  'ALERT_EMAIL_TO',
 ];
 
 export function markDeliveryLogged(error) {

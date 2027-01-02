@@ -11,7 +11,7 @@ export const privateAdvice = {
   ar: 'ننصحكم في التنظيم القانوني والاجتماعي والجبائي لمشروعكم، ونواكبكم في إعداد ملفكم، دون أن نحل محل الإدارة.'
 };
 
-export const privateNoticeSlugs = new Set(['', 'creation-entreprise', 'creation-societe-marrakech', 'domiciliation', 'guides/creer-une-sarl-maroc', 'guides/mre-etranger', 'darija']);
+export const privateNoticeSlugs = new Set(['', 'creation-entreprise', 'creation-societe-marrakech', 'creation-societe-maroc-mre', 'domiciliation', 'guides/creer-une-sarl-maroc', 'guides/mre-etranger', 'darija']);
 
 export const privateNoticeShort = {
   fr: "Cabinet privé de conseil, non affilié à l'administration.",
@@ -29,7 +29,7 @@ export const darijaNoticeShort = 'مكتب خاص ديال الاستشارة، 
 export const darijaNoticeMore = 'قرا كثر';
 
 // Extra notice at the top of the Google Ads landing pages. The header banner stays.
-export const landingDisclaimerSlugs = new Set(['creation-entreprise', 'guides/creer-une-sarl-maroc']);
+export const landingDisclaimerSlugs = new Set(['creation-entreprise', 'guides/creer-une-sarl-maroc', 'creation-societe-maroc-mre']);
 
 export const landingDisclaimer = {
   fr: {
@@ -61,6 +61,7 @@ export const adsIndependenceSlugs = new Set([
   'modify-company',
   'create',
   'creation-societe-marrakech',
+  'creation-societe-maroc-mre',
   'guides/mre-etranger',
   'guides/creer-sarl-maroc-distance-mre',
   'guides/mre-creer-societe-sans-vivre-au-maroc',

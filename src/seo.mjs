@@ -186,7 +186,7 @@ export function optimizeSeo(pages){
     if(slug){graph.push({'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))});graph[2].breadcrumb={'@id':canonical+'#breadcrumb'};}
     if(guide){const article={'@type':'Article','@id':canonical+'#article',headline:$('main h1').first().text(),description,inLanguage:l,image:absoluteImage,mainEntityOfPage:{'@id':canonical+'#webpage'},publisher:{'@id':org}};if($('main').text().includes('Felexia Conseils'))article.author={'@id':org};if(key)article.dateModified=editorialDate;graph.push(article);}
     if(['tarifs','domiciliation','tarif/creation','tarif/domiciliation'].includes(slug))for(const offer of priceOffers(l,canonical))graph.push(offer);
-    if(slug==='faq'||slug==='creation-societe-marrakech'){const faqPairs=[];$('main details').each((_,element)=>{const question=$(element).find('summary').first().text().replace(/\s+/g,' ').trim();const clone=$(element).clone();clone.find('summary').remove();const answer=clone.text().replace(/\s+/g,' ').trim();if(question&&answer)faqPairs.push([question,answer]);});if(faqPairs.length)graph.push({'@type':'FAQPage','@id':canonical+'#faq',mainEntity:faqPairs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});}
+    if(slug==='faq'||slug==='creation-societe-marrakech'||slug==='creation-societe-maroc-mre'){const faqPairs=[];$('main details').each((_,element)=>{const question=$(element).find('summary').first().text().replace(/\s+/g,' ').trim();const clone=$(element).clone();clone.find('summary').remove();const answer=clone.text().replace(/\s+/g,' ').trim();if(question&&answer)faqPairs.push([question,answer]);});if(faqPairs.length)graph.push({'@type':'FAQPage','@id':canonical+'#faq',mainEntity:faqPairs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});}
     if(slug===''&&[].concat(graph[0]['@type']).includes('LegalService')&&[].concat(graph[0]['@type']).includes('LocalBusiness'))graph[0].aggregateRating=googleAggregateRating;
     $('a[data-social]').each((_,el)=>{
       const profile=socialProfiles.find(item=>item.id===$(el).attr('data-social'));
@@ -234,7 +234,7 @@ export function optimizeSeo(pages){
     const quickLabel={fr:'Devis gratuit',en:'Free quote',ar:'عرض مجاني'}[l];
     const quick=$(`<nav class="fx-mobile-actions" aria-label="WhatsApp"><a class="fx-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="fx-quote"></a></nav>`);
     quick.find('.fx-wa').attr('href','https://wa.me/'+company.whatsapp);
-    quick.find('.fx-quote').attr('href',`/${l}/contact/`).text(quickLabel);
+    quick.find('.fx-quote').attr('href', slug==='creation-societe-maroc-mre' ? '#demande' : `/${l}/contact/`).text(quickLabel);
     $('body').append(quick);
     pages[file]=$.html();
   }

@@ -57,7 +57,7 @@ export function applyDirection($, _lang, file) {
     const hero = $('main h1').first().closest('section');
     if (hero.length) {
       hero.addClass('d-service-hero');
-      placeIllustration($, hero, scene(motif(slug)));
+      if (slug !== 'creation-societe-maroc-mre') placeIllustration($, hero, scene(motif(slug)));
     }
     $('main > section').not('.d-service-hero').addClass('d-reveal');
   } else if (kind === 'hub') {
