@@ -197,9 +197,9 @@ function includedList(lang) {
 
 function mentions(lang, withTime) {
   const text = pick(lang,
-    'Prix HT en dirhams. Prix hors taxes, TVA 20 % en sus. Frais officiels inclus, du certificat négatif jusqu’au registre de commerce. Démarches selon la forme juridique. SA et SAS : prix de départ, devis selon le capital et les actionnaires. Personne physique / auto-entrepreneur : 1 990 DH HT. Tarifs valables au 10 décembre 2026. Felexia Conseils, cabinet privé à Marrakech.',
-    'Prices in dirhams, excluding tax. 20% VAT extra. Official fees are included, from the negative certificate through the trade register. The steps depend on the legal form. SA and SAS: starting prices, with a quote according to the capital and the shareholders. Sole trader / auto-entrepreneur: 1,990 DH HT. Prices valid as of 10 December 2026. Felexia Conseils, a private firm in Marrakech.',
-    'الأسعار بالدرهم دون احتساب الضريبة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪. المصاريف الرسمية مشمولة، من الشهادة السلبية إلى السجل التجاري. الإجراءات حسب الشكل القانوني. SA وSAS: سعر انطلاق، والعرض حسب رأس المال والمساهمين. الشخص الذاتي / المقاول الذاتي: 1 990 درهم دون احتساب الضريبة. الأسعار سارية في 10 ديسمبر 2026. Felexia Conseils مكتب خاص بمراكش.'
+    'Prix HT en dirhams. Prix hors taxes, TVA 20 % en sus. Frais officiels inclus, du certificat négatif jusqu’au registre de commerce. Démarches selon la forme juridique. SA et SAS : prix de départ, devis selon le capital et les actionnaires. Personne physique / auto-entrepreneur : 1 990 DH HT.',
+    'Prices in dirhams, excluding tax. 20% VAT extra. Official fees are included, from the negative certificate through the trade register. The steps depend on the legal form. SA and SAS: starting prices, with a quote according to the capital and the shareholders. Sole trader / auto-entrepreneur: 1,990 DH HT.',
+    'الأسعار بالدرهم دون احتساب الضريبة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪. المصاريف الرسمية مشمولة، من الشهادة السلبية إلى السجل التجاري. الإجراءات حسب الشكل القانوني. SA وSAS: سعر انطلاق، والعرض حسب رأس المال والمساهمين. الشخص الذاتي / المقاول الذاتي: 1 990 درهم دون احتساب الضريبة.'
   );
   const date = withTime ? `<time datetime="${priceValidatedOn}">${esc(pick(lang, '10 décembre 2026', '10 December 2026', '10 ديسمبر 2026'))}</time> ` : '';
   return `<p class="felexia-price-note">${date}${esc(text)}</p>`;
@@ -293,7 +293,7 @@ function offerNode(canonical, id, name, price, description) {
 }
 
 export function priceOffers(lang, canonical) {
-  const note = pick(lang, 'Tarif HT, frais officiels compris, valable au 10 décembre 2026. Prix hors taxes, TVA 20 % en sus.', 'Price excluding tax, official fees included, valid as of 10 December 2026. Prices exclude tax, 20% VAT extra.', 'سعر دون احتساب الضريبة، والمصاريف الرسمية مشمولة، سارٍ في 10 ديسمبر 2026. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪.');
+  const note = pick(lang, 'Tarif HT, frais officiels compris. Prix hors taxes, TVA 20 % en sus.', 'Price excluding tax, official fees included. Prices exclude tax, 20% VAT extra.', 'سعر دون احتساب الضريبة، والمصاريف الرسمية مشمولة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪.');
   const offers = [];
   for (const form of forms) {
     form.prices.forEach((price, index) => {
