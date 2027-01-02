@@ -17,9 +17,9 @@ export const titles = {
 };
 
 export const descriptions = {
-  fr: 'Grille Felexia Conseils à Marrakech : création de société et domiciliation, HT, frais officiels compris. Prix hors taxes, TVA 20 % en sus. Tarifs au 10 décembre 2026.',
-  en: 'Felexia Conseils price list in Marrakech: company formation and domiciliation, excluding tax, official fees included. Prices exclude tax, 20% VAT extra. Prices as of 10 December 2026.',
-  ar: 'شبكة أسعار Felexia Conseils بمراكش: تأسيس الشركة والتوطين، دون احتساب الضريبة، والمصاريف الرسمية مشمولة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪. الأسعار في 10 ديسمبر 2026.'
+  fr: 'Grille Felexia Conseils à Marrakech : création de société et domiciliation, HT, frais officiels compris. Prix hors taxes, TVA 20 % en sus.',
+  en: 'Felexia Conseils price list in Marrakech: company formation and domiciliation, excluding tax, official fees included. Prices exclude tax, 20% VAT extra.',
+  ar: 'شبكة أسعار Felexia Conseils بمراكش: تأسيس الشركة والتوطين، دون احتساب الضريبة، والمصاريف الرسمية مشمولة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪.'
 };
 
 const columns = {
@@ -201,8 +201,7 @@ function mentions(lang, withTime) {
     'Prices in dirhams, excluding tax. 20% VAT extra. Official fees are included, from the negative certificate through the trade register. The steps depend on the legal form. SA and SAS: starting prices, with a quote according to the capital and the shareholders. Sole trader / auto-entrepreneur: 1,990 DH HT.',
     'الأسعار بالدرهم دون احتساب الضريبة. الأسعار دون احتساب الضريبة، وتُضاف ضريبة القيمة المضافة بنسبة 20٪. المصاريف الرسمية مشمولة، من الشهادة السلبية إلى السجل التجاري. الإجراءات حسب الشكل القانوني. SA وSAS: سعر انطلاق، والعرض حسب رأس المال والمساهمين. الشخص الذاتي / المقاول الذاتي: 1 990 درهم دون احتساب الضريبة.'
   );
-  const date = withTime ? `<time datetime="${priceValidatedOn}">${esc(pick(lang, '10 décembre 2026', '10 December 2026', '10 ديسمبر 2026'))}</time> ` : '';
-  return `<p class="felexia-price-note">${date}${esc(text)}</p>`;
+  return `<p class="felexia-price-note">${esc(text)}</p>`;
 }
 
 const posterAlt = {
