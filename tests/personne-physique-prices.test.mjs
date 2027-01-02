@@ -39,7 +39,10 @@ test('personne physique shows only 1 990 DH HT and does not mention domiciliatio
     assert.equal(/2 000 DH HT|2,000 DH/.test(note), false, path);
     assert.match(note, /HT|excluding tax|دون احتساب الضريبة/);
     assert.match(note, /TVA 20 %|20% VAT|20٪/);
-    assert.equal(note.includes('10 décembre 2026') && lang !== 'fr', false, path);
+    if (path.includes('/tarifs/')) {
+      const html = readFileSync(path, 'utf8');
+      assert.equal(/10 décembre 2026|10 December 2026|10 ديسمبر 2026/.test(html), false, path);
+    }
     assert.match(note, /Frais officiels inclus|Official fees are included|المصاريف الرسمية مشمولة/);
     assert.equal(/\bTTC\b|tax included|مع الرسوم/.test($('main').text()), false, path);
   }
