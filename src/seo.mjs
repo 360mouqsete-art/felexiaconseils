@@ -213,9 +213,9 @@ export function optimizeSeo(pages){
       const box=$(`<aside class="felexia-landing-disclaimer" role="note"><p></p><p><span></span> ${links}</p></aside>`);
       box.children('p').eq(0).text(note.text);
       box.children('p').eq(1).children('span').text(note.label+' ');
-      const crumb=$('main .seo-breadcrumb, main nav').first();
-      if(crumb.length)crumb.after(box);
-      else $('main').prepend(box);
+      const main=$('main').first();
+      if(main.length)main.append(box);
+      else $('body').append(box);
     }
     if(privateNoticeSlugs.has(slug)){
       const line=slug==='darija'?darijaNoticeShort:privateNoticeShort[l];

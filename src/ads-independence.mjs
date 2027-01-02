@@ -5,18 +5,10 @@ function pageSlug(file) {
   return file.slice(3).replace(/(?:\/)?index\.html$/, '');
 }
 
-function insertNearTop($, html) {
-  const notice = $(html);
+function insertAtBottom($, html) {
   const main = $('main').first();
   if (!main.length) return;
-  const crumb = main.find('.seo-breadcrumb').first();
-  if (crumb.length) {
-    crumb.after(notice);
-    return;
-  }
-  const heading = main.find('h1').first();
-  if (heading.length) heading.before(notice);
-  else main.prepend(notice);
+  main.append($(html));
 }
 
 export function applyAdsIndependenceNotices(pages) {
@@ -25,18 +17,21 @@ export function applyAdsIndependenceNotices(pages) {
     const lang = file.slice(0, 2);
     const slug = pageSlug(file);
     const $ = load(html);
-    if (!$('.felexia-ads-notice-footer').length) {
+    const onLanding = adsIndependenceSlugs.has(slug);
+    if (onLanding && !$('main .felexia-ads-notice').length && !$('main .felexia-landing-disclaimer').length) {
+      insertAtBottom($, adsIndependenceHtml(lang));
+    }
+    if (onLanding && slug !== 'tarifs' && !$('main a[href="/' + lang + '/tarifs/"]').length) {
+      const label = lang === 'en' ? 'See the published prices' : lang === 'ar' ? 'اطلعوا على الأسعار المنشورة' : 'Voir les tarifs publiés';
+      const host = $('main .felexia-ads-notice, main .felexia-landing-disclaimer').last();
+      if (host.length) host.append(`<p><a href="/${lang}/tarifs/">${label}</a></p>`);
+    }
+    if (!onLanding && !$('.felexia-ads-notice-footer').length) {
       const footerNotice = adsIndependenceHtml(lang, {footer: true});
       const footer = $('footer').first();
       const existing = footer.find('#cabinet-prive');
       if (existing.length) existing.before(footerNotice);
       else footer.append(footerNotice);
-    }
-    if (adsIndependenceSlugs.has(slug) && !$('main .felexia-ads-notice').length) {
-      insertNearTop($, adsIndependenceHtml(lang));
-      if (!$('main a[href="/' + lang + '/tarifs/"]').length) {
-        $('main .felexia-ads-notice').append(`<p><a href="/${lang}/tarifs/">${lang === 'en' ? 'See the published prices' : lang === 'ar' ? 'اطلعوا على الأسعار المنشورة' : 'Voir les tarifs publiés'}</a></p>`);
-      }
     }
     pages[file] = $.html();
   }

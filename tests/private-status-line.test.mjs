@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
 
-const sentence = "Cabinet privé, non affilié à l'administration.";
+const sentence = 'Cabinet de conseil indépendant.';
 
 test('the French formation pages show the exact private-firm line under the title', () => {
   for (const path of ['dist/fr/creation-entreprise/index.html', 'dist/fr/guides/creer-une-sarl-maroc/index.html']) {

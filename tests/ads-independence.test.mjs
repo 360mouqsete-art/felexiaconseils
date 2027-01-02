@@ -5,48 +5,48 @@ import {load} from 'cheerio';
 import {adsIndependenceNotice, adsIndependenceSlugs} from '../src/private-status.mjs';
 
 const languages = ['fr', 'en', 'ar'];
-const noticeText = lang => {
-  const copy = adsIndependenceNotice[lang];
-  return `${copy.before}${copy.link}${copy.after}`;
-};
+const oldWording = /Nous ne sommes affiliés|not affiliated with any administration|لسنا تابعين لأي إدارة|cabinet de conseil juridique, social et fiscal privé|independent private legal|non affilié|not affiliated|غير تابع/i;
 
-test('official-procedure pages show the independence notice and link to published prices', () => {
+test('official-procedure pages show the independence notice at the bottom of the content', () => {
   for (const lang of languages) {
     for (const slug of adsIndependenceSlugs) {
       const path = `dist/${lang}/${slug}/index.html`;
-      const $ = load(readFileSync(path, 'utf8'));
-      const notice = $('main .felexia-ads-notice');
+      const html = readFileSync(path, 'utf8');
+      const $ = load(html);
+      const notice = $('main .felexia-ads-notice, main .felexia-landing-disclaimer').last();
       assert.equal(notice.length, 1, path);
-      assert.equal(notice.text().replace(/\s+/g, ' ').trim(), noticeText(lang), path);
-      assert.equal(notice.find(`a[href="/${lang}/tarifs/"]`).text(), adsIndependenceNotice[lang].link, path);
-      assert.ok($(`main a[href="/${lang}/tarifs/"]`).length, path);
-      const heading = $('main h1').first();
-      assert.ok(heading.length, path);
-      assert.ok(notice.closest('main').length, path);
-      const crumb = $('main .seo-breadcrumb').first();
-      if (crumb.length) assert.equal(crumb.next().is('.felexia-ads-notice'), true, path);
+      assert.equal(notice.find('p').first().text().replace(/\s+/g, ' ').trim(), adsIndependenceNotice[lang], path);
+      assert.equal($('main').children().last().is(notice), true, path);
+      assert.equal($('footer .felexia-ads-notice-footer').length, 0, path);
+      assert.equal(notice.attr('hidden'), undefined, path);
+      assert.equal(notice.find('img').length, 0, path);
+      assert.equal(oldWording.test(notice.text()), false, path);
+      if (!slug.startsWith('guides/')) {
+        assert.equal(/non affilié|not affiliated|غير تابع|pas un site officiel|not an official website|Nous ne sommes affiliés/.test(html), false, path);
+      }
+      assert.ok($(`main a[href="/${lang}/tarifs/"]`).length || slug === 'tarifs', path);
     }
   }
 });
 
-test('every language page carries the independence notice in the footer', () => {
+test('other language pages keep the independence notice in the footer', () => {
   for (const lang of languages) {
-    for (const slug of ['', 'contact/', 'creation-entreprise/', 'tarifs/']) {
+    for (const slug of ['', 'contact/']) {
       const path = `dist/${lang}/${slug}index.html`;
-      const $ = load(readFileSync(path, 'utf8'));
+      const html = readFileSync(path, 'utf8');
+      const $ = load(html);
       const notice = $('footer .felexia-ads-notice-footer');
       assert.equal(notice.length, 1, path);
-      assert.equal(notice.text().replace(/\s+/g, ' ').trim(), noticeText(lang), path);
-      assert.equal(notice.find(`a[href="/${lang}/tarifs/"]`).length, 1, path);
+      assert.equal(notice.text().replace(/\s+/g, ' ').trim(), adsIndependenceNotice[lang], path);
+      assert.equal(oldWording.test(html), false, path);
     }
   }
 });
 
-test('the French notice keeps the required Google Ads wording', () => {
+test('the French notice uses the positive independence wording', () => {
   const html = readFileSync('dist/fr/creation-entreprise/index.html', 'utf8');
-  assert.match(html, /FELEXIA Conseils est un cabinet de conseil juridique, social et fiscal privé, indépendant/);
-  assert.match(html, /Nous ne sommes affiliés à aucune administration ni organisme public \(CRI, OMPIC, DGI, Tribunal de commerce, CNSS\)/);
-  assert.match(html, /href="\/fr\/tarifs\/">page Tarifs<\/a>/);
+  assert.match(html, /Felexia Conseils est un cabinet de conseil indépendant\. Nous prenons en charge vos démarches auprès des administrations \(CRI, OMPIC, DGI, tribunal de commerce\) pour vous faire gagner du temps\./);
+  assert.equal(html.includes('Nous ne sommes affiliés à aucune administration'), false);
   assert.equal(/comptab/i.test(html), false);
   assert.equal(html.includes('2022'), false);
 });
