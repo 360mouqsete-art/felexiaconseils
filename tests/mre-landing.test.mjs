@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {load} from 'cheerio';
 import {mreLandingSlug} from '../src/mre-landing.mjs';
+import {adsIndependenceNotice} from '../src/private-status.mjs';
 import {createMeasurement} from '../public/measurement-core.js';
 
 const page = path => load(readFileSync(path));
@@ -32,6 +33,12 @@ test('the MRE ads landing page is published in French, English and Arabic', () =
     assert.equal(form.find('[name="email"]').attr('required'), undefined);
     assert.equal(form.find('[name="service"]').attr('value'), 'mre');
     assert.equal($('main details').length, 4);
+    const notice = $('main .felexia-ads-notice');
+    assert.equal(notice.length, 1, path);
+    const copy = adsIndependenceNotice[lang];
+    assert.equal(notice.text().replace(/\s+/g, ' ').trim(), `${copy.before}${copy.link}${copy.after}`);
+    assert.equal(notice.find(`a[href="/${lang}/tarifs/"]`).length, 1, path);
+    assert.equal($('footer .felexia-ads-notice-footer').length, 1, path);
     const faq = JSON.parse($('script[type="application/ld+json"]').text())['@graph'].find(node => node['@type'] === 'FAQPage');
     assert.equal(faq.mainEntity.length, 4);
     const head = $.html();

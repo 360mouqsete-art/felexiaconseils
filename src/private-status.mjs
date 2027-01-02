@@ -61,6 +61,7 @@ export const adsIndependenceSlugs = new Set([
   'modify-company',
   'create',
   'creation-societe-marrakech',
+  'creation-societe-maroc-mre',
   'guides/mre-etranger',
   'guides/creer-sarl-maroc-distance-mre',
   'guides/mre-creer-societe-sans-vivre-au-maroc',
