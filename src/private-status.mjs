@@ -52,7 +52,7 @@ export const officialPortals = [
 ];
 
 // Google Ads: Government documents and official services.
-// Visible near the top of the official-procedure pages, and in every footer.
+// Visible at the bottom of the official-procedure pages, and in every footer.
 export const adsIndependenceSlugs = new Set([
   'creation-entreprise',
   'domiciliation',
@@ -69,28 +69,15 @@ export const adsIndependenceSlugs = new Set([
 ]);
 
 export const adsIndependenceNotice = {
-  fr: {
-    before: "FELEXIA Conseils est un cabinet de conseil juridique, social et fiscal privé, indépendant. Nous ne sommes affiliés à aucune administration ni organisme public (CRI, OMPIC, DGI, Tribunal de commerce, CNSS). Nos honoraires de conseil et d'accompagnement s'ajoutent aux frais officiels, détaillés sur notre ",
-    link: 'page Tarifs',
-    after: '. Vous pouvez aussi effectuer ces démarches vous-même auprès des administrations concernées.'
-  },
-  en: {
-    before: 'FELEXIA Conseils is an independent private legal, social and tax advisory firm. We are not affiliated with any administration or public body (CRI, OMPIC, DGI, Commercial Court, CNSS). Our advisory and support fees are charged in addition to the official fees, detailed on our ',
-    link: 'Pricing page',
-    after: '. You can also complete these procedures yourself with the relevant administrations.'
-  },
-  ar: {
-    before: 'FELEXIA Conseils مكتب خاص ومستقل للاستشارة القانونية والاجتماعية والجبائية. لسنا تابعين لأي إدارة أو هيئة عمومية (CRI، OMPIC، DGI، المحكمة التجارية، CNSS). تُضاف أتعاب الاستشارة والمواكبة إلى الرسوم الرسمية، وهي مفصّلة في ',
-    link: 'صفحة الأسعار',
-    after: '. ويمكنكم أيضاً إنجاز هذه الإجراءات بأنفسكم لدى الإدارات المعنية.'
-  }
+  fr: 'Felexia Conseils est un cabinet de conseil indépendant. Nous prenons en charge vos démarches auprès des administrations (CRI, OMPIC, DGI, tribunal de commerce) pour vous faire gagner du temps.',
+  en: 'Felexia Conseils is an independent consulting firm. We handle your formalities with the administrations (CRI, OMPIC, DGI, commercial court) to save you time.',
+  ar: 'فيلكسيا كونساي مكتب استشارات مستقل. نتولى إجراءاتكم لدى الإدارات (CRI، OMPIC، DGI، المحكمة التجارية) لنوفر عليكم الوقت.'
 };
 
 export function adsIndependenceHtml(lang, {footer = false} = {}) {
   const copy = adsIndependenceNotice[lang] || adsIndependenceNotice.fr;
-  const href = `/${lang}/tarifs/`;
   const cls = footer ? 'felexia-ads-notice felexia-ads-notice-footer' : 'felexia-ads-notice';
-  return `<aside class="${cls}" role="note"><p>${copy.before}<a href="${href}">${copy.link}</a>${copy.after}</p></aside>`;
+  return `<aside class="${cls}" role="note"><p>${copy}</p></aside>`;
 }
 
 export const officialDeliverables = new Set([

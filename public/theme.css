@@ -59,12 +59,12 @@ html[data-theme="dark"] .felexia-landing-disclaimer a, html.dark .felexia-landin
 .felexia-private-notice span { overflow: hidden; text-overflow: ellipsis; }
 .felexia-private-notice a { flex: none; color: #2446d8; font-weight: 700; text-decoration: underline; }
 .felexia-private-full { margin: 16px 20px 0; max-width: 72rem; color: inherit; font-size: 14px; line-height: 1.55; }
-.felexia-ads-notice { position: relative; z-index: 2; box-sizing: border-box; width: calc(100% - 32px); margin: 1rem auto 1.25rem; max-width: 72rem; padding: 16px 18px; background: #fff; color: #0e1730; border: 1px solid #2446d8; border-radius: 12px; font-size: 16px; line-height: 1.55; }
+.felexia-ads-notice { position: relative; z-index: 2; box-sizing: border-box; width: calc(100% - 32px); margin: 1.25rem auto 1rem; max-width: 72rem; padding: 0; background: transparent; color: #5c6784; border: 0; font-size: 13px; line-height: 1.45; }
 .felexia-ads-notice p { margin: 0; }
-.felexia-ads-notice a { color: #2446d8; font-weight: 700; }
-.felexia-ads-notice-footer { margin: 16px 20px 0; }
-html[data-theme="dark"] .felexia-ads-notice, html.dark .felexia-ads-notice { background: #10182f; color: #f4f7ff; border-color: #8eabff; }
-html[data-theme="dark"] .felexia-ads-notice a, html.dark .felexia-ads-notice a { color: #d4e0ff; }
+.felexia-ads-notice p + p { margin-top: .25rem; }
+.felexia-ads-notice a { color: inherit; text-decoration: underline; }
+.felexia-ads-notice-footer { margin: 12px 20px 0; }
+html[data-theme="dark"] .felexia-ads-notice, html.dark .felexia-ads-notice { background: transparent; color: #c5cee6; }
 html[data-theme="dark"] .felexia-private-notice, html.dark .felexia-private-notice { background: #141c3a; color: #f4f7ff; border-bottom-color: rgba(255,255,255,.16); }
 @media (max-width: 640px) { .felexia-private-notice { padding: 12px 16px; font-size: 14px; } }
 a.diagnostic-call { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: .35rem 0; padding: .75rem 1.15rem; border-radius: 999px; background: #fff; color: #0e1730; border: 1px solid #2446d8; font-weight: 700; text-decoration: none; }
