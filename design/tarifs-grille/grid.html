@@ -5,10 +5,15 @@ body{width:1080px;height:1350px;padding:40px 48px 34px;display:flex;flex-directi
 .brand .tile{width:84px;height:84px}.brand .tile img{width:62px}
 .brand .wm-txt strong{font-size:30px}.brand .wm-txt span{font-size:14px}
 .chip{padding:11px 20px;font-size:14px}
-h1{position:relative;z-index:2;color:#fff;font-weight:700;font-size:56px;line-height:1.08;letter-spacing:-.015em;margin-top:34px}
+h1{position:relative;z-index:2;color:#fff;font-weight:700;font-size:56px;line-height:1.08;letter-spacing:-.015em;margin-top:28px}
 h1 em{font-style:normal;color:var(--mint)}
 .sub{position:relative;z-index:2;color:#dfe6ff;font-size:20px;margin-top:14px;font-weight:400}
-.card{position:relative;z-index:2;background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(4,7,35,.35);margin-top:26px}
+.sole{position:relative;z-index:2;margin-top:22px;background:#fff;border-radius:20px;padding:16px 22px;display:flex;align-items:baseline;gap:12px;color:#1b2350}
+.sole b{font-size:22px}
+.sole span{color:#59638a;font-size:15px}
+.sole strong{margin-left:auto;font-size:28px}
+.sole small{font-size:15px;color:#59638a}
+.card{position:relative;z-index:2;background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(4,7,35,.35);margin-top:16px}
 .table{padding:18px 18px 16px}
 .grid{display:grid;grid-template-columns:258px 1fr 1fr 1fr;column-gap:10px}
 .th{font-size:17px;font-weight:600;color:var(--muted);text-align:center;padding:14px 6px 18px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.25}
@@ -23,6 +28,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .cell small{font-size:16px;font-weight:600;margin-left:6px;color:#59638a}
 .cell.reco{background:#eef1ff;color:#2446d8;font-weight:800}
 .cell.reco small{color:#2446d8}
+.cell.span{grid-column:span 3}
 .row.last .cell.reco{border-radius:0 0 18px 18px}
 .cell .des{display:flex;flex-direction:column;align-items:center;line-height:1.05}
 .cell .des i{font-style:normal;font-size:15px;font-weight:600;margin-bottom:4px;color:#59638a}
@@ -50,7 +56,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .contacts div{display:flex;flex-direction:column}
 .contacts small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#bcd0ff;font-weight:600}
 .contacts b{font-size:19px;font-weight:600;margin-top:5px;white-space:nowrap}
-.legal{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;color:#d6dfff;font-size:13px;line-height:1.5;text-align:center}
+.legal{margin-top:12px;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;color:#d6dfff;font-size:12px;line-height:1.45;text-align:center}
 </style></head><body>
 <img class="wm" src="logo-site.svg" alt="">
 <div class="top">
@@ -59,8 +65,9 @@ h1 em{font-style:normal;color:var(--mint)}
   <div class="chip">Cabinet de conseil · Marrakech</div>
 </div>
 <h1>Créez votre société à Marrakech,<br><em>frais officiels compris</em></h1>
-<div class="sub">Tarifs TTC en dirhams, du certificat négatif au registre de commerce.</div>
+<div class="sub">Tarifs HT en dirhams, du certificat négatif au registre de commerce.</div>
 
+<div class="sole"><b>Personne physique</b><span>Entreprise individuelle</span><strong>1 990 <small>DH HT</small></strong></div>
 <div class="card table">
  <div class="grid">
   <div class="th first">Forme juridique</div>
@@ -68,25 +75,20 @@ h1 em{font-style:normal;color:var(--mint)}
   <div class="th">Avec domiciliation<br>6 mois</div>
   <div class="th reco"><span class="badge">Recommandé</span>Avec domiciliation<br>12 mois</div>
 
-  <div class="lab row"><b>Personne physique</b><small>Entreprise individuelle</small></div>
-  <div class="cell row">1 490<small>DH</small></div>
-  <div class="cell row">1 990<small>DH</small></div>
-  <div class="cell row reco">2 490<small>DH</small></div>
-
   <div class="lab row"><b>SARL AU</b><small>Un seul associé</small></div>
-  <div class="cell row">3 490<small>DH</small></div>
-  <div class="cell row">3 990<small>DH</small></div>
-  <div class="cell row reco">4 490<small>DH</small></div>
+  <div class="cell row">3 490<small>DH HT</small></div>
+  <div class="cell row">3 990<small>DH HT</small></div>
+  <div class="cell row reco">4 490<small>DH HT</small></div>
 
   <div class="lab row"><b>SARL</b><small>2 associés et plus</small></div>
-  <div class="cell row">3 990<small>DH</small></div>
-  <div class="cell row">4 490<small>DH</small></div>
-  <div class="cell row reco">4 990<small>DH</small></div>
+  <div class="cell row">3 990<small>DH HT</small></div>
+  <div class="cell row">4 490<small>DH HT</small></div>
+  <div class="cell row reco">4 990<small>DH HT</small></div>
 
   <div class="lab row last"><b>SA / SAS</b><small>Devis selon le capital</small></div>
-  <div class="cell row last"><span class="des"><i>dès</i><span>7 990<small>DH</small></span></span></div>
-  <div class="cell row last"><span class="des"><i>dès</i><span>8 490<small>DH</small></span></span></div>
-  <div class="cell row last reco"><span class="des"><i>dès</i><span>8 990<small>DH</small></span></span></div>
+  <div class="cell row last"><span class="des"><i>dès</i><span>7 990<small>DH HT</small></span></span></div>
+  <div class="cell row last"><span class="des"><i>dès</i><span>8 490<small>DH HT</small></span></span></div>
+  <div class="cell row last reco"><span class="des"><i>dès</i><span>8 990<small>DH HT</small></span></span></div>
  </div>
 </div>
 
@@ -94,8 +96,8 @@ h1 em{font-style:normal;color:var(--mint)}
  <div class="dom">
   <h3>Domiciliation seule</h3>
   <p>Adresse à Marrakech, contrat loi 89-17, réception du courrier</p>
-  <div class="p"><span>6 mois</span><b>990<small>DH</small></b></div>
-  <div class="p"><span>12 mois</span><b>1 690<small>DH</small></b></div>
+  <div class="p"><span>6 mois</span><b>990<small>DH HT</small></b></div>
+  <div class="p"><span>12 mois</span><b>1 690<small>DH HT</small></b></div>
  </div>
  <div class="inc">
   <h3>Inclus dans chaque création</h3>
@@ -124,6 +126,6 @@ h1 em{font-style:normal;color:var(--mint)}
   <div><small>E-mail</small><b>contact@felexiaconseils.com</b></div>
   <div><small>Site web</small><b>www.felexiaconseils.com</b></div>
  </div>
- <div class="legal">Prix TTC en dirhams, frais officiels inclus, démarches selon la forme juridique. SA / SAS : prix de départ, devis selon le capital et les actionnaires.<br>Auto-entrepreneur : sur demande. Tarifs valables au 10/12/2026.</div>
+ <div class="legal">Prix HT en dirhams, frais officiels inclus, démarches selon la forme juridique. Prix hors taxes, TVA 20 % en sus. SA / SAS : prix de départ, devis selon le capital et les actionnaires.<br>Personne physique / auto-entrepreneur : 1 990 DH HT. Tarifs valables au 10/12/2026.</div>
 </div>
 </body></html>
