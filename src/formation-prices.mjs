@@ -145,22 +145,24 @@ function quoteButton(lang, message, end) {
   return `<p class="felexia-price-cta${end ? ' felexia-quote-end' : ''}"><a class="felexia-price-wa" href="${whatsappHref(message)}" target="_blank" rel="noopener noreferrer">${label}</a> <a href="/${lang}/contact/?service=creation-entreprise">${pick(lang, 'Formulaire de contact', 'Contact form', 'نموذج الاتصال')}</a></p>`;
 }
 
+function soleTrader(lang) {
+  const form = forms.find(item => item.id === 'physique');
+  return `<div class="felexia-price-sole">
+    <p><strong>${esc(form.name[lang])}</strong> ${pricedHtml(lang, form.prices[0], false)}</p>
+    ${button(lang, form.message[lang])}
+  </div>`;
+}
+
 function table(lang) {
   const heads = columns[lang];
   const recommended = pick(lang, 'Recommandé', 'Recommended', 'موصى به');
-  const body = forms.map(form => {
-    const sole = form.id === 'physique';
-    const cells = sole
-      ? `<td colspan="3">${pricedHtml(lang, form.prices[0], false)}</td>`
-      : form.prices.map((amount, index) => {
-        const recommended = index === 2 ? ' class="recommended"' : '';
-        return `<td${recommended}>${pricedHtml(lang, amount, form.from)}</td>`;
-      }).join('');
-    return `<tr>
+  const body = forms.filter(form => form.id !== 'physique').map(form => `<tr>
     <th scope="row">${esc(form.name[lang])}<br>${button(lang, form.message[lang])}</th>
-    ${cells}
-  </tr>`;
-  }).join('');
+    ${form.prices.map((amount, index) => {
+      const recommended = index === 2 ? ' class="recommended"' : '';
+      return `<td${recommended}>${pricedHtml(lang, amount, form.from)}</td>`;
+    }).join('')}
+  </tr>`).join('');
   return `<div class="felexia-price-scroll"><table>
     <caption>${esc(pick(lang, 'Création de société à Marrakech, frais officiels compris', 'Company formation in Marrakech, official fees included', 'تأسيس شركة بمراكش، والمصاريف الرسمية مشمولة'))}</caption>
     <thead><tr>
@@ -224,6 +226,7 @@ export function priceShowcase(lang, {heading = true, dated = false, poster = fal
   return `<section class="felexia-prices" id="tarifs">
     ${heading ? `<h1>${esc(h1)}</h1>` : `<h2>${esc(h1)}</h2>`}
     <p>${esc(pick(lang, 'Grille Felexia Conseils. Chaque ligne ouvre une conversation WhatsApp déjà rédigée.', 'Felexia Conseils price list. Each row opens a prefilled WhatsApp conversation.', 'شبكة أسعار Felexia Conseils. كل سطر يفتح محادثة واتساب مكتوبة مسبقاً.'))}</p>
+    ${soleTrader(lang)}
     ${table(lang)}
     ${poster ? posterFigure(lang) : ''}
     ${domiciliationBlock(lang)}

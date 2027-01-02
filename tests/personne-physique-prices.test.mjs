@@ -23,13 +23,13 @@ test('personne physique shows only 1 990 DH HT and does not mention domiciliatio
   for (const path of paths) {
     const $ = load(readFileSync(path, 'utf8'));
     const lang = path.split('/')[1];
+    const sole = $('main .felexia-price-sole').text().replace(/\s+/g, ' ').trim();
+    assert.match(sole, new RegExp(physique[lang]));
+    assert.match(sole, /1 990 DH HT/);
+    assert.equal(domiciliationWords.test(sole), false, path);
+    assert.equal(/2 000|1 490|2 490/.test(sole), false, path);
     const rows = priceRows($);
-    const row = rows.find(cells => cells[0].includes(physique[lang]));
-    assert.ok(row, path);
-    assert.equal(row.length, 2, path);
-    assert.match(row[1], /1 990 DH HT/);
-    assert.equal(domiciliationWords.test(row.join(' ')), false, path);
-    assert.equal(/2 000|1 490|2 490/.test(row.join(' ')), false, path);
+    assert.equal(rows.some(cells => cells[0].includes(physique[lang])), false, path);
     const sarl = rows.find(cells => /SARL AU/.test(cells[0]));
     assert.match(sarl[1], /3 490 DH HT/);
     assert.match(sarl[2], /3 990 DH HT/);
