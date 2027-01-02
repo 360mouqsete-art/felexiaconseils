@@ -18,12 +18,13 @@ export function applyAdsIndependenceNotices(pages) {
     const slug = pageSlug(file);
     const $ = load(html);
     const onLanding = adsIndependenceSlugs.has(slug);
-    if (onLanding && !$('main .felexia-ads-notice').length) {
+    if (onLanding && !$('main .felexia-ads-notice').length && !$('main .felexia-landing-disclaimer').length) {
       insertAtBottom($, adsIndependenceHtml(lang));
-      if (!$('main a[href="/' + lang + '/tarifs/"]').length) {
-        const label = lang === 'en' ? 'See the published prices' : lang === 'ar' ? 'اطلعوا على الأسعار المنشورة' : 'Voir les tarifs publiés';
-        $('main .felexia-ads-notice').append(`<p><a href="/${lang}/tarifs/">${label}</a></p>`);
-      }
+    }
+    if (onLanding && slug !== 'tarifs' && !$('main a[href="/' + lang + '/tarifs/"]').length) {
+      const label = lang === 'en' ? 'See the published prices' : lang === 'ar' ? 'اطلعوا على الأسعار المنشورة' : 'Voir les tarifs publiés';
+      const host = $('main .felexia-ads-notice, main .felexia-landing-disclaimer').last();
+      if (host.length) host.append(`<p><a href="/${lang}/tarifs/">${label}</a></p>`);
     }
     if (!onLanding && !$('.felexia-ads-notice-footer').length) {
       const footerNotice = adsIndependenceHtml(lang, {footer: true});

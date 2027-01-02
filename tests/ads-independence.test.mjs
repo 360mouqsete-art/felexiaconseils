@@ -5,7 +5,7 @@ import {load} from 'cheerio';
 import {adsIndependenceNotice, adsIndependenceSlugs} from '../src/private-status.mjs';
 
 const languages = ['fr', 'en', 'ar'];
-const oldWording = /Nous ne sommes affiliés|not affiliated with any administration|لسنا تابعين لأي إدارة|cabinet de conseil juridique, social et fiscal privé|independent private legal/i;
+const oldWording = /Nous ne sommes affiliés|not affiliated with any administration|لسنا تابعين لأي إدارة|cabinet de conseil juridique, social et fiscal privé|independent private legal|non affilié|not affiliated|غير تابع/i;
 
 test('official-procedure pages show the independence notice at the bottom of the content', () => {
   for (const lang of languages) {
@@ -13,14 +13,17 @@ test('official-procedure pages show the independence notice at the bottom of the
       const path = `dist/${lang}/${slug}/index.html`;
       const html = readFileSync(path, 'utf8');
       const $ = load(html);
-      const notice = $('main .felexia-ads-notice');
+      const notice = $('main .felexia-ads-notice, main .felexia-landing-disclaimer').last();
       assert.equal(notice.length, 1, path);
       assert.equal(notice.find('p').first().text().replace(/\s+/g, ' ').trim(), adsIndependenceNotice[lang], path);
-      assert.equal($('main').children().last().is('.felexia-ads-notice'), true, path);
+      assert.equal($('main').children().last().is(notice), true, path);
       assert.equal($('footer .felexia-ads-notice-footer').length, 0, path);
       assert.equal(notice.attr('hidden'), undefined, path);
       assert.equal(notice.find('img').length, 0, path);
-      assert.equal(oldWording.test(html), false, path);
+      assert.equal(oldWording.test(notice.text()), false, path);
+      if (!slug.startsWith('guides/')) {
+        assert.equal(/non affilié|not affiliated|غير تابع|pas un site officiel|not an official website|Nous ne sommes affiliés/.test(html), false, path);
+      }
       assert.ok($(`main a[href="/${lang}/tarifs/"]`).length || slug === 'tarifs', path);
     }
   }

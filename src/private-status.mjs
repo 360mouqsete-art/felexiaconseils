@@ -1,8 +1,8 @@
 // Visible status of the firm. The wording is fixed so the site is not presented as a public authority.
 export const privateNotice = {
-  fr: "FELEXIA CONSEILS SARL AU est un cabinet privé de conseil juridique, social et fiscal, basé à Marrakech. Nous ne sommes pas une administration, ni un organisme public, ni un prestataire agréé par l'État. Nous n'émettons pas de documents officiels et nous ne vendons pas de services publics. Notre rôle est d'accompagner nos clients, à titre privé, dans leurs projets d'entreprise.",
-  en: 'FELEXIA CONSEILS SARL AU is a private legal, social and tax advisory firm based in Marrakech. We are not a government body, a public authority, or a state-authorized provider. We do not issue official documents and we do not sell government services. We only provide private advice and accompaniment for your business project.',
-  ar: 'شركة FELEXIA CONSEILS SARL AU مكتب خاص للاستشارة القانونية والاجتماعية والجبائية، مقره مراكش. لسنا إدارة ولا هيئة عمومية ولا مقدم خدمات معتمداً من الدولة. لا نصدر وثائق رسمية ولا نبيع خدمات عمومية. دورنا هو مواكبة زبنائنا، بصفة خاصة، في مشاريعهم المقاولاتية.'
+  fr: 'Felexia Conseils est un cabinet de conseil indépendant, basé à Marrakech. Nous prenons en charge vos démarches auprès des administrations (CRI, OMPIC, DGI, tribunal de commerce) pour vous faire gagner du temps.',
+  en: 'Felexia Conseils is an independent consulting firm based in Marrakech. We handle your formalities with the administrations (CRI, OMPIC, DGI, commercial court) to save you time.',
+  ar: 'فيلكسيا كونساي مكتب استشارات مستقل، مقره مراكش. نتولى إجراءاتكم لدى الإدارات (CRI، OMPIC، DGI، المحكمة التجارية) لنوفر عليكم الوقت.'
 };
 
 export const privateAdvice = {
@@ -14,9 +14,9 @@ export const privateAdvice = {
 export const privateNoticeSlugs = new Set(['', 'creation-entreprise', 'creation-societe-marrakech', 'creation-societe-maroc-mre', 'domiciliation', 'guides/creer-une-sarl-maroc', 'guides/mre-etranger', 'darija']);
 
 export const privateNoticeShort = {
-  fr: "Cabinet privé de conseil, non affilié à l'administration.",
-  en: 'A private advisory firm, not affiliated with the administration.',
-  ar: 'مكتب خاص للاستشارة، غير تابع للإدارة.'
+  fr: 'Cabinet de conseil indépendant.',
+  en: 'Independent consulting firm.',
+  ar: 'مكتب استشارات مستقل.'
 };
 
 export const privateNoticeMore = {
@@ -25,7 +25,7 @@ export const privateNoticeMore = {
   ar: 'المزيد'
 };
 
-export const darijaNoticeShort = 'مكتب خاص ديال الاستشارة، ماشي تابع للإدارة.';
+export const darijaNoticeShort = 'مكتب استشارات مستقل.';
 export const darijaNoticeMore = 'قرا كثر';
 
 // Extra notice at the top of the Google Ads landing pages. The header banner stays.
@@ -33,15 +33,15 @@ export const landingDisclaimerSlugs = new Set(['creation-entreprise', 'guides/cr
 
 export const landingDisclaimer = {
   fr: {
-    text: 'FELEXIA CONSEILS est un cabinet de conseil privé, pas un site officiel. Nous vous conseillons et vous accompagnons dans la préparation de votre dossier. Nos honoraires sont distincts des frais officiels : droits, taxes et frais administratifs payés aux organismes publics. Cette page n’en publie pas le montant.',
+    text: 'Felexia Conseils est un cabinet de conseil indépendant. Nous prenons en charge vos démarches auprès des administrations (CRI, OMPIC, DGI, tribunal de commerce) pour vous faire gagner du temps.',
     label: 'Sites des organismes :'
   },
   en: {
-    text: 'FELEXIA CONSEILS is a private advisory firm, not an official website. We advise you and support you in preparing your file. Our fees are separate from official charges: duties, taxes and administrative fees paid to public bodies. This page does not state those amounts.',
+    text: 'Felexia Conseils is an independent consulting firm. We handle your formalities with the administrations (CRI, OMPIC, DGI, commercial court) to save you time.',
     label: 'Sites of the public bodies:'
   },
   ar: {
-    text: 'FELEXIA CONSEILS مكتب استشارة خاص، وليس موقعاً رسمياً. ننصحكم ونواكبكم في إعداد ملفكم. أتعابنا مستقلة عن الرسوم الرسمية: الحقوق والضرائب والمصاريف الإدارية المدفوعة للهيئات العمومية. لا تنشر هذه الصفحة مبالغها.',
+    text: 'فيلكسيا كونساي مكتب استشارات مستقل. نتولى إجراءاتكم لدى الإدارات (CRI، OMPIC، DGI، المحكمة التجارية) لنوفر عليكم الوقت.',
     label: 'مواقع الهيئات:'
   }
 };

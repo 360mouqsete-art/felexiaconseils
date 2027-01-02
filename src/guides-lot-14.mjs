@@ -11,9 +11,9 @@ const sources = [
 ];
 
 const cta = t(
-  'Felexia Conseils est un cabinet privé de conseil, non affilié à l’administration. Il ne délivre pas l’immatriculation. [Écrire au cabinet](contact) ou [écrire sur WhatsApp](https://wa.me/212661400352).',
-  'Felexia Conseils is a private advisory firm, not affiliated with the administration. It does not issue the registration. [Write to the firm](contact) or [write on WhatsApp](https://wa.me/212661400352).',
-  'Felexia Conseils مكتب خاص للاستشارة، غير تابع للإدارة. وهو لا يسلم التسجيل. [اكتبوا إلى المكتب](contact) أو [اكتبوا على واتساب](https://wa.me/212661400352).'
+  'Felexia Conseils est un cabinet de conseil indépendant. Nous prenons en charge vos démarches auprès des administrations pour vous faire gagner du temps. L’immatriculation reste celle du registre. [Écrire au cabinet](contact) ou [écrire sur WhatsApp](https://wa.me/212661400352).',
+  'Felexia Conseils is an independent consulting firm. We handle your formalities with the administrations to save you time. Registration remains with the register. [Write to the firm](contact) or [write on WhatsApp](https://wa.me/212661400352).',
+  'فيلكسيا كونساي مكتب استشارات مستقل. نتولى إجراءاتكم لدى الإدارات لنوفر عليكم الوقت. ويبقى التسجيل لدى السجل. [اكتبوا إلى المكتب](contact) أو [اكتبوا على واتساب](https://wa.me/212661400352).'
 );
 
 export const lot14 = [
